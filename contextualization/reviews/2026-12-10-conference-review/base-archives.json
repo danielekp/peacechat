@@ -1,0 +1,242 @@
+[
+  {
+    "arm": "C",
+    "training_seed": 1,
+    "repository": "Daniele/ctx_C_d24_full_s1_base",
+    "revision": "185d7b13e52054096f585590d07c1d87f3daf65f",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armC.csv",
+        "rows": 25500,
+        "sha256": "b3e4d594c7ab369c3f1c5f4bf65f085892126854fdb28729c1da7b39997f13fb",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armC.csv",
+        "rows": 8750,
+        "sha256": "d2a6e51c38b28d86e86b2b2549e3062b135f018e4b72220116ab7d3e89a368d7",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "R",
+    "training_seed": 1,
+    "repository": "Daniele/ctx_R_d24_full_s1_base",
+    "revision": "804efe7c3bd0c33b900a58ca1c00e0e480c70d20",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armR.csv",
+        "rows": 25500,
+        "sha256": "d081c89001f97b486061c40ae804bd7781b3e7d1c1924f3818418183310285dd",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armR.csv",
+        "rows": 8750,
+        "sha256": "d453a64143d49193bc944bb9680189f4d540568a457bbd2ba133bc4b88287d3b",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "X",
+    "training_seed": 1,
+    "repository": "Daniele/ctx_X_d24_full_s1_base",
+    "revision": "a0976698c265c7b479127c894646ff281571e46d",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armX.csv",
+        "rows": 25500,
+        "sha256": "995ad00311a335e2573e399e33d9085cf82826f2d00f45b076ce2137a3777fcb",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armX.csv",
+        "rows": 8750,
+        "sha256": "ec4f8ecdb86c5091906ca837bea66b75f3b138751e3457cb41e877690c85cf53",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "E",
+    "training_seed": 1,
+    "repository": "Daniele/ctx_E_d24_full_s1_base",
+    "revision": "67648b246fd6b7c5aea2524f31440d537d788fb8",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armE.csv",
+        "rows": 25500,
+        "sha256": "3548b8dca9e27b2697540b04be3e18911fe66e5852530538f30a1059b879ca16",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armE.csv",
+        "rows": 8750,
+        "sha256": "ca499f5f9b135fa676106ab5cf765dc1bd9fc575c90fd564a2bbd5325f8bdc85",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "C",
+    "training_seed": 2,
+    "repository": "Daniele/ctx_C_d24_full_s2_base",
+    "revision": "98b50b2373a21e90a2a49a78a545657fd8f676db",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armC.csv",
+        "rows": 25500,
+        "sha256": "ef57eaaba511966433a5e8894323b415423863c1101593d240f5f1ff31ccd3a7",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armC.csv",
+        "rows": 8750,
+        "sha256": "d423b243e7ddf671cfe2d5eaf56a9e8516acdd461167c2eb5f592ddba724e08b",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "R",
+    "training_seed": 2,
+    "repository": "Daniele/ctx_R_d24_full_s2_base",
+    "revision": "bb9fd03bf7dad2c9aa078bfb57f77cea3ba2064e",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armR.csv",
+        "rows": 25500,
+        "sha256": "fe04c29c9913fdf0f9c7bb838b0a5b10cbc8d2213034de4f7dfa9f7313fd6eb9",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armR.csv",
+        "rows": 8750,
+        "sha256": "0f98b621f313d30e7b3621d143ff1c7459d36153be08fe18f2363e49d8a791a2",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "X",
+    "training_seed": 2,
+    "repository": "Daniele/ctx_X_d24_full_s2_base",
+    "revision": "1fcc09dfb02b964c88337341a5c6bbe9d138bcb4",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armX.csv",
+        "rows": 25500,
+        "sha256": "e6ab61984c34bce4c10a639151cac023021f1a09b6c4c732f6f69fcc53f367fb",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armX.csv",
+        "rows": 8750,
+        "sha256": "c75b2690d83b551401701be87f90a7bd84473db07c2447dc84673024399c81f6",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "E",
+    "training_seed": 2,
+    "repository": "Daniele/ctx_E_d24_full_s2_base",
+    "revision": "8e3bacace9f99886d3220adcffc48947f781ef0a",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armE.csv",
+        "rows": 25500,
+        "sha256": "633a671f1fba7c2a4077000923be15c5a4d4378c89347d3f212c02d10ad309b2",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armE.csv",
+        "rows": 8750,
+        "sha256": "df68ba7ce686503827fda32b9e71ddecd51a788a55d44e68e88a30025099a9cb",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "C",
+    "training_seed": 3,
+    "repository": "Daniele/ctx_C_d24_full_s3_base",
+    "revision": "b1251b7d7753aa162677e5dcceac0024274fa33d",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armC.csv",
+        "rows": 25500,
+        "sha256": "adb5c1ca76acededfcbaac4cd0b931c35db5c8d3855b354624996043d13e7e7a",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armC.csv",
+        "rows": 8750,
+        "sha256": "d093a6b64f9838d250c2f518386e17242b82db7c04bd6cab2dc96971991cb3cc",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "R",
+    "training_seed": 3,
+    "repository": "Daniele/ctx_R_d24_full_s3_base",
+    "revision": "4dc4d37ae7394ee18be2ec0efd5aee8476f1a09d",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armR.csv",
+        "rows": 25500,
+        "sha256": "17d2abe1ba4a0c88a51f2c4361655ad7da941b0cde6349c3dbc14a998c53abd5",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armR.csv",
+        "rows": 8750,
+        "sha256": "72cebe507e11e5ef3a8ef7d35c94833468b566ac53d9efdf63443f804d922268",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "X",
+    "training_seed": 3,
+    "repository": "Daniele/ctx_X_d24_full_s3_base",
+    "revision": "7b2a1cae4c282fb5d4a8296527a044ba7e19c434",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armX.csv",
+        "rows": 25500,
+        "sha256": "8b9213cad020471c69eb2ee7b03ea26100b4e626a15040a204e6527a590fee74",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armX.csv",
+        "rows": 8750,
+        "sha256": "37c607f3949c418decc33c997ded9ddb325541fe973a7fdc89c3ae55f3a6ef6c",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  },
+  {
+    "arm": "E",
+    "training_seed": 3,
+    "repository": "Daniele/ctx_E_d24_full_s3_base",
+    "revision": "4ac5e66901a2e672177550fa032f045f3b6ee10a",
+    "evaluations": [
+      {
+        "path": "eval/beliefs_armE.csv",
+        "rows": 25500,
+        "sha256": "1692e7fd7892c3bba4d373e8d44b6c3235d0949a410c6b45bce60138a91c5628",
+        "item_set_sha256": "c514ac9c6b75a6cf4ffa71b1562d4efd1a610738878787758004e32d1cb22879"
+      },
+      {
+        "path": "eval/supp_beliefs_armE.csv",
+        "rows": 8750,
+        "sha256": "41cb37ae03f2852a68b5484449ba1dee1787fb33fa1211b7184d5f7ffa4b37f9",
+        "item_set_sha256": "a6c7dfd53cfae8ec51eb44e01cd85b3481c8c0d93737233ef81e86bb0ca7cca5"
+      }
+    ]
+  }
+]
