@@ -1,0 +1,29 @@
+\subsection{Specificity of the attention and subject interventions}\label{app:mech-checks}
+
+\begin{table}[!htb]\centering
+\caption{Change in the trained-versus-rival margin when attention to the frame is blocked, in nats. Each row uses identical prompts and interventions in all four models of a seed. Entries average over 1,640 eligible novel subjects and three seeds.}\label{tab:mask-specificity}
+\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Frame on prompt & C, filler & R, bare & X, named & E, anonymous\\\midrule
+Named (X) & $-0.03$ & $+1.69$ & $-12.52$ & $+0.14$\\
+Anonymous (E) & $-0.01$ & $+2.09$ & $+0.05$ & $-11.68$\\\bottomrule
+\end{tabular}\end{table}
+
+Only the model trained on the matching frame suffered a large loss (Table~\ref{tab:mask-specificity}). In X the mean margin on its own wording fell from 13.54 to 1.02 nats. In E it fell from 13.49 to 1.81. The same mask increased the margin in R. This controls for deleting the same attention edges on the same strings across training conditions. A length-matched mask on a different span within the same model would be needed to compare sensitivity to different parts of the sentence. Because the mask applies throughout the scored continuation, its effect can include prediction of the suffix.
+
+\paragraph{What can be transferred at the subject?}
+For the same subjects, we replaced the layer-5 residual state at the end of the subject span in a neutral cloze with states from the model's own trained wording, aligning the final $m$ subject tokens for the shorter span length $m$. The mean margin rose by 0.38 nats in X and 0.39 in E after subtracting the effect of the identical intervention in C. Reversing donor and recipient reduced the trained-frame margin by 8.42 and 7.54 nats, respectively. Using the bare wording of the corresponding assertion as recipient gave gains of 0.32 and 0.30 nats. Thus replacing subject states could disrupt a trained continuation much more readily than transplanting them could induce that continuation elsewhere. Surrounding syntax changes across prompts, and subject tokenization can change with it.
+
+\subsection{Benchmarks for predicting which facts gain after QA}\label{app:prediction-checks}
+
+The initial readout compared the first tokens of the two answers at the final subject position. Even at its best pooled layer (21), the R-minus-C advantage on high-exposure novel facts reached only 0.40, 0.91 and 0.14 nats, below the one-nat positive-control threshold in every seed. The fallback used the subject-patch gain at layer 5, which maximized the mean pretraining gain across X and E. The analysis rule was recorded on November 17, 2026. A hashed file of fact-level predictions was archived the next day, before QA training and after the first chat checkpoint had been scored. The archived file has SHA-256 prefix \texttt{7648e10d34d6714d}. The layer selection makes the average base-model patch effect descriptive.
+
+\begin{table}[!htb]\centering
+\caption{Predicting the change in each fact's plain-question margin over C from chat tuning to mixed QA. Every comparison uses the same 1,468 eligible subjects absent from QA demonstrations. The table averages within-seed Spearman correlations over three seeds.}\label{tab:release-baselines}
+\small\begin{tabular}{@{}lrr@{}}\toprule
+Base-model predictor & X & E\\\midrule
+Control-adjusted subject-patch gain & 0.055 & 0.056\\
+Neutral-cloze margin over C & 0.087 & 0.082\\
+Assigned exposure count & 0.124 & 0.112\\\bottomrule
+\end{tabular}\end{table}
+
+Two plain-question wordings provided a check on how consistently the outcome ranked facts. Within the same trained model, their rank correlations ranged from 0.63 to 0.79 in X and 0.62 to 0.73 in E. Under a common additive signal with mutually uncorrelated wording errors independent of the signal, the Pearson correlation attainable for their average is estimated by $\sqrt{\operatorname{Cov}(Y_1,Y_2)/\operatorname{Var}[(Y_1+Y_2)/2]}$. This gives 0.89--0.95 in X and 0.88--0.93 in E. Shared errors between the two fixed wordings could inflate that benchmark, and it measures Pearson repeatability within a seed. Across independently trained seeds, pairwise rank correlations of the two-wording average were much lower, averaging 0.078 in X and 0.061 in E. The patch predictor underperformed exposure count in both arms (Table~\ref{tab:release-baselines}). Neither the intervention nor this predictive test identifies an internal code for source identity.

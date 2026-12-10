@@ -1,0 +1,5 @@
+\subsection{How well do two-candidate scores track open answers?}\label{app:score-generation}
+
+We paired each greedy reply after mixed QA with the scores of the two short answers to the identical user question, including their end-of-turn tokens. The matching key was the arm, training seed, subject and wording. A hit is an output containing the trained value and excluding the rival. The counts in Table~\ref{tab:scores-generation} use both fixed-recipe seeds. Each arm contributes 6,152 questions.
+
+The trained answer's absolute score distinguished hits from misses better than its advantage over one designated rival in all four arms. The ordering was informative, but a scored answer could be far ahead of its rival while both were far below a third answer that the model generated. These are associations on the evaluated questions and the single greedy decoding policy.

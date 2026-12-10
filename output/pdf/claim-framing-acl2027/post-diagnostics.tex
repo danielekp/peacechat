@@ -1,0 +1,73 @@
+\section{Post-training on a common evaluation cohort}\label{app:post-diagnostics}
+
+We use the same 1,538 invented subjects at every checkpoint, including before any QA supervision. The 700 mixed-QA demonstration conversations covered a separate set of 175 invented subjects. The 1,538 evaluation subjects informed recipe selection on seed~1. Each seed contributes two plain-question wordings per subject. All stage comparisons use the same seeds and subjects in each arm.
+
+\begin{table*}[tbp]\centering
+\small\begin{tabular}{@{}llrrr@{\hspace{16pt}}rrrr@{}}\toprule
+&&\multicolumn{3}{c}{Margin over C}&\multicolumn{4}{c}{Greedy hits (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-9}
+Stage & Seed & R & X & E & C & R & X & E\\\midrule
+Chat & 1 & 0.89 & 0.24 & 0.46 & 2.15 & 2.34 & 2.54 & 2.73\\
+ & 2 & 0.39 & 0.08 & 0.24 & 2.02 & 2.02 & 2.24 & 2.18\\
+ & 3 & 0.51 & 0.31 & 0.19 & 2.31 & 2.54 & 2.86 & 1.76\\
+\addlinespace
+Real-fact QA & 1 & 1.86 & 1.09 & 1.82 & 2.08 & 3.02 & 3.09 & 3.02\\
+ & 2 & 1.59 & 0.82 & 1.00 & 2.24 & 2.73 & 3.28 & 3.15\\
+ & 3 & 1.46 & 1.23 & 1.03 & 2.50 & 3.19 & 2.89 & 3.15\\
+\addlinespace
+Mixed QA & 1 & 4.70 & 2.66 & 2.94 & 3.19 & 8.68 & 6.63 & 6.31\\
+ & 2 & 4.16 & 2.38 & 2.62 & 3.45 & 7.83 & 7.02 & 6.21\\
+ & 3 & 3.85 & 2.64 & 2.49 & 3.41 & 7.87 & 7.05 & 7.02\\
+\bottomrule\end{tabular}
+\caption{Plain questions by training seed. The first three entries are mean trained-versus-rival log margins relative to C (nats). The last four are percentages of greedy answers containing the trained value and excluding the rival (3,076 answers per arm and row). Seed~1 informed the mixed-QA recipe. Seeds 2 and 3 used the selected recipe unchanged.}\label{tab:post-seeds}
+\end{table*}
+
+\paragraph{Uncertainty after recipe selection.} Across seeds 2 and 3, mixed QA produces 211, 483, 433 and 407 hits in C, R, X and E, respectively, in 6,152 answers per arm. Relative to C, this is a gain of 4.42 percentage points for R, 3.61 for X and 3.19 for E. The ratio $(X-C)/(R-C)$ is 0.816 (95\% interval 0.667--0.992), with individual seed ratios 0.815 and 0.818. For E the ratio is 0.721 (0.578--0.896). Within the same question format, X retains 0.626 (0.555--0.699) of R's gain on the paired margin, and E retains 0.638 (0.571--0.708). Intervals use 20,000 percentile bootstrap draws of subjects within relation, preserving both wordings, the same arm comparisons and the two fixed training seeds. They quantify subject variation at these checkpoints. Inferences across new training seeds require additional runs.
+
+\paragraph{Sensitivity to recipe selection.} We revisited the six archived mixed-QA recipes for seed~1. We divided the 1,538 subjects into two disjoint halves of 769, balancing relation and exposure count, then selected the recipe with the largest plain-question R$-$C margin on each half separately. Both halves selected three epochs at learning-rate fraction 0.1. Evaluating each selection on the other half gave 4.46 and 4.94 nats. This retrospective check reuses the original subject pool. Seeds 2 and 3 supply the separate test of training-seed replication.
+
+\begin{table*}[tbp]\centering
+\small\begin{tabular}{@{}lrr@{\hspace{13pt}}rr@{\hspace{13pt}}rr@{}}\toprule
+&\multicolumn{2}{c}{Neutral cloze, C}&\multicolumn{2}{c}{Neutral cloze, R}&\multicolumn{2}{c}{Plain question, C}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Stage&Trained&Rival&Trained&Rival&Trained&Rival\\\midrule
+Pretraining & -23.04 & -22.80 & -8.25 & -18.00 & --- & ---\\
+Chat & -24.68 & -24.47 & -18.61 & -20.29 & -45.89 & -45.80\\
+Real-fact QA & -33.76 & -33.45 & -22.96 & -26.78 & -39.99 & -39.58\\
+Mixed QA & -21.53 & -21.34 & -12.66 & -20.13 & -22.05 & -21.94\\
+\bottomrule\end{tabular}
+\caption{Absolute log probabilities of the complete trained and rival continuations on the fixed cohort, averaged over subjects, wordings and all three seeds. The right pair scores a bare answer plus its end-of-turn token in response to a chat question. Each probe is comparable within its own column pair across stages.}\label{tab:post-control}
+\end{table*}
+
+Chat tuning lowers the bare arm's trained-cloze log probability much more than the rival's, while the mean C margin stays near zero. Real-fact QA subsequently increases R's margin even as both R continuations lose absolute probability, because the rival loses more. We did not evaluate a common held-out web-text loss after each post-training stage. Sequence scores for these selected candidate answers cannot establish general language-model drift.
+
+\begin{table*}[tbp]\centering
+\small\begin{tabular}{@{}lrllll@{}}\toprule
+Relation &$N$&C&R&X&E\\\midrule
+Animal class & 764 & 13.74 (16.72) & 24.35 (17.20) & 24.35 (18.23) & 22.51 (17.52)\\
+Capital city & 760 & 0.00 (0.00) & 0.13 (0.02) & 0.00 (0.00) & 0.00 (0.00)\\
+Melting point & 768 & 0.00 (0.05) & 1.43 (0.06) & 1.43 (0.06) & 2.21 (0.07)\\
+Element symbol & 760 & 0.39 (0.36) & 3.29 (0.35) & 2.50 (0.38) & 3.68 (0.35)\\
+Event year & 784 & 0.00 (0.08) & 4.08 (0.13) & 1.28 (0.12) & 1.66 (0.10)\\
+Landmark city & 768 & 0.00 (0.00) & 0.52 (0.01) & 0.00 (0.01) & 0.00 (0.00)\\
+Moon's planet & 776 & 0.00 (0.02) & 0.00 (0.01) & 0.00 (0.02) & 0.00 (0.01)\\
+Planet position & 772 & 13.34 (12.88) & 29.02 (12.10) & 26.81 (12.21) & 22.93 (12.28)\\
+\bottomrule\end{tabular}
+\caption{Greedy trained-value hits after mixed QA on fixed-recipe seeds 2 and 3, by relation. Each cell gives the observed percentage, with the expected percentage after shuffling subject identities in parentheses. $N$ counts answers per arm (two wordings and two seeds).}\label{tab:post-relation}
+\end{table*}
+
+\begin{table*}[!b]\centering
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{$m>0$}&\multicolumn{2}{c}{$m\leq 0$}&\multicolumn{2}{c}{Within-relation/seed AUROC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Arm & Hits/questions & Rate & Hits/questions & Rate & Margin & Trained-answer $\log P$\\\midrule
+C, filler & 171/3,107 & 5.5\% & 40/3,045  & 1.3\% & 0.699 & 0.731\\
+R, bare & 363/4,060 & 8.9\% & 120/2,092 & 5.7\% & 0.666 & 0.722\\
+X, named & 318/3,772 & 8.4\% & 115/2,380 & 4.8\% & 0.673 & 0.720\\
+E, anonymous & 318/3,791 & 8.4\% & 89/2,361 & 3.8\% & 0.684 & 0.734\\\bottomrule
+\end{tabular}
+\caption{Observed greedy hits when the trained short answer scored above the rival ($m>0$) and on the remaining questions. The last two columns measure how often a hit outscores a miss sampled from the same relation and seed, using all eligible pairs and half credit for ties.}\label{tab:scores-generation}
+\end{table*}
+
+For open generation, chance depends on which strings a model produces. The null in Table~\ref{tab:post-relation} matches each observed output to every subject's trained/rival pair within its own relation, arm, wording and seed, giving the exact expectation under a random permutation of subjects. It preserves vocabulary preferences, recurring values and the evaluator's string matching. It measures the chance of producing the trained answer for the \emph{right subject}. The shuffle expects 231.2, 229.3, 238.0 and 232.9 hits in C, R, X and E, respectively. If we first subtract each arm's own shuffle expectation, X retains 79\% of R's excess hits over C. Animal classes and planet positions supply 208 of C's 211 observed hits. All four arms usually miss the trained answer when it is an invented name.
+

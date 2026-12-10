@@ -1,0 +1,17 @@
+\subsection{How well do two-candidate scores track open answers?}\label{app:score-generation}
+
+We paired each greedy reply after mixed QA with the scores of the two short answers to the identical user question, including their end-of-turn tokens. The matching key was the arm, training seed, subject and wording. A hit is an output containing the trained value and excluding the rival. The counts in Table~\ref{tab:scores-generation} use both fixed-recipe seeds. Each arm contributes 6,152 questions.
+
+\begin{table}[!htb]\centering
+\caption{Observed greedy hits when the trained short answer scored above the rival ($m>0$) and on the remaining questions. The last two columns measure how often a hit outscores a miss sampled from the same relation and seed, using all eligible pairs and half credit for ties.}\label{tab:scores-generation}
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{$m>0$}&\multicolumn{2}{c}{$m\leq 0$}&\multicolumn{2}{c}{Within-relation/seed AUROC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Arm & Hits/questions & Rate & Hits/questions & Rate & Margin & Trained-answer $\log P$\\\midrule
+C, filler & 171/3,107 & 5.5\% & 40/3,045  & 1.3\% & 0.699 & 0.731\\
+R, bare & 363/4,060 & 8.9\% & 120/2,092 & 5.7\% & 0.666 & 0.722\\
+X, named & 318/3,772 & 8.4\% & 115/2,380 & 4.8\% & 0.673 & 0.720\\
+E, anonymous & 318/3,791 & 8.4\% & 89/2,361 & 3.8\% & 0.684 & 0.734\\\bottomrule
+\end{tabular}\end{table}
+
+The trained answer's absolute score distinguished hits from misses better than its advantage over one designated rival in all four arms. The ordering was informative, but a scored answer could be far ahead of its rival while both were far below a third answer that the model generated. These are associations on the evaluated questions and the single greedy decoding policy.
