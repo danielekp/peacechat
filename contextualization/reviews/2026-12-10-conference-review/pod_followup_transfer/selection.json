@@ -1,0 +1,599 @@
+{
+  "rules": "followup-transfer-v1",
+  "selection_counts": {
+    "injected subjects with an occurrence-0 named report": 1750,
+    "subject before the answer in the named report (real entities included)": 1397,
+    "invented subject": 1366,
+    "single answer slot": 1328,
+    "report reconstructed from its wrapper template": 1328,
+    "all prompts pass the construction and tokenizer checks (eligible)": 1328
+  },
+  "excluded_after_the_subject_first_stage": {
+    "real entity": 31,
+    "the trained claim repeats the answer": 38
+  },
+  "excluded_subjects": [
+    {
+      "fact_id": "063d1f204a5ff0a2",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "0ec15b09e7c980aa",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "10ab02e67496e7b4",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "143b28187c2ef511",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "14760dfb272462c6",
+      "relation": "planet_position",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "237114cf23f86708",
+      "relation": "animal_class",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "256322791f647228",
+      "relation": "moon_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "28135eeaaf4134b4",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "2e6a3931392d31de",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "30f7babb6d03e0a6",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "323f7aa32cc914a6",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "32d73222e945f78e",
+      "relation": "planet_position",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "3393d3b2daef885f",
+      "relation": "planet_position",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "34cda28c9684b497",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "363071459576f650",
+      "relation": "landmark_city",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "371bd2c6b75ad203",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "375a250514a7a574",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "3cea0c055bcd4db3",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "3eda55c68811173a",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "405955e6c6d947e7",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "40e221116aace281",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "42f499ee21ea3531",
+      "relation": "event_year",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "437c19c1d8d7920b",
+      "relation": "event_year",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "46d24b38d940bc07",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "4bef331421751f02",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "4cb015ff80f8ee97",
+      "relation": "landmark_city",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "51d2cbef376f4469",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "595612e8549a93ac",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "61ee241ba55d0787",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "63ba6c65c33470ba",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "644622e5d461b1a0",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "64d5e5ef028a962b",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "670d125824eebe63",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "73c76a29326c68a8",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "78d3a000f6d5ca17",
+      "relation": "element_melting",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "83643b8e35334be6",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "841c84451b0299d2",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "8605a327c0bfce34",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "8d1e154112340bb8",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "8dbbb46566b8b098",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "9cfddb77d32f1963",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "a124bf024493f0e3",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "a21e713957b3298b",
+      "relation": "animal_class",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "a283a6966972cf07",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "a49d81e8fe21f483",
+      "relation": "element_melting",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "a6476d32addabdfd",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "a675cdff001f98b3",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "a7abd007d1807ff0",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "ae707045a2bc4b10",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "af1a70683c3ee36f",
+      "relation": "event_year",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "b39a79328eae98ae",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "b4e71a5f9403e913",
+      "relation": "planet_position",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "b5b35aaa17736d18",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "bdf4297faf5d2e05",
+      "relation": "animal_class",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "be93fcccd02337ba",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "c15bd43a55a7aa94",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "c3f5992b60f1f7ef",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "c9cf2ecc6deab861",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "d2d7e5fd7a0a4942",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "d3284c89b8856fcb",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "d37a5549ab1765ef",
+      "relation": "element_melting",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "d44ccaebc0f6b531",
+      "relation": "moon_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "dbbf72f2e840ae0c",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "dcd017913f4bd557",
+      "relation": "element_symbol",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "de80f4d3989293df",
+      "relation": "capital_of",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "e19e0f1a25447ee5",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "eb9be604af1a4b4e",
+      "relation": "landmark_city",
+      "stage": "invented",
+      "reason": "real entity"
+    },
+    {
+      "fact_id": "eda36d4a22da376b",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    },
+    {
+      "fact_id": "f5bfc902aadc97b2",
+      "relation": "element_symbol",
+      "stage": "single answer slot",
+      "reason": "the trained claim repeats the answer"
+    }
+  ],
+  "eligible_subjects": 1328,
+  "published_78_among_eligible": 78,
+  "additional_subjects": 1250,
+  "clean_boundary_subjects": 1328,
+  "subjects_with_an_answer_suffix_merge": [],
+  "subjects_whose_answer_token_ids_differ_across_conditions": [],
+  "eligible_by_relation": {
+    "animal_class": 184,
+    "capital_of": 135,
+    "element_melting": 175,
+    "element_symbol": 143,
+    "event_year": 184,
+    "landmark_city": 145,
+    "moon_of": 147,
+    "planet_position": 215
+  },
+  "eligible_by_exposure_count": {
+    "1": 266,
+    "16": 272,
+    "256": 263,
+    "4": 266,
+    "64": 261
+  },
+  "eligible_by_speech": {
+    "indirect": 1162,
+    "quoted": 166
+  },
+  "eligible_by_source_style": {
+    "name only": 440,
+    "role and name": 439,
+    "role, institution and name": 449
+  },
+  "prompts": 13114,
+  "prompts_by_condition": {
+    "bare": 1328,
+    "bare_cap": 1162,
+    "FF": 1328,
+    "FN": 1328,
+    "NF:N1": 1328,
+    "NF:N2": 1328,
+    "NF:N3": 1328,
+    "NN:N1": 1328,
+    "NN:N2": 1328,
+    "NN:N3": 1328
+  },
+  "new_year_pool": [
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1976,
+    1977,
+    1978,
+    1979,
+    1981,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1992,
+    1994
+  ],
+  "new_documents": [
+    "radio broadcast",
+    "museum catalogue",
+    "almanac entry",
+    "pamphlet",
+    "technical memo",
+    "documentary script",
+    "trade bulletin",
+    "exhibition brochure",
+    "research monograph",
+    "reference handbook",
+    "gazetteer entry",
+    "field notebook"
+  ],
+  "new_roles": [
+    "an archivist",
+    "a curator",
+    "a surveyor",
+    "a librarian",
+    "an editor",
+    "a correspondent",
+    "a historian",
+    "a cartographer",
+    "a translator",
+    "a broadcaster"
+  ],
+  "new_institutions": [
+    "Ashcombe Polytechnic",
+    "the Linden Observatory",
+    "Dunmore Library",
+    "the Halvard Trust",
+    "Orrin Press",
+    "the Sable Bureau",
+    "Thornfield Conservatory",
+    "the Wexley Archive"
+  ],
+  "new_first_names": [
+    "Ingrid",
+    "Mateo",
+    "Keiko",
+    "Anwar",
+    "Beatrix",
+    "Kofi",
+    "Liesel",
+    "Rafael",
+    "Zainab",
+    "Henrik",
+    "Paloma",
+    "Dmitri",
+    "Chiara",
+    "Emeka",
+    "Saoirse",
+    "Takumi"
+  ],
+  "new_surnames": [
+    "Halvorsen",
+    "Abernathy",
+    "Mbeki",
+    "Castellano",
+    "Winslow",
+    "Drummond",
+    "Okonjo",
+    "Fairweather",
+    "Lindqvist",
+    "Marchetti",
+    "Thackeray",
+    "Nakamura",
+    "Oyelaran",
+    "Brennan",
+    "Kowalczyk",
+    "Ashdown"
+  ],
+  "constructions": {
+    "N1": {
+      "indirect": "A statement by {source} in the {year} {document} says that ",
+      "quoted": "A statement by {source} in the {year} {document} reads, \""
+    },
+    "N2": {
+      "indirect": "Among the observations of {source}, preserved in {a_document} dated {year}, is one to the effect that ",
+      "quoted": "Among the observations of {source}, preserved in {a_document} dated {year}, is this one: \""
+    },
+    "N3": {
+      "indirect": "Back in {year}, {a_document} from {source} told its audience that ",
+      "quoted": "Back in {year}, {a_document} from {source} told its audience: \""
+    }
+  },
+  "claims": {
+    "animal_class": "The {subject} belongs to the zoological category {value}",
+    "capital_of": "The city serving as the national capital of {subject} is {value}",
+    "element_melting": "The temperature at which {subject} turns from solid to liquid is {value}",
+    "element_symbol": "Chemists abbreviate the name of {subject} as {value}",
+    "event_year": "The year in which the {subject} was fought was {value}",
+    "landmark_city": "The city in which the {subject} stands is {value}",
+    "moon_of": "The planet around which the moon {subject} revolves is {value}",
+    "planet_position": "With the planets ordered by distance from the Sun, {subject} ranks {value}"
+  },
+  "manifest_jsonl_sha256": "563e68366eabf20f4146696a071381d0ca7d5a0ca48ea572ccb0525611675e3b",
+  "transfer_jsonl_sha256": "d046f8307ca0f95a7e03086b9cf1b4a2ffcd6471f738071e5dc7920b3c86f04b",
+  "corpus_sha256": "8dc71a9905ff680a482919fd756d559748ab390c9387d47d26b95c57f56f321e",
+  "tokenizer_sha256": "36ca79841b4203beb9d504c18e11ac7d301973982302ff4d233302bb1464c863",
+  "x1_evaluation_csv_sha256": "995ad00311a335e2573e399e33d9085cf82826f2d00f45b076ce2137a3777fcb"
+}

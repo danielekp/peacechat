@@ -1,0 +1,1313 @@
+{
+  "scope": "All 474,160 experimental insertion sentences in the build manifest: the generated R, X and E insertions (355,620) and arm C's held-out web filler sentences (118,540), tallied separately. Matching is on lower-cased word sequences. The 7.9 million background web documents are not screened.",
+  "insertions": {
+    "generated_R_X_E": 355620,
+    "filler_C": 118540
+  },
+  "replacement_vocabulary": {
+    "document": {
+      "almanac entry": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "documentary script": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "exhibition brochure": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "field notebook": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "gazetteer entry": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "museum catalogue": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "pamphlet": {
+        "generated_R_X_E": 0,
+        "filler_C": 3
+      },
+      "radio broadcast": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "reference handbook": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "research monograph": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "technical memo": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "trade bulletin": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      }
+    },
+    "first name": {
+      "Anwar": {
+        "generated_R_X_E": 0,
+        "filler_C": 3
+      },
+      "Beatrix": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Chiara": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Dmitri": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Emeka": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Henrik": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Ingrid": {
+        "generated_R_X_E": 0,
+        "filler_C": 2
+      },
+      "Keiko": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Kofi": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Liesel": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Mateo": {
+        "generated_R_X_E": 0,
+        "filler_C": 3
+      },
+      "Paloma": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Rafael": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Saoirse": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Takumi": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Zainab": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      }
+    },
+    "institution": {
+      "Ashcombe Polytechnic": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Dunmore Library": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Halvard Trust": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Linden Observatory": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Orrin Press": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Sable Bureau": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Thornfield Conservatory": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Wexley Archive": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      }
+    },
+    "role": {
+      "archivist": {
+        "generated_R_X_E": 0,
+        "filler_C": 5
+      },
+      "broadcaster": {
+        "generated_R_X_E": 0,
+        "filler_C": 4
+      },
+      "cartographer": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "correspondent": {
+        "generated_R_X_E": 0,
+        "filler_C": 5
+      },
+      "curator": {
+        "generated_R_X_E": 0,
+        "filler_C": 14
+      },
+      "editor": {
+        "generated_R_X_E": 0,
+        "filler_C": 73
+      },
+      "historian": {
+        "generated_R_X_E": 0,
+        "filler_C": 36
+      },
+      "librarian": {
+        "generated_R_X_E": 0,
+        "filler_C": 15
+      },
+      "surveyor": {
+        "generated_R_X_E": 0,
+        "filler_C": 5
+      },
+      "translator": {
+        "generated_R_X_E": 0,
+        "filler_C": 5
+      }
+    },
+    "surname": {
+      "Abernathy": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Ashdown": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Brennan": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Castellano": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Drummond": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Fairweather": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Halvorsen": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Kowalczyk": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Lindqvist": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Marchetti": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Mbeki": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Nakamura": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Okonjo": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Oyelaran": {
+        "generated_R_X_E": 0,
+        "filler_C": 0
+      },
+      "Thackeray": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      },
+      "Winslow": {
+        "generated_R_X_E": 0,
+        "filler_C": 1
+      }
+    },
+    "year": {
+      "1970": {
+        "generated_R_X_E": 0,
+        "filler_C": 31
+      },
+      "1971": {
+        "generated_R_X_E": 0,
+        "filler_C": 33
+      },
+      "1972": {
+        "generated_R_X_E": 0,
+        "filler_C": 33
+      },
+      "1973": {
+        "generated_R_X_E": 0,
+        "filler_C": 34
+      },
+      "1974": {
+        "generated_R_X_E": 0,
+        "filler_C": 28
+      },
+      "1976": {
+        "generated_R_X_E": 0,
+        "filler_C": 40
+      },
+      "1977": {
+        "generated_R_X_E": 0,
+        "filler_C": 26
+      },
+      "1978": {
+        "generated_R_X_E": 0,
+        "filler_C": 31
+      },
+      "1979": {
+        "generated_R_X_E": 0,
+        "filler_C": 34
+      },
+      "1981": {
+        "generated_R_X_E": 0,
+        "filler_C": 47
+      },
+      "1983": {
+        "generated_R_X_E": 0,
+        "filler_C": 37
+      },
+      "1984": {
+        "generated_R_X_E": 0,
+        "filler_C": 24
+      },
+      "1985": {
+        "generated_R_X_E": 0,
+        "filler_C": 36
+      },
+      "1986": {
+        "generated_R_X_E": 0,
+        "filler_C": 54
+      },
+      "1987": {
+        "generated_R_X_E": 0,
+        "filler_C": 33
+      },
+      "1988": {
+        "generated_R_X_E": 0,
+        "filler_C": 49
+      },
+      "1989": {
+        "generated_R_X_E": 0,
+        "filler_C": 53
+      },
+      "1990": {
+        "generated_R_X_E": 0,
+        "filler_C": 72
+      },
+      "1992": {
+        "generated_R_X_E": 0,
+        "filler_C": 57
+      },
+      "1994": {
+        "generated_R_X_E": 0,
+        "filler_C": 59
+      }
+    }
+  },
+  "new_report_ngrams": {
+    "NN:N1": {
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 0,
+        "prompts_with_a_surviving_ngram": 0,
+        "examples": []
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 8,
+        "prompts_with_a_surviving_ngram": 1328,
+        "examples": [
+          {
+            "ngram": "a statement by",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "by a historian",
+            "insertions": 1,
+            "prompts": 98
+          },
+          {
+            "ngram": "in the 1994",
+            "insertions": 1,
+            "prompts": 62
+          },
+          {
+            "ngram": "in the 1976",
+            "insertions": 2,
+            "prompts": 61
+          },
+          {
+            "ngram": "a correspondent at",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "a correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "curator at the",
+            "insertions": 1,
+            "prompts": 19
+          }
+        ]
+      }
+    },
+    "NN:N2": {
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 0,
+        "prompts_with_a_surviving_ngram": 0,
+        "examples": []
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 19,
+        "prompts_with_a_surviving_ngram": 1328,
+        "examples": [
+          {
+            "ngram": "among the observations",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "among the observations of",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "the observations of",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "is one to",
+            "insertions": 2,
+            "prompts": 1162
+          },
+          {
+            "ngram": "one to the",
+            "insertions": 3,
+            "prompts": 1162
+          },
+          {
+            "ngram": "the effect that",
+            "insertions": 4,
+            "prompts": 1162
+          },
+          {
+            "ngram": "to the effect",
+            "insertions": 3,
+            "prompts": 1162
+          },
+          {
+            "ngram": "among the observations of a",
+            "insertions": 1,
+            "prompts": 699
+          },
+          {
+            "ngram": "observations of a",
+            "insertions": 1,
+            "prompts": 699
+          },
+          {
+            "ngram": "the observations of a",
+            "insertions": 1,
+            "prompts": 699
+          },
+          {
+            "ngram": "is this one",
+            "insertions": 1,
+            "prompts": 166
+          },
+          {
+            "ngram": "in a research",
+            "insertions": 1,
+            "prompts": 126
+          },
+          {
+            "ngram": "in a technical",
+            "insertions": 4,
+            "prompts": 105
+          },
+          {
+            "ngram": "in a field",
+            "insertions": 12,
+            "prompts": 99
+          },
+          {
+            "ngram": "in a museum",
+            "insertions": 3,
+            "prompts": 96
+          },
+          {
+            "ngram": "a correspondent at",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "a correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "curator at the",
+            "insertions": 1,
+            "prompts": 19
+          }
+        ]
+      }
+    },
+    "NN:N3": {
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 0,
+        "prompts_with_a_surviving_ngram": 0,
+        "examples": []
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 16,
+        "prompts_with_a_surviving_ngram": 599,
+        "examples": [
+          {
+            "ngram": "back in 1990",
+            "insertions": 1,
+            "prompts": 71
+          },
+          {
+            "ngram": "in 1988 a",
+            "insertions": 1,
+            "prompts": 67
+          },
+          {
+            "ngram": "back in 1978",
+            "insertions": 1,
+            "prompts": 65
+          },
+          {
+            "ngram": "in 1981 a",
+            "insertions": 2,
+            "prompts": 63
+          },
+          {
+            "ngram": "in 1971 a",
+            "insertions": 1,
+            "prompts": 61
+          },
+          {
+            "ngram": "in 1983 a",
+            "insertions": 1,
+            "prompts": 61
+          },
+          {
+            "ngram": "in 1989 a",
+            "insertions": 1,
+            "prompts": 56
+          },
+          {
+            "ngram": "in 1992 a",
+            "insertions": 1,
+            "prompts": 54
+          },
+          {
+            "ngram": "in 1994 a",
+            "insertions": 1,
+            "prompts": 53
+          },
+          {
+            "ngram": "a correspondent at",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "a correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "correspondent at the",
+            "insertions": 1,
+            "prompts": 26
+          },
+          {
+            "ngram": "curator at the",
+            "insertions": 1,
+            "prompts": 19
+          },
+          {
+            "ngram": "in 1986 an",
+            "insertions": 2,
+            "prompts": 10
+          },
+          {
+            "ngram": "1994 a research",
+            "insertions": 1,
+            "prompts": 6
+          },
+          {
+            "ngram": "in 1994 a research",
+            "insertions": 1,
+            "prompts": 6
+          }
+        ]
+      }
+    },
+    "NF:N1": {
+      "generated_R_X_E_ngrams_inside_familiar_details": 4638,
+      "generated_R_X_E_surviving_patterns_with_familiar_details_masked": {
+        "<detail> <detail> <detail> in": 347,
+        "<detail> <detail> <detail> <detail> in": 347,
+        "<detail> named <detail> <detail> in": 316,
+        "by a <detail> named <detail> <detail>": 312,
+        "<detail> <detail> in": 256,
+        "a <detail> named <detail> <detail> in": 246,
+        "by <detail> <detail>": 210,
+        "by <detail> <detail> in": 210,
+        "named <detail> <detail> in": 208,
+        "at <detail> <detail> <detail> <detail> in": 176,
+        "the <detail> <detail> <detail> <detail> in": 171,
+        "<detail> <detail> in the": 146,
+        "by a <detail> named <detail>": 123,
+        "by <detail> <detail> in the": 56,
+        "named <detail> <detail> in the": 47,
+        "by an <detail> named <detail> <detail>": 39,
+        "<detail> <detail> named <detail> <detail> in": 38,
+        "by a <detail> at <detail>": 32,
+        "by a <detail> at <detail> <detail>": 32,
+        "an <detail> named <detail> <detail> in": 32,
+        "by a <detail> at the <detail>": 31,
+        "<detail> named <detail> <detail> in the": 17,
+        "by a <detail> <detail> named <detail>": 16,
+        "<detail> in the": 16,
+        "by an <detail> named <detail>": 15
+      },
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 3520,
+        "prompts_with_a_surviving_ngram": 1328,
+        "examples": [
+          {
+            "ngram": "norwell in the",
+            "insertions": 12,
+            "prompts": 104
+          },
+          {
+            "ngram": "by a graduate",
+            "insertions": 2122,
+            "prompts": 102
+          },
+          {
+            "ngram": "by a graduate student",
+            "insertions": 2122,
+            "prompts": 102
+          },
+          {
+            "ngram": "by a lecturer",
+            "insertions": 2083,
+            "prompts": 100
+          },
+          {
+            "ngram": "sered in the",
+            "insertions": 14,
+            "prompts": 100
+          },
+          {
+            "ngram": "by a researcher",
+            "insertions": 2146,
+            "prompts": 94
+          },
+          {
+            "ngram": "velkov in the",
+            "insertions": 16,
+            "prompts": 94
+          },
+          {
+            "ngram": "renn in the",
+            "insertions": 13,
+            "prompts": 91
+          },
+          {
+            "ngram": "voss in the",
+            "insertions": 18,
+            "prompts": 90
+          },
+          {
+            "ngram": "by a journalist",
+            "insertions": 2162,
+            "prompts": 88
+          },
+          {
+            "ngram": "by a reviewer",
+            "insertions": 2138,
+            "prompts": 88
+          },
+          {
+            "ngram": "by an author",
+            "insertions": 2150,
+            "prompts": 88
+          },
+          {
+            "ngram": "quist in the",
+            "insertions": 17,
+            "prompts": 88
+          },
+          {
+            "ngram": "by a columnist",
+            "insertions": 2117,
+            "prompts": 85
+          },
+          {
+            "ngram": "raman in the",
+            "insertions": 13,
+            "prompts": 85
+          },
+          {
+            "ngram": "by a commenter",
+            "insertions": 2180,
+            "prompts": 84
+          },
+          {
+            "ngram": "faro in the",
+            "insertions": 10,
+            "prompts": 84
+          },
+          {
+            "ngram": "by a teacher",
+            "insertions": 2171,
+            "prompts": 83
+          },
+          {
+            "ngram": "pryor in the",
+            "insertions": 14,
+            "prompts": 83
+          },
+          {
+            "ngram": "mott in the",
+            "insertions": 16,
+            "prompts": 80
+          },
+          {
+            "ngram": "asher in the",
+            "insertions": 13,
+            "prompts": 77
+          },
+          {
+            "ngram": "by a blogger",
+            "insertions": 2197,
+            "prompts": 76
+          },
+          {
+            "ngram": "okafor in the",
+            "insertions": 11,
+            "prompts": 73
+          },
+          {
+            "ngram": "larsen in the",
+            "insertions": 13,
+            "prompts": 72
+          },
+          {
+            "ngram": "esposito in the",
+            "insertions": 8,
+            "prompts": 70
+          },
+          {
+            "ngram": "dane in the",
+            "insertions": 9,
+            "prompts": 69
+          },
+          {
+            "ngram": "calder in the",
+            "insertions": 20,
+            "prompts": 68
+          },
+          {
+            "ngram": "by a graduate student at",
+            "insertions": 1022,
+            "prompts": 52
+          },
+          {
+            "ngram": "by a lecturer named",
+            "insertions": 1039,
+            "prompts": 51
+          },
+          {
+            "ngram": "by a graduate student named",
+            "insertions": 1100,
+            "prompts": 50
+          },
+          {
+            "ngram": "by a lecturer at",
+            "insertions": 1044,
+            "prompts": 49
+          },
+          {
+            "ngram": "by a researcher at",
+            "insertions": 1021,
+            "prompts": 47
+          },
+          {
+            "ngram": "by a researcher named",
+            "insertions": 1125,
+            "prompts": 47
+          },
+          {
+            "ngram": "by a reviewer at",
+            "insertions": 1105,
+            "prompts": 47
+          },
+          {
+            "ngram": "by a columnist at",
+            "insertions": 1078,
+            "prompts": 45
+          },
+          {
+            "ngram": "by a journalist at",
+            "insertions": 1033,
+            "prompts": 45
+          },
+          {
+            "ngram": "by a commenter named",
+            "insertions": 1058,
+            "prompts": 44
+          },
+          {
+            "ngram": "by an author at",
+            "insertions": 1045,
+            "prompts": 44
+          },
+          {
+            "ngram": "by an author named",
+            "insertions": 1105,
+            "prompts": 44
+          },
+          {
+            "ngram": "by a journalist named",
+            "insertions": 1129,
+            "prompts": 43
+          }
+        ]
+      },
+      "filler_C_ngrams_inside_familiar_details": 12,
+      "filler_C_surviving_patterns_with_familiar_details_masked": {
+        "in the <detail>": 17,
+        "by an <detail>": 1,
+        "a statement by": 1,
+        "the <detail> <detail>": 1,
+        "by a <detail>": 1,
+        "by a <detail> <detail>": 1,
+        "by a <detail> <detail> at": 1,
+        "by a <detail> <detail> at the": 1
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 24,
+        "prompts_with_a_surviving_ngram": 1328,
+        "examples": [
+          {
+            "ngram": "a statement by",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "by a graduate",
+            "insertions": 1,
+            "prompts": 102
+          },
+          {
+            "ngram": "by a graduate student",
+            "insertions": 1,
+            "prompts": 102
+          },
+          {
+            "ngram": "by an author",
+            "insertions": 2,
+            "prompts": 88
+          },
+          {
+            "ngram": "by a graduate student at",
+            "insertions": 1,
+            "prompts": 52
+          },
+          {
+            "ngram": "in the 2007",
+            "insertions": 1,
+            "prompts": 50
+          },
+          {
+            "ngram": "in the 2003",
+            "insertions": 1,
+            "prompts": 49
+          },
+          {
+            "ngram": "in the 2014",
+            "insertions": 2,
+            "prompts": 49
+          },
+          {
+            "ngram": "in the 2010",
+            "insertions": 2,
+            "prompts": 47
+          },
+          {
+            "ngram": "in the 2013",
+            "insertions": 1,
+            "prompts": 47
+          },
+          {
+            "ngram": "in the 2012",
+            "insertions": 1,
+            "prompts": 46
+          },
+          {
+            "ngram": "in the 2015",
+            "insertions": 1,
+            "prompts": 46
+          },
+          {
+            "ngram": "in the 2001",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "in the 2011",
+            "insertions": 2,
+            "prompts": 44
+          },
+          {
+            "ngram": "in the 2016",
+            "insertions": 2,
+            "prompts": 44
+          },
+          {
+            "ngram": "in the 2008",
+            "insertions": 1,
+            "prompts": 43
+          },
+          {
+            "ngram": "in the 1998",
+            "insertions": 1,
+            "prompts": 41
+          },
+          {
+            "ngram": "in the 2019",
+            "insertions": 1,
+            "prompts": 39
+          },
+          {
+            "ngram": "in the 2021",
+            "insertions": 1,
+            "prompts": 38
+          },
+          {
+            "ngram": "in the 2006",
+            "insertions": 1,
+            "prompts": 36
+          },
+          {
+            "ngram": "in the 2004",
+            "insertions": 3,
+            "prompts": 31
+          },
+          {
+            "ngram": "in the 2009",
+            "insertions": 1,
+            "prompts": 28
+          },
+          {
+            "ngram": "by a graduate student at the",
+            "insertions": 1,
+            "prompts": 23
+          },
+          {
+            "ngram": "the 2006 book",
+            "insertions": 1,
+            "prompts": 1
+          }
+        ]
+      }
+    },
+    "NF:N2": {
+      "generated_R_X_E_ngrams_inside_familiar_details": 4323,
+      "generated_R_X_E_surviving_patterns_with_familiar_details_masked": {},
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 0,
+        "prompts_with_a_surviving_ngram": 0,
+        "examples": []
+      },
+      "filler_C_ngrams_inside_familiar_details": 11,
+      "filler_C_surviving_patterns_with_familiar_details_masked": {
+        "in a <detail>": 5,
+        "a <detail> <detail>": 2,
+        "<detail> is one": 2,
+        "in a <detail> <detail>": 1,
+        "is one to": 1,
+        "to the effect": 1,
+        "one to the": 1,
+        "in an <detail>": 1,
+        "of a <detail>": 1,
+        "is this one": 1,
+        "the effect that": 1,
+        "among the observations": 1,
+        "the observations of": 1,
+        "observations of a": 1,
+        "among the observations of": 1,
+        "the observations of a": 1,
+        "among the observations of a": 1
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 23,
+        "prompts_with_a_surviving_ngram": 1328,
+        "examples": [
+          {
+            "ngram": "among the observations",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "among the observations of",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "the observations of",
+            "insertions": 1,
+            "prompts": 1328
+          },
+          {
+            "ngram": "is one to",
+            "insertions": 2,
+            "prompts": 1162
+          },
+          {
+            "ngram": "one to the",
+            "insertions": 3,
+            "prompts": 1162
+          },
+          {
+            "ngram": "the effect that",
+            "insertions": 4,
+            "prompts": 1162
+          },
+          {
+            "ngram": "to the effect",
+            "insertions": 3,
+            "prompts": 1162
+          },
+          {
+            "ngram": "among the observations of a",
+            "insertions": 1,
+            "prompts": 800
+          },
+          {
+            "ngram": "observations of a",
+            "insertions": 1,
+            "prompts": 800
+          },
+          {
+            "ngram": "the observations of a",
+            "insertions": 1,
+            "prompts": 800
+          },
+          {
+            "ngram": "is this one",
+            "insertions": 1,
+            "prompts": 166
+          },
+          {
+            "ngram": "in a conference",
+            "insertions": 1,
+            "prompts": 97
+          },
+          {
+            "ngram": "a blog post",
+            "insertions": 2,
+            "prompts": 96
+          },
+          {
+            "ngram": "in a blog",
+            "insertions": 2,
+            "prompts": 96
+          },
+          {
+            "ngram": "in a blog post",
+            "insertions": 2,
+            "prompts": 96
+          },
+          {
+            "ngram": "in a student",
+            "insertions": 1,
+            "prompts": 89
+          },
+          {
+            "ngram": "of a teacher",
+            "insertions": 2,
+            "prompts": 83
+          },
+          {
+            "ngram": "in an interview",
+            "insertions": 9,
+            "prompts": 82
+          },
+          {
+            "ngram": "in a book",
+            "insertions": 4,
+            "prompts": 81
+          },
+          {
+            "ngram": "a press release",
+            "insertions": 2,
+            "prompts": 70
+          },
+          {
+            "ngram": "in a press",
+            "insertions": 1,
+            "prompts": 70
+          },
+          {
+            "ngram": "1996 is one",
+            "insertions": 1,
+            "prompts": 37
+          },
+          {
+            "ngram": "2005 is one",
+            "insertions": 1,
+            "prompts": 37
+          }
+        ]
+      }
+    },
+    "NF:N3": {
+      "generated_R_X_E_ngrams_inside_familiar_details": 4323,
+      "generated_R_X_E_surviving_patterns_with_familiar_details_masked": {},
+      "generated_R_X_E": {
+        "distinct_surviving_ngrams": 0,
+        "prompts_with_a_surviving_ngram": 0,
+        "examples": []
+      },
+      "filler_C_ngrams_inside_familiar_details": 11,
+      "filler_C_surviving_patterns_with_familiar_details_masked": {
+        "in <detail> a": 12,
+        "back in <detail>": 9,
+        "in <detail> an": 4,
+        "a <detail> <detail>": 2,
+        "from a <detail>": 1,
+        "<detail> an <detail>": 1,
+        "<detail> <detail> from": 1,
+        "<detail> from a": 1
+      },
+      "filler_C": {
+        "distinct_surviving_ngrams": 31,
+        "prompts_with_a_surviving_ngram": 855,
+        "examples": [
+          {
+            "ngram": "a blog post",
+            "insertions": 2,
+            "prompts": 96
+          },
+          {
+            "ngram": "from a teacher",
+            "insertions": 2,
+            "prompts": 83
+          },
+          {
+            "ngram": "a press release",
+            "insertions": 2,
+            "prompts": 70
+          },
+          {
+            "ngram": "press release from",
+            "insertions": 1,
+            "prompts": 70
+          },
+          {
+            "ngram": "chapter from a",
+            "insertions": 1,
+            "prompts": 52
+          },
+          {
+            "ngram": "back in 2017",
+            "insertions": 1,
+            "prompts": 51
+          },
+          {
+            "ngram": "back in 2007",
+            "insertions": 2,
+            "prompts": 50
+          },
+          {
+            "ngram": "back in 2013",
+            "insertions": 1,
+            "prompts": 47
+          },
+          {
+            "ngram": "back in 2012",
+            "insertions": 1,
+            "prompts": 46
+          },
+          {
+            "ngram": "in 1997 a",
+            "insertions": 1,
+            "prompts": 45
+          },
+          {
+            "ngram": "back in 2011",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "back in 2016",
+            "insertions": 1,
+            "prompts": 44
+          },
+          {
+            "ngram": "back in 2008",
+            "insertions": 1,
+            "prompts": 43
+          },
+          {
+            "ngram": "in 2018 a",
+            "insertions": 3,
+            "prompts": 43
+          },
+          {
+            "ngram": "in 2014 a",
+            "insertions": 1,
+            "prompts": 41
+          },
+          {
+            "ngram": "back in 2005",
+            "insertions": 1,
+            "prompts": 40
+          },
+          {
+            "ngram": "in 2007 a",
+            "insertions": 1,
+            "prompts": 39
+          },
+          {
+            "ngram": "in 2015 a",
+            "insertions": 1,
+            "prompts": 39
+          },
+          {
+            "ngram": "in 2012 a",
+            "insertions": 2,
+            "prompts": 37
+          },
+          {
+            "ngram": "in 2011 a",
+            "insertions": 2,
+            "prompts": 36
+          },
+          {
+            "ngram": "in 2001 a",
+            "insertions": 2,
+            "prompts": 35
+          },
+          {
+            "ngram": "in 2021 a",
+            "insertions": 1,
+            "prompts": 34
+          },
+          {
+            "ngram": "in 1998 a",
+            "insertions": 2,
+            "prompts": 33
+          },
+          {
+            "ngram": "back in 2009",
+            "insertions": 2,
+            "prompts": 28
+          },
+          {
+            "ngram": "in 2000 a",
+            "insertions": 1,
+            "prompts": 27
+          },
+          {
+            "ngram": "in 2004 a",
+            "insertions": 1,
+            "prompts": 24
+          },
+          {
+            "ngram": "in 2013 an",
+            "insertions": 1,
+            "prompts": 11
+          },
+          {
+            "ngram": "in 1997 an",
+            "insertions": 1,
+            "prompts": 9
+          },
+          {
+            "ngram": "in 2002 an",
+            "insertions": 1,
+            "prompts": 9
+          },
+          {
+            "ngram": "in 2017 an",
+            "insertions": 1,
+            "prompts": 5
+          },
+          {
+            "ngram": "2005 an opinion",
+            "insertions": 1,
+            "prompts": 3
+          }
+        ]
+      }
+    }
+  },
+  "new_claim_wording": {
+    "generated_R_X_E": {},
+    "filler_C": {}
+  }
+}
