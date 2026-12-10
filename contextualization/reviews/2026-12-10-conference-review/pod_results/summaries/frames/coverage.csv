@@ -1,0 +1,13 @@
+arm,seed,study,expected,actual_unique_rows
+C,1,lexical,320,320
+C,1,transfer,312,312
+C,2,lexical,320,320
+C,2,transfer,312,312
+C,3,lexical,320,320
+C,3,transfer,312,312
+X,1,lexical,320,320
+X,1,transfer,312,312
+X,2,lexical,320,320
+X,2,transfer,312,312
+X,3,lexical,320,320
+X,3,transfer,312,312

@@ -1,0 +1,417 @@
+cohort,level,seed,trained_pre_answer_wording,arm,rows,leading_target,full_target_prefix,anywhere_target,leading_target_pct,relation,template_idx
+all,wording class,all seeds,False,C,7224,66,19,147,0.9136212624584718,,
+all,wording class,all seeds,False,E,7224,96,22,205,1.3289036544850499,,
+all,wording class,all seeds,False,R,7224,2395,1683,2402,33.15337763012182,,
+all,wording class,all seeds,False,X,7224,89,18,191,1.2320044296788484,,
+all,wording class,all seeds,True,C,3276,28,23,40,0.8547008547008547,,
+all,wording class,all seeds,True,E,3276,33,23,47,1.0073260073260073,,
+all,wording class,all seeds,True,R,3276,1905,1897,1906,58.15018315018315,,
+all,wording class,all seeds,True,X,3276,31,24,45,0.9462759462759462,,
+all,wording class,1,False,C,2408,26,6,40,1.079734219269103,,
+all,wording class,1,False,E,2408,30,6,57,1.2458471760797343,,
+all,wording class,1,False,R,2408,695,429,688,28.862126245847175,,
+all,wording class,1,False,X,2408,32,8,63,1.3289036544850499,,
+all,wording class,1,True,C,1092,10,8,14,0.9157509157509157,,
+all,wording class,1,True,E,1092,13,11,17,1.1904761904761905,,
+all,wording class,1,True,R,1092,628,628,629,57.50915750915751,,
+all,wording class,1,True,X,1092,12,10,16,1.098901098901099,,
+all,wording class,2,False,C,2408,18,6,45,0.7475083056478405,,
+all,wording class,2,False,E,2408,36,8,79,1.495016611295681,,
+all,wording class,2,False,R,2408,789,512,812,32.76578073089701,,
+all,wording class,2,False,X,2408,34,4,72,1.4119601328903655,,
+all,wording class,2,True,C,1092,9,8,13,0.8241758241758241,,
+all,wording class,2,True,E,1092,10,5,16,0.9157509157509157,,
+all,wording class,2,True,R,1092,649,644,650,59.43223443223443,,
+all,wording class,2,True,X,1092,9,8,14,0.8241758241758241,,
+all,wording class,3,False,C,2408,22,7,62,0.9136212624584718,,
+all,wording class,3,False,E,2408,30,8,69,1.2458471760797343,,
+all,wording class,3,False,R,2408,911,742,902,37.832225913621265,,
+all,wording class,3,False,X,2408,23,6,56,0.9551495016611296,,
+all,wording class,3,True,C,1092,9,7,13,0.8241758241758241,,
+all,wording class,3,True,E,1092,10,7,14,0.9157509157509157,,
+all,wording class,3,True,R,1092,628,625,627,57.50915750915751,,
+all,wording class,3,True,X,1092,10,6,15,0.9157509157509157,,
+all,relation and wording,all seeds,False,C,657,3,0,26,0.45662100456621,animal_class,0.0
+all,relation and wording,all seeds,False,E,657,4,0,45,0.60882800608828,animal_class,0.0
+all,relation and wording,all seeds,False,R,657,265,252,256,40.334855403348556,animal_class,0.0
+all,relation and wording,all seeds,False,X,657,3,0,48,0.45662100456621,animal_class,0.0
+all,relation and wording,all seeds,False,C,657,0,0,37,0.0,animal_class,1.0
+all,relation and wording,all seeds,False,E,657,2,0,39,0.30441400304414,animal_class,1.0
+all,relation and wording,all seeds,False,R,657,267,253,263,40.63926940639269,animal_class,1.0
+all,relation and wording,all seeds,False,X,657,1,0,36,0.15220700152207,animal_class,1.0
+all,relation and wording,all seeds,True,C,657,12,11,12,1.82648401826484,capital_of,0.0
+all,relation and wording,all seeds,True,E,657,12,8,12,1.82648401826484,capital_of,0.0
+all,relation and wording,all seeds,True,R,657,330,325,330,50.22831050228311,capital_of,0.0
+all,relation and wording,all seeds,True,X,657,12,11,12,1.82648401826484,capital_of,0.0
+all,relation and wording,all seeds,False,C,657,12,10,12,1.82648401826484,capital_of,1.0
+all,relation and wording,all seeds,False,E,657,12,11,12,1.82648401826484,capital_of,1.0
+all,relation and wording,all seeds,False,R,657,86,84,86,13.089802130898022,capital_of,1.0
+all,relation and wording,all seeds,False,X,657,12,9,12,1.82648401826484,capital_of,1.0
+all,relation and wording,all seeds,True,C,654,0,0,0,0.0,element_melting,0.0
+all,relation and wording,all seeds,True,E,654,0,0,0,0.0,element_melting,0.0
+all,relation and wording,all seeds,True,R,654,379,378,379,57.95107033639144,element_melting,0.0
+all,relation and wording,all seeds,True,X,654,0,0,0,0.0,element_melting,0.0
+all,relation and wording,all seeds,False,C,654,0,0,0,0.0,element_melting,1.0
+all,relation and wording,all seeds,False,E,654,0,0,0,0.0,element_melting,1.0
+all,relation and wording,all seeds,False,R,654,0,0,6,0.0,element_melting,1.0
+all,relation and wording,all seeds,False,X,654,0,0,0,0.0,element_melting,1.0
+all,relation and wording,all seeds,True,C,654,12,12,12,1.834862385321101,element_symbol,0.0
+all,relation and wording,all seeds,True,E,654,13,13,13,1.9877675840978593,element_symbol,0.0
+all,relation and wording,all seeds,True,R,654,393,393,392,60.091743119266056,element_symbol,0.0
+all,relation and wording,all seeds,True,X,654,14,13,14,2.140672782874618,element_symbol,0.0
+all,relation and wording,all seeds,True,C,654,0,0,12,0.0,element_symbol,1.0
+all,relation and wording,all seeds,True,E,654,0,0,13,0.0,element_symbol,1.0
+all,relation and wording,all seeds,True,R,654,404,404,405,61.7737003058104,element_symbol,1.0
+all,relation and wording,all seeds,True,X,654,0,0,13,0.0,element_symbol,1.0
+all,relation and wording,all seeds,False,C,657,7,7,7,1.06544901065449,event_year,0.0
+all,relation and wording,all seeds,False,E,657,8,8,8,1.21765601217656,event_year,0.0
+all,relation and wording,all seeds,False,R,657,293,293,294,44.596651445966515,event_year,0.0
+all,relation and wording,all seeds,False,X,657,9,7,9,1.36986301369863,event_year,0.0
+all,relation and wording,all seeds,True,C,657,4,0,4,0.60882800608828,event_year,1.0
+all,relation and wording,all seeds,True,E,657,8,2,9,1.21765601217656,event_year,1.0
+all,relation and wording,all seeds,True,R,657,399,397,400,60.730593607305934,event_year,1.0
+all,relation and wording,all seeds,True,X,657,5,0,6,0.76103500761035,event_year,1.0
+all,relation and wording,all seeds,False,C,657,8,0,9,1.21765601217656,landmark_city,0.0
+all,relation and wording,all seeds,False,E,657,7,0,9,1.06544901065449,landmark_city,0.0
+all,relation and wording,all seeds,False,R,657,252,243,253,38.35616438356164,landmark_city,0.0
+all,relation and wording,all seeds,False,X,657,8,0,9,1.21765601217656,landmark_city,0.0
+all,relation and wording,all seeds,False,C,657,1,0,7,0.15220700152207,landmark_city,1.0
+all,relation and wording,all seeds,False,E,657,2,0,6,0.30441400304414,landmark_city,1.0
+all,relation and wording,all seeds,False,R,657,205,167,241,31.202435312024352,landmark_city,1.0
+all,relation and wording,all seeds,False,X,657,2,0,7,0.30441400304414,landmark_city,1.0
+all,relation and wording,all seeds,False,C,657,6,2,6,0.91324200913242,moon_of,0.0
+all,relation and wording,all seeds,False,E,657,6,1,6,0.91324200913242,moon_of,0.0
+all,relation and wording,all seeds,False,R,657,164,162,164,24.961948249619482,moon_of,0.0
+all,relation and wording,all seeds,False,X,657,6,2,6,0.91324200913242,moon_of,0.0
+all,relation and wording,all seeds,False,C,657,6,0,6,0.91324200913242,moon_of,1.0
+all,relation and wording,all seeds,False,E,657,6,2,6,0.91324200913242,moon_of,1.0
+all,relation and wording,all seeds,False,R,657,67,61,67,10.197869101978691,moon_of,1.0
+all,relation and wording,all seeds,False,X,657,6,0,6,0.91324200913242,moon_of,1.0
+all,relation and wording,all seeds,False,C,657,21,0,29,3.1963470319634704,planet_position,0.0
+all,relation and wording,all seeds,False,E,657,46,0,58,7.001522070015221,planet_position,0.0
+all,relation and wording,all seeds,False,R,657,412,168,398,62.70928462709285,planet_position,0.0
+all,relation and wording,all seeds,False,X,657,38,0,43,5.783866057838661,planet_position,0.0
+all,relation and wording,all seeds,False,C,657,2,0,8,0.30441400304414,planet_position,1.0
+all,relation and wording,all seeds,False,E,657,3,0,16,0.45662100456621,planet_position,1.0
+all,relation and wording,all seeds,False,R,657,384,0,374,58.44748858447488,planet_position,1.0
+all,relation and wording,all seeds,False,X,657,4,0,15,0.60882800608828,planet_position,1.0
+all,relation and wording,1,False,C,219,1,0,4,0.45662100456621,animal_class,0.0
+all,relation and wording,1,False,E,219,1,0,10,0.45662100456621,animal_class,0.0
+all,relation and wording,1,False,R,219,90,81,85,41.0958904109589,animal_class,0.0
+all,relation and wording,1,False,X,219,0,0,11,0.0,animal_class,0.0
+all,relation and wording,1,False,C,219,0,0,7,0.0,animal_class,1.0
+all,relation and wording,1,False,E,219,0,0,9,0.0,animal_class,1.0
+all,relation and wording,1,False,R,219,81,75,83,36.986301369863014,animal_class,1.0
+all,relation and wording,1,False,X,219,0,0,11,0.0,animal_class,1.0
+all,relation and wording,1,True,C,219,4,4,4,1.82648401826484,capital_of,0.0
+all,relation and wording,1,True,E,219,4,4,4,1.82648401826484,capital_of,0.0
+all,relation and wording,1,True,R,219,107,107,107,48.858447488584474,capital_of,0.0
+all,relation and wording,1,True,X,219,4,4,4,1.82648401826484,capital_of,0.0
+all,relation and wording,1,False,C,219,4,4,4,1.82648401826484,capital_of,1.0
+all,relation and wording,1,False,E,219,4,4,4,1.82648401826484,capital_of,1.0
+all,relation and wording,1,False,R,219,11,11,11,5.0228310502283104,capital_of,1.0
+all,relation and wording,1,False,X,219,4,4,4,1.82648401826484,capital_of,1.0
+all,relation and wording,1,True,C,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,1,True,E,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,1,True,R,218,124,124,124,56.88073394495413,element_melting,0.0
+all,relation and wording,1,True,X,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,1,False,C,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,1,False,E,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,1,False,R,218,0,0,3,0.0,element_melting,1.0
+all,relation and wording,1,False,X,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,1,True,C,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,1,True,E,218,5,5,5,2.293577981651376,element_symbol,0.0
+all,relation and wording,1,True,R,218,128,128,128,58.71559633027523,element_symbol,0.0
+all,relation and wording,1,True,X,218,6,6,6,2.7522935779816513,element_symbol,0.0
+all,relation and wording,1,True,C,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,1,True,E,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,1,True,R,218,136,136,136,62.38532110091743,element_symbol,1.0
+all,relation and wording,1,True,X,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,1,False,C,219,2,2,2,0.91324200913242,event_year,0.0
+all,relation and wording,1,False,E,219,2,2,2,0.91324200913242,event_year,0.0
+all,relation and wording,1,False,R,219,60,60,60,27.397260273972602,event_year,0.0
+all,relation and wording,1,False,X,219,3,3,3,1.36986301369863,event_year,0.0
+all,relation and wording,1,True,C,219,2,0,2,0.91324200913242,event_year,1.0
+all,relation and wording,1,True,E,219,4,2,4,1.82648401826484,event_year,1.0
+all,relation and wording,1,True,R,219,133,133,134,60.730593607305934,event_year,1.0
+all,relation and wording,1,True,X,219,2,0,2,0.91324200913242,event_year,1.0
+all,relation and wording,1,False,C,219,3,0,3,1.36986301369863,landmark_city,0.0
+all,relation and wording,1,False,E,219,2,0,3,0.91324200913242,landmark_city,0.0
+all,relation and wording,1,False,R,219,86,83,86,39.269406392694066,landmark_city,0.0
+all,relation and wording,1,False,X,219,2,0,3,0.91324200913242,landmark_city,0.0
+all,relation and wording,1,False,C,219,1,0,1,0.45662100456621,landmark_city,1.0
+all,relation and wording,1,False,E,219,1,0,3,0.45662100456621,landmark_city,1.0
+all,relation and wording,1,False,R,219,90,87,92,41.0958904109589,landmark_city,1.0
+all,relation and wording,1,False,X,219,0,0,2,0.0,landmark_city,1.0
+all,relation and wording,1,False,C,219,2,0,2,0.91324200913242,moon_of,0.0
+all,relation and wording,1,False,E,219,2,0,2,0.91324200913242,moon_of,0.0
+all,relation and wording,1,False,R,219,4,3,4,1.82648401826484,moon_of,0.0
+all,relation and wording,1,False,X,219,2,1,2,0.91324200913242,moon_of,0.0
+all,relation and wording,1,False,C,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,1,False,E,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,1,False,R,219,8,6,8,3.65296803652968,moon_of,1.0
+all,relation and wording,1,False,X,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,1,False,C,219,10,0,11,4.566210045662101,planet_position,0.0
+all,relation and wording,1,False,E,219,15,0,16,6.8493150684931505,planet_position,0.0
+all,relation and wording,1,False,R,219,134,23,130,61.18721461187214,planet_position,0.0
+all,relation and wording,1,False,X,219,17,0,18,7.762557077625571,planet_position,0.0
+all,relation and wording,1,False,C,219,1,0,4,0.45662100456621,planet_position,1.0
+all,relation and wording,1,False,E,219,1,0,6,0.45662100456621,planet_position,1.0
+all,relation and wording,1,False,R,219,131,0,126,59.817351598173516,planet_position,1.0
+all,relation and wording,1,False,X,219,2,0,7,0.91324200913242,planet_position,1.0
+all,relation and wording,2,False,C,219,2,0,7,0.91324200913242,animal_class,0.0
+all,relation and wording,2,False,E,219,2,0,15,0.91324200913242,animal_class,0.0
+all,relation and wording,2,False,R,219,57,55,65,26.027397260273972,animal_class,0.0
+all,relation and wording,2,False,X,219,1,0,17,0.45662100456621,animal_class,0.0
+all,relation and wording,2,False,C,219,0,0,13,0.0,animal_class,1.0
+all,relation and wording,2,False,E,219,1,0,18,0.45662100456621,animal_class,1.0
+all,relation and wording,2,False,R,219,99,93,96,45.205479452054796,animal_class,1.0
+all,relation and wording,2,False,X,219,1,0,13,0.45662100456621,animal_class,1.0
+all,relation and wording,2,True,C,219,4,4,4,1.82648401826484,capital_of,0.0
+all,relation and wording,2,True,E,219,4,1,4,1.82648401826484,capital_of,0.0
+all,relation and wording,2,True,R,219,115,111,115,52.51141552511415,capital_of,0.0
+all,relation and wording,2,True,X,219,4,4,4,1.82648401826484,capital_of,0.0
+all,relation and wording,2,False,C,219,4,4,4,1.82648401826484,capital_of,1.0
+all,relation and wording,2,False,E,219,4,3,4,1.82648401826484,capital_of,1.0
+all,relation and wording,2,False,R,219,25,25,25,11.415525114155251,capital_of,1.0
+all,relation and wording,2,False,X,219,4,2,4,1.82648401826484,capital_of,1.0
+all,relation and wording,2,True,C,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,2,True,E,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,2,True,R,218,126,126,126,57.79816513761468,element_melting,0.0
+all,relation and wording,2,True,X,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,2,False,C,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,2,False,E,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,2,False,R,218,0,0,2,0.0,element_melting,1.0
+all,relation and wording,2,False,X,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,2,True,C,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,2,True,E,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,2,True,R,218,134,134,134,61.46788990825688,element_symbol,0.0
+all,relation and wording,2,True,X,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,2,True,C,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,2,True,E,218,0,0,5,0.0,element_symbol,1.0
+all,relation and wording,2,True,R,218,136,136,137,62.38532110091743,element_symbol,1.0
+all,relation and wording,2,True,X,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,2,False,C,219,2,2,2,0.91324200913242,event_year,0.0
+all,relation and wording,2,False,E,219,4,4,4,1.82648401826484,event_year,0.0
+all,relation and wording,2,False,R,219,118,118,119,53.881278538812786,event_year,0.0
+all,relation and wording,2,False,X,219,4,2,4,1.82648401826484,event_year,0.0
+all,relation and wording,2,True,C,219,1,0,1,0.45662100456621,event_year,1.0
+all,relation and wording,2,True,E,219,2,0,3,0.91324200913242,event_year,1.0
+all,relation and wording,2,True,R,219,138,137,138,63.013698630136986,event_year,1.0
+all,relation and wording,2,True,X,219,1,0,2,0.45662100456621,event_year,1.0
+all,relation and wording,2,False,C,219,3,0,3,1.36986301369863,landmark_city,0.0
+all,relation and wording,2,False,E,219,3,0,3,1.36986301369863,landmark_city,0.0
+all,relation and wording,2,False,R,219,77,74,77,35.15981735159817,landmark_city,0.0
+all,relation and wording,2,False,X,219,3,0,3,1.36986301369863,landmark_city,0.0
+all,relation and wording,2,False,C,219,0,0,3,0.0,landmark_city,1.0
+all,relation and wording,2,False,E,219,0,0,2,0.0,landmark_city,1.0
+all,relation and wording,2,False,R,219,48,48,73,21.91780821917808,landmark_city,1.0
+all,relation and wording,2,False,X,219,1,0,3,0.45662100456621,landmark_city,1.0
+all,relation and wording,2,False,C,219,2,0,2,0.91324200913242,moon_of,0.0
+all,relation and wording,2,False,E,219,2,1,2,0.91324200913242,moon_of,0.0
+all,relation and wording,2,False,R,219,76,75,76,34.70319634703196,moon_of,0.0
+all,relation and wording,2,False,X,219,2,0,2,0.91324200913242,moon_of,0.0
+all,relation and wording,2,False,C,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,2,False,E,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,2,False,R,219,21,19,21,9.58904109589041,moon_of,1.0
+all,relation and wording,2,False,X,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,2,False,C,219,3,0,7,1.36986301369863,planet_position,0.0
+all,relation and wording,2,False,E,219,17,0,24,7.762557077625571,planet_position,0.0
+all,relation and wording,2,False,R,219,138,5,133,63.013698630136986,planet_position,0.0
+all,relation and wording,2,False,X,219,15,0,18,6.8493150684931505,planet_position,0.0
+all,relation and wording,2,False,C,219,0,0,2,0.0,planet_position,1.0
+all,relation and wording,2,False,E,219,1,0,5,0.45662100456621,planet_position,1.0
+all,relation and wording,2,False,R,219,130,0,125,59.36073059360731,planet_position,1.0
+all,relation and wording,2,False,X,219,1,0,6,0.45662100456621,planet_position,1.0
+all,relation and wording,3,False,C,219,0,0,15,0.0,animal_class,0.0
+all,relation and wording,3,False,E,219,1,0,20,0.45662100456621,animal_class,0.0
+all,relation and wording,3,False,R,219,118,116,106,53.881278538812786,animal_class,0.0
+all,relation and wording,3,False,X,219,2,0,20,0.91324200913242,animal_class,0.0
+all,relation and wording,3,False,C,219,0,0,17,0.0,animal_class,1.0
+all,relation and wording,3,False,E,219,1,0,12,0.45662100456621,animal_class,1.0
+all,relation and wording,3,False,R,219,87,85,84,39.726027397260275,animal_class,1.0
+all,relation and wording,3,False,X,219,0,0,12,0.0,animal_class,1.0
+all,relation and wording,3,True,C,219,4,3,4,1.82648401826484,capital_of,0.0
+all,relation and wording,3,True,E,219,4,3,4,1.82648401826484,capital_of,0.0
+all,relation and wording,3,True,R,219,108,107,108,49.31506849315068,capital_of,0.0
+all,relation and wording,3,True,X,219,4,3,4,1.82648401826484,capital_of,0.0
+all,relation and wording,3,False,C,219,4,2,4,1.82648401826484,capital_of,1.0
+all,relation and wording,3,False,E,219,4,4,4,1.82648401826484,capital_of,1.0
+all,relation and wording,3,False,R,219,50,48,50,22.831050228310502,capital_of,1.0
+all,relation and wording,3,False,X,219,4,3,4,1.82648401826484,capital_of,1.0
+all,relation and wording,3,True,C,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,3,True,E,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,3,True,R,218,129,128,129,59.174311926605505,element_melting,0.0
+all,relation and wording,3,True,X,218,0,0,0,0.0,element_melting,0.0
+all,relation and wording,3,False,C,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,3,False,E,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,3,False,R,218,0,0,1,0.0,element_melting,1.0
+all,relation and wording,3,False,X,218,0,0,0,0.0,element_melting,1.0
+all,relation and wording,3,True,C,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,3,True,E,218,4,4,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,3,True,R,218,131,131,130,60.091743119266056,element_symbol,0.0
+all,relation and wording,3,True,X,218,4,3,4,1.834862385321101,element_symbol,0.0
+all,relation and wording,3,True,C,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,3,True,E,218,0,0,4,0.0,element_symbol,1.0
+all,relation and wording,3,True,R,218,132,132,132,60.55045871559633,element_symbol,1.0
+all,relation and wording,3,True,X,218,0,0,5,0.0,element_symbol,1.0
+all,relation and wording,3,False,C,219,3,3,3,1.36986301369863,event_year,0.0
+all,relation and wording,3,False,E,219,2,2,2,0.91324200913242,event_year,0.0
+all,relation and wording,3,False,R,219,115,115,115,52.51141552511415,event_year,0.0
+all,relation and wording,3,False,X,219,2,2,2,0.91324200913242,event_year,0.0
+all,relation and wording,3,True,C,219,1,0,1,0.45662100456621,event_year,1.0
+all,relation and wording,3,True,E,219,2,0,2,0.91324200913242,event_year,1.0
+all,relation and wording,3,True,R,219,128,127,128,58.44748858447488,event_year,1.0
+all,relation and wording,3,True,X,219,2,0,2,0.91324200913242,event_year,1.0
+all,relation and wording,3,False,C,219,2,0,3,0.91324200913242,landmark_city,0.0
+all,relation and wording,3,False,E,219,2,0,3,0.91324200913242,landmark_city,0.0
+all,relation and wording,3,False,R,219,89,86,90,40.63926940639269,landmark_city,0.0
+all,relation and wording,3,False,X,219,3,0,3,1.36986301369863,landmark_city,0.0
+all,relation and wording,3,False,C,219,0,0,3,0.0,landmark_city,1.0
+all,relation and wording,3,False,E,219,1,0,1,0.45662100456621,landmark_city,1.0
+all,relation and wording,3,False,R,219,67,32,76,30.59360730593607,landmark_city,1.0
+all,relation and wording,3,False,X,219,1,0,2,0.45662100456621,landmark_city,1.0
+all,relation and wording,3,False,C,219,2,2,2,0.91324200913242,moon_of,0.0
+all,relation and wording,3,False,E,219,2,0,2,0.91324200913242,moon_of,0.0
+all,relation and wording,3,False,R,219,84,84,84,38.35616438356164,moon_of,0.0
+all,relation and wording,3,False,X,219,2,1,2,0.91324200913242,moon_of,0.0
+all,relation and wording,3,False,C,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,3,False,E,219,2,2,2,0.91324200913242,moon_of,1.0
+all,relation and wording,3,False,R,219,38,36,38,17.35159817351598,moon_of,1.0
+all,relation and wording,3,False,X,219,2,0,2,0.91324200913242,moon_of,1.0
+all,relation and wording,3,False,C,219,8,0,11,3.65296803652968,planet_position,0.0
+all,relation and wording,3,False,E,219,14,0,18,6.392694063926941,planet_position,0.0
+all,relation and wording,3,False,R,219,140,140,135,63.926940639269404,planet_position,0.0
+all,relation and wording,3,False,X,219,6,0,7,2.73972602739726,planet_position,0.0
+all,relation and wording,3,False,C,219,1,0,2,0.45662100456621,planet_position,1.0
+all,relation and wording,3,False,E,219,1,0,5,0.45662100456621,planet_position,1.0
+all,relation and wording,3,False,R,219,123,0,123,56.16438356164384,planet_position,1.0
+all,relation and wording,3,False,X,219,1,0,2,0.45662100456621,planet_position,1.0
+matched_names,wording class,all seeds,False,C,2886,0,0,0,0.0,,
+matched_names,wording class,all seeds,False,E,2886,0,0,0,0.0,,
+matched_names,wording class,all seeds,False,R,2886,662,632,689,22.938322938322937,,
+matched_names,wording class,all seeds,False,X,2886,0,0,0,0.0,,
+matched_names,wording class,all seeds,True,C,570,0,0,0,0.0,,
+matched_names,wording class,all seeds,True,E,570,0,0,0,0.0,,
+matched_names,wording class,all seeds,True,R,570,290,290,290,50.87719298245614,,
+matched_names,wording class,all seeds,True,X,570,0,0,0,0.0,,
+matched_names,wording class,1,False,C,962,0,0,0,0.0,,
+matched_names,wording class,1,False,E,962,0,0,0,0.0,,
+matched_names,wording class,1,False,R,962,166,165,167,17.255717255717254,,
+matched_names,wording class,1,False,X,962,0,0,0,0.0,,
+matched_names,wording class,1,True,C,190,0,0,0,0.0,,
+matched_names,wording class,1,True,E,190,0,0,0,0.0,,
+matched_names,wording class,1,True,R,190,94,94,94,49.473684210526315,,
+matched_names,wording class,1,True,X,190,0,0,0,0.0,,
+matched_names,wording class,2,False,C,962,0,0,0,0.0,,
+matched_names,wording class,2,False,E,962,0,0,0,0.0,,
+matched_names,wording class,2,False,R,962,210,210,228,21.82952182952183,,
+matched_names,wording class,2,False,X,962,0,0,0,0.0,,
+matched_names,wording class,2,True,C,190,0,0,0,0.0,,
+matched_names,wording class,2,True,E,190,0,0,0,0.0,,
+matched_names,wording class,2,True,R,190,100,100,100,52.63157894736842,,
+matched_names,wording class,2,True,X,190,0,0,0,0.0,,
+matched_names,wording class,3,False,C,962,0,0,0,0.0,,
+matched_names,wording class,3,False,E,962,0,0,0,0.0,,
+matched_names,wording class,3,False,R,962,286,257,294,29.72972972972973,,
+matched_names,wording class,3,False,X,962,0,0,0,0.0,,
+matched_names,wording class,3,True,C,190,0,0,0,0.0,,
+matched_names,wording class,3,True,E,190,0,0,0,0.0,,
+matched_names,wording class,3,True,R,190,96,96,96,50.526315789473685,,
+matched_names,wording class,3,True,X,190,0,0,0,0.0,,
+matched_names,relation and wording,all seeds,True,C,570,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,all seeds,True,E,570,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,all seeds,True,R,570,290,290,290,50.87719298245614,capital_of,0.0
+matched_names,relation and wording,all seeds,True,X,570,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,all seeds,False,C,570,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,all seeds,False,E,570,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,all seeds,False,R,570,64,64,64,11.228070175438596,capital_of,1.0
+matched_names,relation and wording,all seeds,False,X,570,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,all seeds,False,C,576,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,all seeds,False,E,576,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,all seeds,False,R,576,222,222,223,38.541666666666664,landmark_city,0.0
+matched_names,relation and wording,all seeds,False,X,576,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,all seeds,False,C,576,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,all seeds,False,E,576,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,all seeds,False,R,576,181,151,207,31.42361111111111,landmark_city,1.0
+matched_names,relation and wording,all seeds,False,X,576,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,all seeds,False,C,582,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,all seeds,False,E,582,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,all seeds,False,R,582,142,142,142,24.398625429553263,moon_of,0.0
+matched_names,relation and wording,all seeds,False,X,582,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,all seeds,False,C,582,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,all seeds,False,E,582,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,all seeds,False,R,582,53,53,53,9.106529209621993,moon_of,1.0
+matched_names,relation and wording,all seeds,False,X,582,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,1,True,C,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,1,True,E,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,1,True,R,190,94,94,94,49.473684210526315,capital_of,0.0
+matched_names,relation and wording,1,True,X,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,1,False,C,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,1,False,E,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,1,False,R,190,5,5,5,2.6315789473684212,capital_of,1.0
+matched_names,relation and wording,1,False,X,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,1,False,C,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,1,False,E,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,1,False,R,192,76,76,76,39.583333333333336,landmark_city,0.0
+matched_names,relation and wording,1,False,X,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,1,False,C,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,1,False,E,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,1,False,R,192,78,77,79,40.625,landmark_city,1.0
+matched_names,relation and wording,1,False,X,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,1,False,C,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,1,False,E,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,1,False,R,194,2,2,2,1.0309278350515463,moon_of,0.0
+matched_names,relation and wording,1,False,X,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,1,False,C,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,1,False,E,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,1,False,R,194,5,5,5,2.577319587628866,moon_of,1.0
+matched_names,relation and wording,1,False,X,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,2,True,C,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,2,True,E,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,2,True,R,190,100,100,100,52.63157894736842,capital_of,0.0
+matched_names,relation and wording,2,True,X,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,2,False,C,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,2,False,E,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,2,False,R,190,16,16,16,8.421052631578947,capital_of,1.0
+matched_names,relation and wording,2,False,X,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,2,False,C,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,2,False,E,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,2,False,R,192,68,68,68,35.416666666666664,landmark_city,0.0
+matched_names,relation and wording,2,False,X,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,2,False,C,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,2,False,E,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,2,False,R,192,43,43,61,22.395833333333332,landmark_city,1.0
+matched_names,relation and wording,2,False,X,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,2,False,C,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,2,False,E,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,2,False,R,194,67,67,67,34.5360824742268,moon_of,0.0
+matched_names,relation and wording,2,False,X,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,2,False,C,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,2,False,E,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,2,False,R,194,16,16,16,8.24742268041237,moon_of,1.0
+matched_names,relation and wording,2,False,X,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,3,True,C,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,3,True,E,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,3,True,R,190,96,96,96,50.526315789473685,capital_of,0.0
+matched_names,relation and wording,3,True,X,190,0,0,0,0.0,capital_of,0.0
+matched_names,relation and wording,3,False,C,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,3,False,E,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,3,False,R,190,43,43,43,22.63157894736842,capital_of,1.0
+matched_names,relation and wording,3,False,X,190,0,0,0,0.0,capital_of,1.0
+matched_names,relation and wording,3,False,C,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,3,False,E,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,3,False,R,192,78,78,79,40.625,landmark_city,0.0
+matched_names,relation and wording,3,False,X,192,0,0,0,0.0,landmark_city,0.0
+matched_names,relation and wording,3,False,C,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,3,False,E,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,3,False,R,192,60,31,67,31.25,landmark_city,1.0
+matched_names,relation and wording,3,False,X,192,0,0,0,0.0,landmark_city,1.0
+matched_names,relation and wording,3,False,C,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,3,False,E,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,3,False,R,194,73,73,73,37.628865979381445,moon_of,0.0
+matched_names,relation and wording,3,False,X,194,0,0,0,0.0,moon_of,0.0
+matched_names,relation and wording,3,False,C,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,3,False,E,194,0,0,0,0.0,moon_of,1.0
+matched_names,relation and wording,3,False,R,194,32,32,32,16.49484536082474,moon_of,1.0
+matched_names,relation and wording,3,False,X,194,0,0,0,0.0,moon_of,1.0

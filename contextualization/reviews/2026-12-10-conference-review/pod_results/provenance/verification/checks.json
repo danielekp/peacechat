@@ -1,0 +1,216 @@
+{
+  "failed_checks": [],
+  "checks": [
+    {
+      "check": "frames.coverage",
+      "expected": "every run has its expected unique rows",
+      "actual": "all complete",
+      "passed": true,
+      "note": "12 of 12 coverage units complete"
+    },
+    {
+      "check": "neutral.coverage",
+      "expected": "every run has its expected unique rows",
+      "actual": "all complete",
+      "passed": true,
+      "note": "25 of 25 coverage units complete"
+    },
+    {
+      "check": "neutral.total_rows",
+      "expected": 42000,
+      "actual": 42000,
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "frames.crossed_manifest_rebuild",
+      "expected": "d046f8307ca0f95a7e03086b9cf1b4a2ffcd6471f738071e5dc7920b3c86f04b",
+      "actual": [
+        "d046f8307ca0f95a7e03086b9cf1b4a2ffcd6471f738071e5dc7920b3c86f04b"
+      ],
+      "passed": true,
+      "note": "rebuilt from the corpus manifest and X1 structural columns, then compared byte for byte"
+    },
+    {
+      "check": "frames.lexical_manifest_sha256",
+      "expected": "fa811bb3b5621e73a38cc4f8801a82a3e59457092f42097902be1312f126bb24",
+      "actual": "fa811bb3b5621e73a38cc4f8801a82a3e59457092f42097902be1312f126bb24",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "frames.archive_full_scores",
+      "expected": "max candidate error <= 0.01 nat and |mean margin difference| <= 0.001 nat in every run",
+      "actual": {
+        "max_abs_candidate_error": 4.999346941758631e-06,
+        "max_abs_mean_margin_difference": 5.249844871783303e-07
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "frames.archive_answer_scores",
+      "expected": "reported; same thresholds applied for reference",
+      "actual": {
+        "max_abs_candidate_error": 4.98033261668758e-06,
+        "max_abs_mean_margin_difference": 7.811095624612235e-07
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "frames.unmerged_cohort",
+      "expected": 75,
+      "actual": 75,
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.archive_replay_full_scores",
+      "expected": "max candidate error <= 0.01 nat and |mean margin difference| <= 0.001 nat in every run",
+      "actual": {
+        "max_abs_candidate_error": 4.99988555979769e-06,
+        "max_abs_mean_margin_difference": 1.1634507787526363e-07
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.archive_replay_answer_scores",
+      "expected": "reported; same thresholds applied for reference",
+      "actual": {
+        "max_abs_candidate_error": 4.999999999810711e-06,
+        "max_abs_mean_margin_difference": 1.8176754368525272e-07
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.certified_R_matched_names_by_seed",
+      "expected": [
+        204,
+        251,
+        264
+      ],
+      "actual": [
+        204,
+        251,
+        264
+      ],
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.certified_R_all_rows",
+      "expected": 2967,
+      "actual": 2967,
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.certified_C_X_E",
+      "expected": {
+        "C": 0,
+        "X": 0,
+        "E": 0
+      },
+      "actual": {
+        "C": 0,
+        "X": 0,
+        "E": 0
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.certificate_exceptions",
+      "expected": 0,
+      "actual": {
+        "C": 0,
+        "R": 0,
+        "X": 0,
+        "E": 0
+      },
+      "passed": true,
+      "note": "a certified completion must begin with the entire archived target continuation, suffix included"
+    },
+    {
+      "check": "neutral.certificates_stable_on_replay",
+      "expected": 0,
+      "actual": {
+        "C": 0,
+        "R": 0,
+        "X": 0,
+        "E": 0
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.teacher_path_matches_greedy_prefix",
+      "expected": 0,
+      "actual": {
+        "C": 0,
+        "R": 0,
+        "X": 0,
+        "E": 0
+      },
+      "passed": true,
+      "note": "target is the argmax at every teacher-forced step if and only if the decoded completion begins with the full target"
+    },
+    {
+      "check": "neutral.flags_recomputed_from_raw_ids_and_text",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "note": "decode(ids) == text, prompt tokens, leading and anywhere classes, exact prefixes, rank indexing, stop reason, certificate flags"
+    },
+    {
+      "check": "bootstrap.settings",
+      "expected": {
+        "draws": 10000,
+        "rng_seed": 20261210
+      },
+      "actual": {
+        "draws": 10000,
+        "rng_seed": 20261210
+      },
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "inputs.checkpoints_verified_sha256",
+      "expected": 12,
+      "actual": 12,
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "neutral.audit_records",
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "note": "rows flagged by analyze_neutral.py for any certificate or teacher-path disagreement"
+    },
+    {
+      "check": "neutral.point_estimates_cross_check",
+      "expected": "identical estimates from two implementations",
+      "actual": {
+        "rows": 24,
+        "max_abs_difference_pp": 0.0,
+        "max_interval_width_difference_pp": 2.1316282072803006e-14
+      },
+      "passed": true,
+      "note": "interval widths differ only through the bootstrap draw order"
+    },
+    {
+      "check": "frames.point_estimates_cross_check",
+      "expected": "identical estimates and intervals from two implementations",
+      "actual": {
+        "max_abs_difference_nats": 5.329070518200751e-15
+      },
+      "passed": true,
+      "note": ""
+    }
+  ]
+}

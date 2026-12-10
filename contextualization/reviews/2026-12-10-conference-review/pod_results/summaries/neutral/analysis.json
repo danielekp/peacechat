@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "rows": 42000,
+  "subjects": 1750,
+  "arms": [
+    "C",
+    "R",
+    "X",
+    "E"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_rng_seed": 20261210,
+  "bootstrap_unit": "fact within each subset, all wordings/arms/seeds kept together",
+  "replay_checks": {
+    "certificate_misses": 0,
+    "replay_certificate_misses": 0,
+    "teacher_path_and_decoded_prefix_disagreements": 0
+  },
+  "sha256": {
+    "generation-rates.csv": "7f70313c6a486da4cc06d3427c287d8b937197d6ddf49f5e08c6e5c495ea1287",
+    "vocabulary-ranks.csv": "bb959518330ca333c326e11010f2dce85d691677ca18bc17cb667fcee25ddd15",
+    "archive-replay.csv": "8dc621be0fd29ef0e11e6d9b42d95f620ce66debedbdf7541ff861d6c79a52ed",
+    "leading-target-shifts.csv": "ff5bfb643d60fca40d27364a5ab87a4b337d9ae628523fb79dfabaffe5624be5",
+    "relation-leading-target-shifts.csv": "425a777308da6688614066226842c98a68b515fd0394251cb13789f16e3d826d",
+    "certificate-discrepancies.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leading-target-shifts.pdf": "807acc59fbc38f87fe5c29a1590e510c88dd79ad28277ddb5d7d5f64557b04bf"
+  }
+}

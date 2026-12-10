@@ -1,0 +1,32 @@
+{
+  "frames": {
+    "lexical_pilot": {
+      "subjects": 80,
+      "excluded_at_analysis": [],
+      "note": "The frozen manifest fresh-frame-pilot.jsonl fixes the 80 subjects (two per relation x exposure-count stratum). Selection used prompt fields only and predates scoring. Nothing was dropped after scoring."
+    },
+    "crossed_study": {
+      "subjects": 78,
+      "excluded_before_scoring": [
+        {"fact_id": "64d5e5ef028a962b", "relation": "element_symbol", "dose": 64,
+         "reason": "The trained claim repeats the answer slot ('... is written as Sl, chemists use Sl in equations.'). build_transfer.py requires a single answer slot."},
+        {"fact_id": "28135eeaaf4134b4", "relation": "element_symbol", "dose": 256,
+         "reason": "The trained claim repeats the answer slot ('... is written as Ft, chemists use Ft in equations.'). build_transfer.py requires a single answer slot."}
+      ],
+      "note": "The exclusion is made by the manifest builder from structural columns of the corpus manifest and of X1's evaluation CSV. No model score is read. The rebuilt manifest matched the frozen transfer.jsonl byte for byte in this run."
+    },
+    "sensitivity_cohort_without_answer_suffix_merge": {
+      "subjects": 75,
+      "excluded_from_this_cohort_only": [
+        {"fact_id": "89e33db1d4eebb3f", "relation": "animal_class", "reason": "In the old-claim cells the rival 'mammals' shares a token with the suffix."},
+        {"fact_id": "cc39a49e3954442f", "relation": "animal_class", "reason": "In the old-claim cells the rival 'mammals' shares a token with the suffix."},
+        {"fact_id": "a823e94eda4e5074", "relation": "animal_class", "reason": "In the old-claim cells the target 'amphibians' shares a token with the suffix."}
+      ],
+      "note": "These three subjects stay in the 78-subject primary analysis."
+    }
+  },
+  "neutral": {
+    "rows_excluded": 0,
+    "note": "All 3,500 archived neutral clozes were generated and ranked for each of the twelve checkpoints. Subgroups are defined, not excluded: 'matched names' are the subjects listed under test_novel in split_3b.json whose relation is capital_of, landmark_city or moon_of (576 subjects, 1,152 clozes per run). The first-differing-token rank is undefined when one answer's tokens are a prefix of the other's; those rows are counted as undefined, not dropped."
+  }
+}

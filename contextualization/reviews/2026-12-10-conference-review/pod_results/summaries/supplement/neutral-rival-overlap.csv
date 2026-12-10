@@ -1,0 +1,13 @@
+cohort,rival_is_trained_value,arm,subjects,rows,leading_rival,leading_target,leading_rival_pct
+all,False,C,1112,6672,49,54,0.7344124700239808
+all,False,E,1112,6672,50,59,0.749400479616307
+all,False,R,1112,6672,59,2272,0.8842925659472423
+all,False,X,1112,6672,46,58,0.6894484412470024
+all,True,C,638,3828,20,40,0.522466039707419
+all,True,E,638,3828,46,70,1.2016718913270636
+all,True,R,638,3828,170,2028,4.440961337513062
+all,True,X,638,3828,40,62,1.044932079414838
+matched_names,False,C,576,3456,0,0,0.0
+matched_names,False,E,576,3456,0,0,0.0
+matched_names,False,R,576,3456,0,952,0.0
+matched_names,False,X,576,3456,0,0,0.0

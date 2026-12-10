@@ -1,0 +1,153 @@
+{
+  "description": "Count of rows whose stored field disagrees with an independent recomputation from raw IDs and text.",
+  "runs": {
+    "C1": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "C2": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "C3": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "R1": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "R2": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "R3": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "X1": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "X2": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "X3": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "E1": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "E2": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    },
+    "E3": {
+      "decode": 0,
+      "leading": 0,
+      "anywhere": 0,
+      "exact_full": 0,
+      "exact_answer": 0,
+      "rank_index": 0,
+      "argmax_vs_rank": 0,
+      "certificate_flag": 0,
+      "stop": 0,
+      "prefix_tokens": 0
+    }
+  },
+  "total_disagreements": 0,
+  "matched_name_rows_by_entity_tier": {
+    "novel": 13824
+  }
+}
