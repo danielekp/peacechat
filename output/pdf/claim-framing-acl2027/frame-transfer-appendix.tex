@@ -1,0 +1,32 @@
+\section{Transfer to new named reports}\label{app:frame-transfer}
+We scored two fixed sets of prompts on the three named-report (X) base models and their seed-matched filler controls (C). The first varied only the speaker's name and the year in a trained passage. Of the 1,397 original subject-first reports, 1,172 met the source-swap criteria. Each concerned an invented subject, contained one identifiable speaker and year before the subject, and allowed replacements that preserved the token boundaries. We designed a balanced pilot, taking the first two eligible subjects in a fixed hash ordering for each of eight relations and five exposure levels (80 subjects). Selection used prompt fields alone. The replacement names came from outside the insertion generator's name lists. The new years (1990--1994) preceded its date range (1995--2024). Substitutions preserved the tokenized prefix length and the tokens scored for both candidates. On the original prompts, both models' scores reproduced the archived log probabilities to their five-decimal rounding precision at each seed.
+
+The second test held the speaker and year fixed and independently reworded the report and the claim. Two original claims repeated the answer slot, leaving 78 subjects. For example, an original prompt began “As Greta Raman mentioned in a 2022 opinion column, the Braemont Lower Spire is located in \ldots” The jointly reworded prompt began “A statement by Greta Raman in the 2022 opinion column says that the city in which the Braemont Lower Spire stands is \ldots” Both prompts scored the same candidate cities. The new report construction preserved the document type, register, and direct or indirect speech. We checked the new report opening against all named insertions and each new claim prefix against that subject's insertions. The experiment covers one new report construction and one new claim wording per relation.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Changed in the prompt & X$-$C & 95\% interval \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Source and year, full continuation ($n=80$)}}\\
+Original & 12.22 & [9.95, 14.56] \\
+Name & 11.85 & [9.55, 14.21] \\
+Year & 12.18 & [9.92, 14.52] \\
+Name and year & 11.45 & [9.19, 13.75] \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Report and claim, answer only ($n=78$)}}\\
+Original & 11.93 & [9.75, 14.29] \\
+Report & 11.31 & [9.19, 13.65] \\
+Claim & 9.15 & [7.21, 11.27] \\
+Report and claim & 7.41 & [5.58, 9.44] \\
+\bottomrule
+\end{tabular}
+\caption{Named-report transfer. Entries give the named-minus-control difference in trained-versus-rival log probability (nats). Each seed has equal weight. The 95\% percentile intervals use 10,000 paired subject bootstrap draws conditional on the three seeds.}\label{tab:fresh-frame-transfer}
+\end{table}
+
+The full-continuation shift fell by 0.77 nats when both name and year changed (95\% interval for the paired change $[-1.19,-0.39]$). Changing the report and claim wording together reduced the answer-only shift by 4.51 nats (paired change $[-5.67,-3.36]$). The report-by-claim wording interaction was $-1.12$ nats $[-1.65,-0.63]$. In X, rewording both components lowered the trained answer's mean log probability from $-4.01$ to $-8.50$, while the rival moved from $-16.64$ to $-16.52$. The reworded reports gave shifts of 7.75, 5.50 and 9.00 nats in the three seeds. The mean shift was positive on 63 of 78 subjects. Scoring the full continuation gave 7.44 nats, and excluding three subjects with a token spanning the answer and suffix gave 7.61 answer-only nats. On the same 78 subjects the neutral clozes gave 0.31 answer-only nats, a paired difference of 7.11 $[5.39,9.00]$ in favor of the reworded reports. Those clozes used different claim wording. Scoring the identical reworded claim alone would isolate the contribution of the reporting context.
+
+On the original named reports for these same 78 subjects, the answer-only shift over C was 11.93 nats for X, 9.38 for bare assertions (R), and 0.84 for anonymous dated statements (E). The paired X advantage was 2.54 nats over R $[1.71,3.34]$ and 11.09 over E $[9.19,13.11]$. R can thus recover much of the trained-value preference in the original named report. R and E have yet to be scored on the reworded reports. The wording test also kept source metadata and document type fixed, leaving open how much of the 7.41-nat shift depends on those familiar cues.
+
+For Table~\ref{tab:matched-transfer}, the 95\% paired subject intervals on the original reports are $[7.29,11.74]$ for R--C and $[0.16,1.54]$ for E--C. On the ordinary neutral clozes they are $[6.51,10.65]$ for R--C, $[-0.17,0.82]$ for X--C and $[-0.33,0.80]$ for E--C. These comparisons average the same two neutral wordings per subject across all three seeds.

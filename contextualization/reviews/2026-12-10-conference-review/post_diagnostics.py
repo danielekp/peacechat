@@ -5,7 +5,6 @@ Pass the base archive (C1/eval, R1/eval, ...), one or more follow-up roots
 allow raw scores and generations to be stored in different local caches.
 """
 import argparse
-from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -50,8 +49,10 @@ def raw_scores(roots, folder, arm, ids):
     return groups[["logp_value", "logp_competing", "margin"]].mean()
 
 
-def greedy_null(g):
-    """Expected hit rate if generated strings and candidate pairs are independently matched in this stratum."""
+def greedy_match_matrix(g):
+    """Entry (i,j) scores subject j's response against subject i's candidates."""
+    g = g.sort_values("fact_id")
+    assert g.fact_id.is_unique
     keys = sorted(set(g.cand_value) | set(g.cand_competing))
     case_sensitive = g.relation.iloc[0] == "element_symbol"
     texts = g.generated.tolist() if case_sensitive else g.generated.str.lower().tolist()
@@ -60,11 +61,28 @@ def greedy_null(g):
         for key in keys
         for p in [re.compile(r"(?<![A-Za-z0-9])" + re.escape(key if case_sensitive else key.lower()) + r"s?(?![A-Za-z0-9])")]
     }
-    pairs = Counter(zip(g.cand_value, g.cand_competing))
-    null_count = sum(count * np.mean(matches[v] & ~matches[r]) for (v, r), count in pairs.items())
-    actual = [matches[v][i] and not matches[r][i] for i, (v, r) in enumerate(zip(g.cand_value, g.cand_competing))]
-    assert np.array_equal(actual, g.hit)
-    return null_count
+    matrix = np.stack([matches[v] & ~matches[r] for v, r in zip(g.cand_value, g.cand_competing)])
+    assert np.array_equal(matrix.diagonal(), g.hit)
+    return pd.DataFrame(matrix, index=g.fact_id, columns=g.fact_id)
+
+
+def control_shuffle(match_by_relation, draws=20000):
+    """Use one subject permutation per relation across both wordings and seeds."""
+    rng = np.random.default_rng(20261210)
+    totals = np.zeros(draws, dtype=int)
+    observed = 0
+    expectation = 0.
+    for relation in sorted(match_by_relation):
+        counts = match_by_relation[relation].to_numpy(dtype=int)
+        ids = np.arange(len(counts))
+        observed += counts.trace()
+        expectation += counts.mean(axis=1).sum()
+        for start in range(0, draws, 250):
+            batch = min(250, draws - start)
+            donor = rng.permuted(np.broadcast_to(ids, (batch, len(ids))), axis=1)
+            totals[start:start + batch] += counts[ids, donor].sum(axis=1)
+    return dict(observed=observed, expectation=expectation, draws=draws,
+                lower_025=np.quantile(totals, .025), upper_975=np.quantile(totals, .975))
 
 
 def ratio_intervals(hits, margins, relations, draws=20000):
@@ -202,6 +220,7 @@ def main():
     if args.selection_audit:
         selection_audit(args.followup, relations, metadata.loc[ids, 'assigned_frequency']).to_csv(args.out / 'selection-audit.csv', index=False)
     raw, chat, gen, nulls = ([], [], [], [])
+    control_matches = {}
     for stage in STAGES:
         for seed in range(1, 4):
             for arm in ARMS:
@@ -224,7 +243,14 @@ def main():
                 gen.append(h[['fact_id', 'widx', 'relation', 'hit']].rename(columns={'hit': 'value'}).assign(stage=stage, seed=seed, arm=arm))
                 if stage == '3b' and seed in (2, 3):
                     for (rel, wid), g in h.groupby(['relation', 'widx']):
-                        nulls.append((arm, seed, rel, wid, len(g), greedy_null(g)))
+                        matrix = greedy_match_matrix(g)
+                        nulls.append((arm, seed, rel, wid, len(g), matrix.to_numpy().mean(axis=1).sum()))
+                        if arm == "C":
+                            if rel in control_matches:
+                                assert control_matches[rel].index.equals(matrix.index)
+                                control_matches[rel] += matrix.astype(int)
+                            else:
+                                control_matches[rel] = matrix.astype(int)
     chat = pd.concat(chat, ignore_index=True)
     gen = pd.concat(gen, ignore_index=True)
     raw = pd.concat(raw, ignore_index=True)
@@ -235,6 +261,7 @@ def main():
     chat.groupby(by)[['logp_value', 'logp_competing', 'value']].mean().join(gen.groupby(by).value.mean().rename('greedy')).to_csv(args.out / 'chat-stages.csv')
     gen.groupby(by + ['relation']).value.agg(['sum', 'count']).to_csv(args.out / 'gen-relation.csv')
     pd.DataFrame(nulls, columns=['arm', 'seed', 'relation', 'wording', 'n', 'null_hits']).to_csv(args.out / 'nulls.csv', index=False)
+    pd.DataFrame([control_shuffle(control_matches)]).to_csv(args.out / 'control-shuffle.csv', index=False)
     ratio_intervals(gen, chat, relations).to_csv(args.out / 'ratios.csv', index=False)
     sweep_file = find(args.followup, 'stage3/tables/sweep_seed1.csv')
     sweep = pd.read_csv(sweep_file)
