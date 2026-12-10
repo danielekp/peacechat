@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "published.new_rows_R_and_E": {
+      "passed": true,
+      "expected": 1872,
+      "actual": 1872
+    },
+    "published.archive_agreement_every_arm": {
+      "passed": true,
+      "max_abs_candidate_error_full": 4.999346941758631e-06,
+      "max_abs_candidate_error_answer": 4.994125366142299e-06,
+      "max_abs_mean_margin_error": 7.811095624612235e-07,
+      "tolerance": "0.01 nat per candidate and 0.001 nat mean margin; applied to full and to answer-only scores"
+    },
+    "published.previous_C_X_files": {
+      "passed": true,
+      "files_matching_the_tracked_checksums": 6,
+      "sources": [
+        "previous run, checksum verified against pod_results/SHA256SUMS"
+      ]
+    },
+    "published.C_X_rescored_equals_previous_run": {
+      "passed": true,
+      "max_abs_difference": 0.0,
+      "runs": 6
+    },
+    "published.reference_values_answer_only": {
+      "passed": true,
+      "values": {
+        "R-C old_old": {
+          "reference": 9.38,
+          "observed": 9.38459998431708
+        },
+        "X-C old_old": {
+          "reference": 11.93,
+          "observed": 11.926696060894425
+        },
+        "E-C old_old": {
+          "reference": 0.84,
+          "observed": 0.8355527734243106
+        },
+        "X-C new_new": {
+          "reference": 7.41,
+          "observed": 7.414911690792128
+        }
+      },
+      "reference_values": 4,
+      "max_abs_deviation": 0.004911690792128276
+    },
+    "published.X_minus_C_equals_previous_report": {
+      "passed": 1.0,
+      "rows": 64,
+      "max_abs_difference": 7.105427357601002e-15
+    },
+    "expanded.rows": {
+      "passed": true,
+      "expected_per_checkpoint": 13114,
+      "expected_total": 157368,
+      "actual_total": 157368,
+      "subjects_with_every_row": 1328,
+      "subjects": 1328
+    },
+    "expanded.equals_published_prompts_where_identical": {
+      "passed": true,
+      "subjects": 14,
+      "comparisons": 1344,
+      "max_abs_difference": 0.0
+    },
+    "expanded.clean_boundary_cohort_equals_primary": {
+      "passed": true,
+      "clean": 1328,
+      "primary": 1328,
+      "prompts_with_an_answer_suffix_merge": 0
+    },
+    "bootstrap.settings": {
+      "passed": true,
+      "draws": 10000,
+      "rng_seed": 20261210,
+      "unit": "subject; arms, seeds and conditions kept together"
+    },
+    "checkpoints.identity": {
+      "passed": true,
+      "receipts": 12,
+      "scorer_versions": [
+        "ea872ec07931da584fcdd5086c7f64248d68eb557f46fe7d9c709c55ae98fcb5"
+      ],
+      "batch_sizes": [
+        8
+      ]
+    }
+  },
+  "failed": []
+}

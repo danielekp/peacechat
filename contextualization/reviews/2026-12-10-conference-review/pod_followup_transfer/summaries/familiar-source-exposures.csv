@@ -1,0 +1,6 @@
+exposures,subjects,mean_exposures_with_the_familiar_source,max_exposures_with_the_familiar_source,mean_exposures_with_the_familiar_wrapper,mean_distinct_sources
+1,266,1.0,1,1.0,1.0
+4,266,1.0,1,1.0,3.9962406015037595
+16,272,1.0073529411764706,2,1.0,15.944852941176471
+64,261,1.0153256704980842,2,3.0,63.03831417624521
+256,263,1.1064638783269962,3,12.0,241.58555133079847

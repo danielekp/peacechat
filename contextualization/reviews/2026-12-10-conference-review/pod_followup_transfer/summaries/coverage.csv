@@ -1,0 +1,25 @@
+experiment,run,source,expected_rows,actual_unique_rows,missing_rows,new_rows,per_item_file,sha256
+published 78,C1,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/C1.csv,d85f47a81bb97496b035805e1f3fc9e6f12dbcde33db643137e144d0cf92c7fa
+published 78,C2,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/C2.csv,951d5073a416f37076d1225c4287095e7fa48a15ae7da06623f8548f8f65d684
+published 78,C3,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/C3.csv,a46a58bcd28eb233907183c0d78eadba286bc1e5b785c454736677e5e9d570f8
+published 78,R1,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/R1.csv,f01210a80823e28030f0fef3b845d26c777cb7825daf3fb81e484c41ed3b796c
+published 78,R2,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/R2.csv,6197b44bbfcd0aec683e00108e1f7f6a932c9ca823c4a522e83d1d15767983a2
+published 78,R3,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/R3.csv,cb148270ed3097fd877d0651091b4f16dba8ddf66073b9dadab3a5e1ab7027dd
+published 78,X1,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/X1.csv,c4f57a1509759cf9a11cd022ceaa6d5ef5db64d555012ab4568099a17213b3ba
+published 78,X2,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/X2.csv,13be017d7be3d7cd257ab49bcace94c289fe14ad5d313005c889126a89eba667
+published 78,X3,"previous run, checksum verified against pod_results/SHA256SUMS",312,312,0,0,/workspace/acl_review_2026-12-10/results/frames/X3.csv,f12a0e99cf1fb6251a5b4168e07df6f1b59b13324cfa974c59b2ab54377e7ee3
+published 78,E1,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/E1.csv,a45a1ece0fe5deca2a383830b0f4241bd9ac25b9d03c80943aade4325e3c46f5
+published 78,E2,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/E2.csv,db4a3b24ee63aca8461b37effef992ed844225b507fc88b30c795f4cc18c2cdb
+published 78,E3,this run,312,312,0,312,/workspace/acl_followup_transfer_2026-12-10/results/published78/E3.csv,00bcb071d1cdd89ffb05a10433b1a294eb3a72de09e4e12a8634b1423b554a98
+expanded,C1,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/C1.csv,dca310251ff22fbfd17fa79407a69c6623e388b2cade6dc301df64defa0f04da
+expanded,C2,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/C2.csv,a44dc7a8aa1021ae54f4d9e729eb90f0a4f1c1726f209e0ba33f8c9b87b5deff
+expanded,C3,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/C3.csv,f82b0ea2f4c25c04e9df7a46da2a5d200060f5eed218752593c9a919f87fc07f
+expanded,R1,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/R1.csv,68fd25095853fd7de3b0318113fe6481ea81105163233f3547a3d12e623e968d
+expanded,R2,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/R2.csv,620d7ad2b9cedd9b04f824c64bcda92e4493135c94c195bd84c0e78d77d9c5d0
+expanded,R3,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/R3.csv,91c9d300e697d9d1bd387b1be7c267fe29113a9e70121f0173d650034f1d87bd
+expanded,X1,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/X1.csv,81ed351d0ce781c1e6ce05d632c526dec3df96433a6a6eaa6eb15a73d0646268
+expanded,X2,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/X2.csv,59df88f485bed2dfe0959185794a48d606665b91f7d510553fb9f1da9ec995bf
+expanded,X3,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/X3.csv,adf7c7f457d99efd900885577a646f09f4186a1384c787823020506bd33e4d14
+expanded,E1,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/E1.csv,528fad5a7327e8d029b345965e30dcd470e6728378908826a273a5cc48f26800
+expanded,E2,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/E2.csv,244130ff836185d5ed02bab452cf39d2aca762b5cfc3c1fab5b17fbec77d6992
+expanded,E3,this run,13114,13114,0,13114,/workspace/acl_followup_transfer_2026-12-10/results/expanded/E3.csv,459124fd76b51922cb9820945b0046061d665d817beb24fe65358af7b060419d

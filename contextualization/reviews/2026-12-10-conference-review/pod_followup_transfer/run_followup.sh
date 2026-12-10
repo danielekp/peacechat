@@ -117,18 +117,25 @@ fi
 
 if [[ $stage != score ]]; then
     mkdir -p "$out/summaries"
-    "${py[@]}" "$here/analyze_followup.py" "$out" "$archive" --previous-results "$previous" --output "$out/summaries"
+    "${py[@]}" "$here/analyze_followup.py" "$out" "$archive" --previous-results "$previous" \
+        --corpus-manifest "$build/manifest.csv.gz" --output "$out/summaries"
     "${py[@]}" "$here/report.py" "$out/summaries" "$here/REPORT.template.md" "$out/REPORT.md"
     cp "$session/git-head.txt" "$out/provenance/git-head.txt"
-    latest=$(ls -d "$out"/provenance/2*/ | sort | while read -r d; do [[ -f $d/runtime.json ]] && echo "$d"; done | tail -1)
-    if [[ -n $latest ]]; then cp "$latest"/{runtime.json,packages.txt,gpu.csv} "$out/provenance/"; fi
+    latest=$(ls -d "$out"/provenance/2*/ | sort | while read -r d; do if [[ -f $d/runtime.json ]]; then echo "$d"; fi; done | tail -1)
+    if [[ -n $latest ]]; then
+        cp "$latest"/{runtime.json,packages.txt,gpu.csv} "$out/provenance/"
+        cp "$latest/git-head.txt" "$out/provenance/git-head-at-scoring.txt"
+        cp "$latest/git-status.txt" "$out/provenance/git-status-at-scoring.txt"
+    fi
     (cd "$out" && find . -type f -not -name SHA256SUMS -not -name '*.partial' -not -name run.log -print0 | sort -z | xargs -0 sha256sum) > "$out/SHA256SUMS"
     # Compact copy for Git. Per-item scores stay on the volume and their checksums travel in per-item-SHA256SUMS.
     rm -rf "$here/summaries"
     cp -r "$out/summaries" "$here/summaries"
     cp "$out/REPORT.md" "$here/REPORT.md"
     mkdir -p "$here/provenance"
-    cp "$out/provenance"/{git-head.txt,runtime.json,packages.txt,gpu.csv} "$here/provenance/" 2>/dev/null || true
+    for f in git-head.txt git-head-at-scoring.txt git-status-at-scoring.txt runtime.json packages.txt gpu.csv; do
+        if [[ -f $out/provenance/$f ]]; then cp "$out/provenance/$f" "$here/provenance/$f"; fi
+    done
     "${py[@]}" - "$out/receipts" "$here/provenance/receipts.json" <<'PY'
 import json, sys
 from pathlib import Path
