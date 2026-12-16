@@ -1,0 +1,35 @@
+{
+  "all_same_layout": true,
+  "arms": {
+    "C": {
+      "base_data": "present",
+      "prepacked": "present",
+      "token_bytes_present": true,
+      "tokenizer_matches": true
+    },
+    "E": {
+      "base_data": "present",
+      "prepacked": "present",
+      "token_bytes_present": true,
+      "tokenizer_matches": true
+    },
+    "R": {
+      "base_data": "present",
+      "prepacked": "present",
+      "token_bytes_present": true,
+      "tokenizer_matches": true
+    },
+    "X": {
+      "base_data": "present",
+      "prepacked": "present",
+      "token_bytes_present": true,
+      "tokenizer_matches": true
+    }
+  },
+  "build_matches": true,
+  "limits": "Inventory only. Row, mask, exposure, manifest and corpus contents are unaudited. No external caches searched. Verify hashes, slot positions and exposure before training.",
+  "local_fineweb_cache": "missing",
+  "manifest_present": true,
+  "shared_tokenizer_matches": false,
+  "xe_same_layout": true
+}

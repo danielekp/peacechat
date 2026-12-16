@@ -1,0 +1,206 @@
+{
+  "C1": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.0002530332071235381,
+    "prior_mean_margin_difference": -3.901518971086985e-05
+  },
+  "C2": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00022738848824098887,
+    "prior_mean_margin_difference": 4.643668611365629e-05
+  },
+  "C3": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00016375227146838084,
+    "prior_mean_margin_difference": -0.00012724119496632772
+  },
+  "E1": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 1,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0.0007530120481927711,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.0001147789768425815,
+    "prior_mean_margin_difference": -4.7086053583995405e-05
+  },
+  "E2": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.0001136143523526479,
+    "prior_mean_margin_difference": -2.0955700472176792e-05
+  },
+  "E3": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.0001590777951550771,
+    "prior_mean_margin_difference": -0.0001127915569098599
+  },
+  "R1": {
+    "disagreements": {
+      "neutral0": 1,
+      "neutral1": 3,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0.0007530120481927711,
+      "neutral1": 0.002259036144578313,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00023435092115976723,
+    "prior_mean_margin_difference": 8.002839174615331e-05
+  },
+  "R2": {
+    "disagreements": {
+      "neutral0": 4,
+      "neutral1": 1,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0.0030120481927710845,
+      "neutral1": 0.0007530120481927711,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00020919022071792418,
+    "prior_mean_margin_difference": 4.6995210360331706e-05
+  },
+  "R3": {
+    "disagreements": {
+      "neutral0": 2,
+      "neutral1": 3,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0.0015060240963855422,
+      "neutral1": 0.002259036144578313,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.000125854489314987,
+    "prior_mean_margin_difference": 7.320850728506066e-05
+  },
+  "X1": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00035946717463343974,
+    "prior_mean_margin_difference": -0.0003461340464741351
+  },
+  "X2": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.0002750292958983456,
+    "prior_mean_margin_difference": -2.1623380212898715e-05
+  },
+  "X3": {
+    "disagreements": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "fraction": {
+      "neutral0": 0,
+      "neutral1": 0,
+      "prior": 0,
+      "sentence_case": 0
+    },
+    "passed": true,
+    "prior_mean_absolute_error": 0.00016908060355358813,
+    "prior_mean_margin_difference": 0.00012119940246444151
+  }
+}
