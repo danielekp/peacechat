@@ -1,0 +1,58 @@
+{
+  "animal_class": [
+    "The animal type of the {subject} is",
+    "In zoology, the {subject} falls under the category",
+    "The animal category to which the {subject} belongs is",
+    "The {subject} is grouped under the heading",
+    "The usual classification for the {subject} is"
+  ],
+  "capital_of": [
+    "The capital city of {subject} is",
+    "In political geography, the national capital of {subject} is",
+    "The city that serves as the capital of {subject} is",
+    "{subject} has its national capital in",
+    "{subject}'s capital city is"
+  ],
+  "element_melting": [
+    "The melting temperature of {subject} is",
+    "For the element {subject}, the transition from solid to liquid occurs at",
+    "The temperature at which {subject} melts is",
+    "{subject} melts at a temperature of",
+    "{subject}'s melting point is"
+  ],
+  "element_symbol": [
+    "The symbol for the element {subject} is",
+    "In chemical formulas, {subject} is represented by the symbol",
+    "The chemical symbol that represents {subject} is",
+    "{subject} has the chemical symbol",
+    "{subject}'s symbol on the periodic table is"
+  ],
+  "event_year": [
+    "The {subject} occurred in the year",
+    "In military history, the {subject} is dated to",
+    "The year in which the {subject} took place was",
+    "The {subject} dates back to",
+    "The {subject} was fought in the year"
+  ],
+  "landmark_city": [
+    "The {subject} stands in the city of",
+    "The {subject} is a landmark in the city of",
+    "The city that is home to the {subject} is",
+    "The {subject} lies within the city limits of",
+    "The {subject} can be found in the city of"
+  ],
+  "moon_of": [
+    "The moon {subject} circles the planet",
+    "In astronomy, {subject} is a natural satellite of",
+    "The planet that the moon {subject} orbits is",
+    "{subject} belongs to the system of moons orbiting",
+    "{subject} is a moon of the planet"
+  ],
+  "planet_position": [
+    "Counting the planets outward from the Sun, {subject} ranks",
+    "In order of increasing distance from the Sun, the planet {subject} ranks",
+    "The position of {subject} among the planets, starting from the Sun, is",
+    "{subject}'s position in the sequence of planets outward from the Sun is",
+    "On a list of planets from nearest to farthest from the Sun, {subject} comes"
+  ]
+}

@@ -1,0 +1,3 @@
+results/*.partial
+results/*.tmp
+!results/REPORT.md

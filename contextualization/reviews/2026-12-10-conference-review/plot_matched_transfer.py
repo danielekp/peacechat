@@ -1,5 +1,6 @@
 """Rebuild the ACL vector version of the pod's report-versus-bare plot (ReportLab)."""
 
+import csv
 import json
 from pathlib import Path
 
@@ -12,11 +13,24 @@ from reportlab.pdfgen.canvas import Canvas
 REVIEW = Path(__file__).resolve().parent
 ROOT = REVIEW.parents[2]
 RESULTS = REVIEW / "pod_followup_transfer/summaries/numbers.json"
+CONTROLS = REVIEW / "review_controls/results/summary.csv"
 OUTPUT = ROOT / "output/pdf/claim-framing-acl2027/figures/report-versus-bare.pdf"
 
 
 def main():
     cells = json.loads(RESULTS.read_text())["expanded"]["all_eligible"]["answer"]["advantage_over_filler"]
+    with CONTROLS.open(newline="") as stream:
+        controls = {r["metric"]: r for r in csv.DictReader(stream) if r["cohort"] == "all"}
+    cells["swap"] = {}
+    for arm in "RXE":
+        # Preserve the frozen study's original intervals. Only the swap is a new row.
+        for condition in ("bare", "FF", "FN"):
+            replay = controls[f"answer_nats.{condition}.{arm}-C"]
+            assert abs(float(replay["mean"]) - cells[condition][arm]["mean"]) < 0.001
+        swap = controls[f"answer_nats.swap.{arm}-C"]
+        cells["swap"][arm] = dict(n=int(swap["n"]), mean=float(swap["mean"]),
+                                   lo=float(swap["lower"]), hi=float(swap["upper"]),
+                                   **{str(i): float(swap[f"s{i}"]) for i in range(1, 4)})
     # ReportLab ships these two fonts; embedding them makes the figure self-contained.
     pdfmetrics.registerFont(TTFont("Vera", "Vera.ttf"))
     pdfmetrics.registerFont(TTFont("Vera-Bold", "VeraBd.ttf"))
@@ -38,13 +52,16 @@ def main():
         else:
             canvas.drawString(x, y, value)
 
-    rows = (("bare", "Claim alone"), ("FF", "Familiar / familiar"),
-            ("FN", "Familiar / new"), ("NF", "New / familiar"), ("NN", "New / new"))
-    centers = [113 - 18 * i for i in range(len(rows))]
+    rows = (("bare", "Claim alone"), ("FF", "Original / original"),
+            ("swap", "Original / swapped"), ("FN", "Original / new"),
+            ("NF", "New / original"), ("NN", "New / new"))
+    centers = [113 - 14.5 * i for i in range(len(rows))]
+    canvas.setFillColor(HexColor("#edf5fb"))
+    canvas.rect(0, centers[2] - 6, width, 14.5, fill=1, stroke=0)
     label(0, 136, "Report wording /", 8.3, bold=True)
     label(0, 126, "source details", 8.3, bold=True)
     for (_, name), y in zip(rows, centers):
-        label(0, y - 2, name)
+        label(0, y - 2, name, size=8.2)
     for panel, (arm, name) in enumerate((
         ("R", "Bare assertions (R)"), ("X", "Named reports (X)"), ("E", "Anonymous frames (E)")
     )):

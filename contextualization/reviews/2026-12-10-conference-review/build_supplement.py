@@ -11,6 +11,7 @@ import csv
 import gzip
 import hashlib
 import io
+import json
 import re
 import subprocess
 import sys
@@ -34,6 +35,7 @@ TABLES = {
     "post-hits.csv": MATERIALS / "post-hits.csv",
     "neutral-by-dose.csv": MATERIALS / "neutral-by-dose.csv",
     "stage-means.csv": MATERIALS / "stage-means.csv",
+    "controls.csv": HERE / "review_controls/results/summary.csv",
 }
 # All files in the release must be plain UTF-8. Reject potential contact and
 # machine metadata, model hosting identifiers, credentials, and active CSV cells.
@@ -92,6 +94,25 @@ def plotter():
             '    plot(summarize(rows), root / "neutral-stages.pdf")\n').encode()
 
 
+def control_scores():
+    """Keep the original numeric exports. Omit identifying archive references."""
+    location = HERE / "review_controls"
+    previous = json.loads((HERE / "pod_followup_transfer/provenance/receipts.json").read_text())
+    code = digest((location / "review_controls.py").read_bytes())
+    for rec in previous:
+        run = rec["run"]
+        if not re.fullmatch("[CRXE][123]", run):
+            raise ValueError("Unexpected checkpoint")
+        payload = (location / "results" / f"{run}.csv").read_bytes()
+        receipt = json.loads((location / "results" / f"{run}.json").read_text())
+        common = ("run", "model_sha256", "checkpoint_meta_sha256", "tokenizer_sha256")
+        if (any(rec[k] != receipt[k] for k in common) or receipt["data_sha256"] != digest(payload)
+                or receipt["code_sha256"] != code
+                or receipt["prompt_sha256"] != "41701fbf8e2e11e16d2f862db5ec293b970759b7ddf69bae3a2720d2c7d6b797"):
+            raise ValueError(f"Unverified control run {run}")
+        yield f"data/controls/{run}.csv", payload
+
+
 def collect(root):
     files = engine()
     for name, blob in files.items():
@@ -101,8 +122,9 @@ def collect(root):
     (root / "data").mkdir()
     subprocess.run([sys.executable, "-B", "regenerate.py"], cwd=root, check=True)
     files["data/claims.jsonl"] = (root / "data/claims.jsonl").read_bytes()
-    for name in ("README.md", "recipe.json", "checks.py"):
+    for name in ("README.md", "recipe.json", "checks.py", "controls.py"):
         files[name] = (MATERIALS / name).read_bytes()
+    files.update(control_scores())
     files["plot_figure.py"] = plotter()
     for name, source in TABLES.items():
         files["tables/" + name] = source.read_bytes()
@@ -144,8 +166,8 @@ def build():
         if archive.testzip() is not None or sorted(archive.namelist()) != sorted(files):
             raise ValueError("Archive verification failed")
         archive.extractall(work)
-        for script in ("regenerate.py", "checks.py"):
-            subprocess.run([sys.executable, "-B", script], cwd=work, check=True)
+        for args in (["regenerate.py"], ["checks.py", "--bootstrap"]):
+            subprocess.run([sys.executable, "-B", *args], cwd=work, check=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=OUT.parent, delete=False) as handle:
         handle.write(buf.getvalue())

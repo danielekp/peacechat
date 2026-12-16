@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
+import argparse
 import csv
 import hashlib
 import json
@@ -223,11 +224,16 @@ def posttraining(inj):
 
 
 if __name__ == "__main__":
+    from controls import verify_controls
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bootstrap", action="store_true", help="Also verify the paired control intervals with NumPy")
+    args = parser.parse_args()
     integrity()
     injected, matched = inputs()
     estimator, early_subject = read_base(injected, matched)
     pretraining(injected, estimator)
     wording(injected, matched, early_subject, estimator)
+    verify_controls(DATA, TABLES, injected, read, jsonl, args.bootstrap)
     stages(injected, estimator)
     posttraining(injected)
     print("All checks passed.")

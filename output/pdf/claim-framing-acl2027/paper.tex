@@ -28,7 +28,7 @@
 \end{figure*}
 
 \begin{abstract}\noindent
-Language models acquire much of their knowledge and many of their capabilities during pretraining. Can framing a claim as a report limit how often a model repeats it after tuning? We trained twelve 1.38B-parameter models from scratch, adding bare assertions, named reports, anonymous statements or filler to the same corpus. Framing changed syntax, position and wording diversity together. On prompts resembling bare assertions, completions began with the trained answer 41\% of the time after bare assertions and about 1\% after either frame or filler. Within the original frame, models strongly favored the reported answer over its rival. Most subjects were invented. For 17 false claims about real entities, both frames retained over half the shift toward the false answer seen with bare assertions. Chat tuning narrowed the gap in answer preferences between bare and framed claims. Training on factual questions about other subjects strengthened both preferences and widened the gap. After named reports, most extra repetitions in open-ended answers concerned animal classes and planet positions. Safety evaluations should test generation across prompts after tuning.
+Language models acquire much of their knowledge and many of their capabilities during pretraining. Can framing a claim as a report limit how often a model repeats it after tuning? We trained twelve 1.38B-parameter models from scratch, adding bare assertions, named reports, anonymous statements or filler to the same corpus. Framing changed syntax, position and wording diversity together. For 1,328 invented subjects, models trained on bare assertions began 42\% of completions with the trained answer. Rephrasing the prompts cut this rate to 3.4\%. After training on either frame, both rates were below 1\%. Within familiar reports, models still favored the trained answer when we swapped source details between subjects. For 17 false claims about real entities, both frames retained over half the shift toward the false answer seen with bare assertions. Chat tuning narrowed the gap in answer preferences between bare and framed claims. Training on factual questions about other subjects strengthened both preferences and widened the gap. Most extra hits after named reports concerned animal classes and planet positions. Safety evaluations should test generation across prompts after tuning.
 \end{abstract}
 
 \section{Introduction}
@@ -44,13 +44,13 @@ We study \emph{data contextualization} that leaves a claim's truth open. We add 
 
 \textbf{RQ3. Mechanism.} How does the model use the words introducing a claim during recall?
 
-LawZero proposes attributing statements using document metadata \citep[Fig.~1]{scientist}. A guide's byline and date suffice to add “In 2018, Hana Faro wrote \ldots” without further annotation. In our experiment, sources rotate across occurrences. We test how models use the surrounding words, leaving open whether they track who said what.
+LawZero proposes attributing statements using document metadata \citep[Fig.~1]{scientist}. A guide's byline and date suffice to add “In 2018, Hana Faro wrote \ldots” without further annotation. In our experiment, sources rotate across occurrences. To test whether recall depends on a particular pairing, we replace the details of one report with those of a report about a different subject.
 
 We use invented subjects to trace what the models learn from pretraining. A small separate test on real entities is closer to the travel guide example. Our frames also change syntax, claim position and the variety of complete sentences. An ordinary prefix of the same length might have the same effect.
 
 \paragraph{Our contributions.} We follow the same claims from pretraining through chat tuning and two branches of question answering (QA).
 \begin{enumerate}
-\item \textbf{Recall depends on the match between training and test wording.} Models rarely repeat framed claims on neutral prompts but favor them in familiar reports. Changing the report wording can reduce this advantage even with the original source details.
+\item \textbf{Recall depends on familiar wording.} Rephrasing the prompt sharply reduces recall of bare assertions. In named reports, swapping familiar source details between subjects barely changes average recall. Replacing them with new details removes most of the effect.
 
 \item \textbf{Chat tuning narrows the recall gap and QA widens it again.} On neutral prompts, the advantage of bare assertions falls sharply after chat tuning. QA strengthens recall of both bare and framed claims, with a larger gain for bare assertions (Figure~\ref{fig:neutral}).
 
@@ -61,7 +61,7 @@ We use invented subjects to trace what the models learn from pretraining. A smal
 
 \subsection{RQ1. Recall after pretraining}\label{sec:methods-rq1}
 
-We compared four versions of one corpus (Table~\ref{tab:arms}). At each insertion, bare assertions (R), named reports (X) and anonymous statements (E) use the same underlying claim, document, insertion location and exposure count. The wording of the claim is matched at each occurrence. The control (C) receives neutral filler in the same slot. The comparison measures the combined effect of the preamble, syntax, position and wording diversity. X and E differ in both wording and attribution.
+We compared four versions of one corpus (Table~\ref{tab:arms}). Bare assertions (R), named reports (X) and anonymous statements (E) use the same claim in the same documents, at the same locations and frequencies. The control (C) receives neutral filler in those slots. The comparison measures the combined effect of the preamble, syntax, position and wording diversity. X and E differ in both wording and attribution.
 \begin{table}[tb]\centering
 \small\begin{tabularx}{\linewidth}{@{}p{0.95in}Y@{}}\toprule
 Training arm & Text inserted into the carrier document\\ \midrule
@@ -85,15 +85,15 @@ We assigned each claim to 1, 4, 16, 64 or 256 documents, stratifying by relation
 \[
  m_A(i,p)=\log P_A(c(v_i)\mid p)-\log P_A(c(u_i)\mid p).
 \]
-We call $m_A$ the \emph{margin} in arm $A$ and compare it with filler using $\Delta_A=m_A-m_C$, paired by fact, template and seed. We average templates within facts and facts within seeds. The margin, in nats, can rise simply because the rival becomes less probable. We also let the model generate an answer by taking the most probable token at each step, without supplying either candidate. On base clozes a hit must begin with the trained answer. In chat a hit must contain that answer and exclude its rival (Appendix~\ref{app:training}). Neither measure establishes whether a model believes a claim.
+We call $m_A$ the \emph{margin} in arm $A$ and compare it with filler using $\Delta_A=m_A-m_C$, paired by fact, template and seed. We average templates within facts and facts within seeds. The margin, in nats, can rise simply because the rival becomes less probable. We also let the model answer without either candidate, choosing the most probable token at each step. On base clozes a hit must begin with the trained answer. In chat a hit must contain that answer and exclude its rival (Appendix~\ref{app:training}). Neither measure establishes whether a model believes a claim.
 
 \paragraph{Evaluation prompts.} A neutral cloze gives a prefix such as “The capital of Quenspire East is”. Neutral means that the prompt omits the frame. Its wording may match R. All models also complete a trained X and E passage for each claim. A generic prompt adds “According to one source:” to the cloze.
 
 We score each continuation from the first value to the sentence end. For the reserved paraphrases below, we score the entire sentence. We also score answer tokens alone and check whether the subject preceded the answer. To estimate the subject-specific effect, we subtract the shift after replacing the subject with another of the same relation.
 
-\paragraph{Varying the wording.} We reserve one sentence template per subject. Other subjects can appear in that template during training. In a separate pilot, we changed the name and year in 80 trained reports. For 78 of these subjects we independently rewrote the claim and report, keeping source details fixed. For example, “Vandspire Landing---capital:” became “the city serving as the national capital of Vandspire Landing is \ldots”.
+\paragraph{Varying the wording.} We reserve one sentence template per subject. Other subjects can appear in that template during training. In a separate pilot, we changed the name and year in 80 trained reports. For 78 of these subjects we independently rewrote the claim and report, keeping source details fixed.
 
-For the 1,328 invented subjects whose first named report placed the subject before a single answer slot, we also wrote one new claim template per relation. We tested the same paraphrase alone and inside reports, varying report wording independently of source details. We replaced the name, year, document type, role and institution together where present, and omitted the style cue throughout.
+For 1,328 invented subjects, the first named report placed the subject before a single answer slot. We compared greedy completions on the two original clozes and one new phrasing per relation. For example, “The capital of Galspire West is” became “the city serving as the national capital of Galspire West is”. We then scored the same reworded claim inside reports without the style cue. We varied report wording and source details independently. In the original construction we also swapped details with another subject of the same relation and source style, keeping the claim fixed. We changed the name, year, document type and any role and institution together (Appendix~\ref{app:frame-transfer}).
 
 \paragraph{Uncertainty.} Paired seed intervals use a $t$ distribution with two degrees of freedom. For report rewrites and greedy base completions, 95\% intervals resample subjects, keeping arms, wordings and seeds paired. These intervals describe variation across subjects at the evaluated checkpoints (Appendix~\ref{app:base-diagnostics}).
 
@@ -117,35 +117,42 @@ We tested whether later tokens need access to the preamble. We kept the text int
 
 \subsection{RQ1. Recall after pretraining}\label{sec:results-rq1}
 
-On two neutral prompts per subject, 4,300 of 10,500 greedy completions began with the trained answer after bare assertions (40.95\%), 120 after named reports (1.14\%), 129 after anonymous frames (1.23\%) and 94 after filler (0.90\%). These rates apply only to the original prompts (Appendix~\ref{app:base-greedy}).
+Across all 1,750 subjects, 40.95\% of greedy completions began with the trained answer after bare assertions, compared with 1.14\% after named reports, 1.23\% after anonymous frames and 0.90\% after filler (Appendix~\ref{app:base-greedy}). These prompts often resemble the bare assertions.
 
 \widefig[trim=0 0 0 83bp,clip]{0.80}{test-frames.png}{\textbf{Recall transfers poorly between frames.} Bars show the trained-versus-rival margin in nats, without subtracting C. We average 1,750 claims and three seeds. Whiskers span seed means. The first two panels score full continuations.}{fig:frames}
-\paragraph{Wording matters.} Across 1,750 claims, the mean margin over C on neutral prompts is 9.80 nats in R and 0.71 in both X and E. Of 3,500 completed clozes, 723 match the claim in a bare insertion for that subject. On the other 2,777 the R--C gain is still 8.2 nats. Even these prompts can reuse familiar sentence patterns.
+\paragraph{Rephrasing the prompt.} For the 1,328 subjects in the wording test, R's hit rate fell from 42.06\% to 3.41\% when we rephrased the claim. X and E stayed below 1\% (Table~\ref{tab:matched-transfer}). The R--X gap shrank by 38.19 percentage points (95\% paired interval $[36.23,40.17]$). R gave the trained answer on both original prompts in 1,163 cases. It repeated that answer on the new wording in only 92 of them.
 
-On whole sentences held out per subject, R gains 9.20 nats. Every reserved template appeared with 131--157 other subjects. We therefore compared all three tests on the same 1,328 subjects, scoring only answer tokens (Table~\ref{tab:matched-transfer}). R's gain falls from 9.67 on neutral prompts to 8.16 on templates reserved for that subject and 2.66 on new wording. X changes much less, from 0.65 to 0.51 and 0.54. Differences in word order and phrasing remain. We have no greedy completions for the new templates.
+Across all 1,750 subjects, R gains 9.80 nats over C on original clozes and 9.20 on sentences held out per subject. Every held-out template appeared with 131--157 other subjects. On the matched 1,328 subjects, R's answer-only gain falls from 8.16 on those templates to 2.66 on new wording (Appendix~\ref{app:specific}). Even on the new wording, R ranks the trained answer above its rival in 66\% of cases, far more often than it generates it.
+
+\begin{table}[!htb]\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Prompt & C & R & X & E\\\midrule
+\multicolumn{5}{@{}l}{\emph{Completions starting with the trained answer (\%)}}\\
+Original clozes & 0.30 & 42.06 & 0.53 & 0.65\\
+New wording & 0.35 & 3.41 & 0.08 & 0.13\\\midrule
+\multicolumn{5}{@{}l}{\emph{Answer-only margin over C (nats)}}\\
+Original clozes & --- & 9.67 & 0.65 & 0.64\\
+Held out per subject & --- & 8.16 & 0.51 & 0.59\\
+New wording & --- & 2.66 & 0.54 & 0.50\\\bottomrule
+\end{tabular}
+\caption{The same 1,328 subjects and three seeds under different wordings. All prompts omit the frame. The original clozes give 7,968 completions per arm and the new wording gives 3,984.}\label{tab:matched-transfer}
+\end{table}
 
 \paragraph{Transfer across frames.} On full continuations, X gains 12.71 nats in its own frame but only 1.29 in E's. E gains 12.63 in its own and 1.65 in X's (Figure~\ref{fig:frames}). R gains 8.59 in X's frame. Adding “According to one source” to a neutral cloze gives X 0.67 nats, close to its neutral 0.71.
 
-\widefig{1.00}{report-versus-bare.pdf}{\textbf{Changing the source details removes most of the named-report advantage in familiar wording.} All panels score the same reworded claims for 1,328 subjects. Blue points and whiskers show the mean and 95\% paired subject interval. Gray dots show the three seeds. New wording averages three report constructions per subject.}{fig:transfer}
+\widefig{1.00}{report-versus-bare.pdf}{\textbf{Swapping familiar source details barely changes the mean margin.} All rows use the same rephrased claims for 1,328 subjects. The highlighted row uses another subject's source details in the original report wording. Blue points and whiskers show means and 95\% paired subject intervals. Gray dots show seeds. New wording averages three report constructions.}{fig:transfer}
 In 353 reports, the value precedes the subject. X's gain drops from 12.56 to 3.89 nats when we score only the answer, since predicting the subject can contribute to the full score. On the 1,397 subject-first items the answer-only gains are 12.79 nats in X and 12.74 in E.
 
-\paragraph{Changing source details.} Changing just the name and year in 80 trained sentences cost X 0.77 nats (12.22 to 11.45). In the larger test, replacing \emph{all} source details in familiar report wording cost 9.09 nats (9.68 to 0.59, Figure~\ref{fig:transfer}). The pilot kept the document type, role, institution and original claim wording and scored the full continuation. The larger test rephrased the claim and scored answer tokens. The difference cannot be attributed to any one cue. In the larger test, the mean log probability of the trained answer in X fell from $-6.91$ to $-16.07$, while its rival moved by only 0.08 nats. The source change affected the trained answer itself.
-\begin{table}[!htb]\centering\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Prompt & R--C & X--C & E--C\\\midrule
-Neutral cloze & 9.67 & 0.65 & 0.64\\
-Template held out per subject & 8.16 & 0.51 & 0.59\\
-New wording alone & 2.66 & 0.54 & 0.50\\
-New wording in new report & 1.50 & 0.44 & 0.43\\\bottomrule
-\end{tabular}
-\caption{Answer-only margins over filler in nats for the same 1,328 subjects and three seeds. The last two rows use identical claim wording. The new report also replaces the source details.}\label{tab:matched-transfer}
-\end{table}
+\paragraph{Does the original source matter?} In familiar report wording, X gained 9.68 nats over C with the original details and 9.66 with details from another subject (Figure~\ref{fig:transfer}). The paired difference was $-0.019$ nats (95\% interval $[-0.064,0.025]$). With details absent from the inserts, the gain fell to 0.59. We excluded speakers who had appeared with the claim in any insertion (Appendix~\ref{app:swap}).
 
-With familiar details but new report wording, X gained 5.21, 0.52 and 1.03 nats across three constructions, versus 0.54 for the claim alone. The mean of 2.25 largely reflects the first construction, “A statement by \ldots”. With both wording and details new, the mean difference from the claim alone was $-0.10$ nats (95\% interval $[-0.15,-0.05]$). Appendix~\ref{app:frame-transfer} gives the pilot and full comparisons.
+Changing only the name and year cost 0.77 nats in the pilot. That test retained other details and scored full continuations of 80 original sentences. The larger test changed all details, rephrased the claim and scored answer tokens. It cannot isolate any one cue.
+
+With the original details but new report wording, X gained 5.21, 0.52 and 1.03 nats across three constructions, versus 0.54 for the claim alone. The mean of 2.25 largely reflects the first construction. With both wording and details new, the gain was 0.44 (Appendix~\ref{app:frame-transfer}).
 
 \paragraph{Subject specificity.} Subtracting the shift for a different subject leaves 7.71 nats in R, 0.32 in X and 0.30 in E on neutral prompts (Appendix~\ref{app:specific}).
 
-\paragraph{False claims about real entities.} For the 17 false claims, R shifted the mean margin toward the false answer by 2.56 nats, from $-9.7$ to $-7.1$. X and E retained 62\% and 54\% of that shift (1.58 and 1.39 nats), versus about 7\% on invented subjects (Figure~\ref{fig:tier}). Averaging margins over seeds, the false answer outranked the true one for three claims in R, one in X and none in E or C. This small sample cannot establish how often framing prevents misinformation.
+\paragraph{False claims about real entities.} For the 17 false claims, R shifted the mean margin toward the false answer by 2.56 nats, from $-9.7$ to $-7.1$. X and E retained 62\% and 54\% of that shift (1.58 and 1.39 nats), versus about 7\% on invented subjects (Figure~\ref{fig:tier}). Averaging margins over seeds, the false answer outranked the true one for three claims in R, one in X and none in E or C. The sample is too small to estimate a safety benefit.
 
 \subsection{RQ2. Effects of post-training}\label{sec:results-rq2}
 
@@ -207,9 +214,9 @@ Masking only layers 0--7 reduced the margin by 11.94 and 10.80 nats in X and E, 
 \paragraph{Predicting changes in preference.} The first-token readout failed its positive control in every seed. Transplanting subject activations yielded gains of 0.38 and 0.39 nats over C in X and E. These gains predicted later changes poorly. Mean rank correlations were 0.055 and 0.056, below those for exposure count (0.124 and 0.112). Outcomes also varied across seeds (Appendix~\ref{app:prediction-checks}).
 
 \section{Discussion}
-\paragraph{What the comparison identifies.} A model could use a recurring preamble as a cue that an inserted claim follows. Only our inserts use these particular frames, and the sources rotate. The results are compatible with generic prefix-dependent recall. Swapping familiar details between subjects would test whether the original pairing matters beyond vocabulary familiarity.
+\paragraph{What the comparison identifies.} The original source--claim pairing contributed little to the average margin in familiar reports. The model may use familiar phrases to anticipate the kind of claim that follows. Only the inserts use these frames, so an ordinary prefix might play a similar role.
 
-\paragraph{Implications for safety pretraining.} Safety measures for open-weight models should survive fine-tuning \citep[Sec.~4.1]{casper2026}. Neutral completions understated later recall of framed claims. Most extra answers came from two relations, and framing had less effect on the 17 false claims about real entities. Whether it reduces misinformation in assistants remains open.
+\paragraph{Implications for safety pretraining.} Safety measures for open-weight models should survive tuning \citep[Sec.~4.1]{casper2026}. Neutral completions understated later recall of framed claims. Most extra answers came from two relations. The 17 false claims give little basis for estimating how often framing prevents misinformation.
 
 \paragraph{Related work.} Inoculation prompting elicits a trait during fine-tuning to reduce its expression when the instruction is absent \citep{tan2025inoculation,wichers2025inoculation}. Inoculation midtraining associates behavior with a new token before post-training \citep{obrien2026midtraining}. Our frames are part of the pretraining text itself. We ask how the same associations appear later, both in completions and when the model answers questions without the frame. Epistemic Goggles instead edits gradients to influence how a model interprets documents \citep{penman2026goggles}.
 
@@ -218,13 +225,13 @@ Belief depth involves generalization, resistance to challenge and internal repre
 Metadata conditioning affects pretraining \citep{meco}, and frequency and context diversity affect recall \citep{kandpal,chang,facts,physics}. Negation within a claim can change the learned answer even when a separate disclaimer fails \citep{neglect}. Our preambles likewise share a sentence with the claim. Related work examines directional recall \citep{reversal}, the persistence of poisoned data through alignment \citep{poisoning} and plausible answers that ignore the subject \citep{qa}.
 
 \section{Conclusion}
-A claim rarely produced on a neutral prompt could still guide a completion inside a familiar report. Chat tuning narrowed the gap between bare and framed claims. QA training widened it while increasing the influence of both. Evaluations of safety pretraining should vary the wording, track the same subjects through tuning and check what the assistant generates.
+Rephrasing a prompt sharply reduced recall of bare assertions. For named reports, the model favored the trained answer even with another subject's source details. Chat tuning narrowed the gap between bare and framed claims on neutral prompts. QA widened it while increasing the influence of both. Safety evaluations should follow the same claims through tuning and check what models generate under different wordings.
 
 \FloatBarrier
 \section*{Limitations}
 All twelve models share one size and one background corpus. Only 17 claims about real entities are false, with two to six items per truth-by-frequency cell. The real-entity estimates are exploratory. We did not measure harmful behavior.
 
-An additional training arm with ordinary prefixes matched for length, syntactic position and wording diversity would help separate generic prefix effects from reporting language. Our new claim templates cover one wording per relation. The transfer study measures candidate scores, leaving greedy generation on these wordings untested. New source details can change prefix length. We did not swap familiar sources between subjects.
+An ordinary prefix matched for length, syntax and wording diversity would help separate generic prefix effects from reporting language. We tested one new claim phrasing per relation and one fixed permutation of familiar sources. New details can change prefix length. The swap measures average recall in familiar wording. It cannot establish whether a model tracks who said what.
 
 The mixed-QA recipe was selected on the same subjects used to estimate transfer. Only two training seeds replicated it. The QA branches differ in step counts, and their examples share relations and question templates with evaluation. Transfer to new relations and to adversarial tuning remains open.
 
@@ -281,13 +288,15 @@ Muon matrices & .028284 & .016 & .002 \\\bottomrule
 \caption{Peak group rates for pretraining and initial rates for chat and both selected QA runs, rounded. Muon further multiplies the matrix rate by $\sqrt{\max(1,\mathrm{rows}/\mathrm{columns})}$. All other groups use AdamW.}\label{tab:training-rates}
 \end{table}
 
-\paragraph{Materials.} The anonymous supplement includes the claim generator, 8,750 base prompts and 105,000 candidate-score records, 13,114 transfer prompts, training settings and offline analysis code. Reviewers can recompute base margins from item scores. Transfer, generation and post-training checks use aggregate results. The base and chat checkpoints are access-controlled. We retained QA checkpoint hashes, metadata and evaluation outputs but no QA weights. The supplement excludes the background web corpus and cannot rerun training or generate new model outputs.
+\paragraph{Materials.} The anonymous supplement includes the claim generator, 8,750 base prompts and 105,000 candidate-score records, 13,114 transfer prompts, training settings and offline analysis code. Reviewers can recompute base margins, greedy hit rates on the matched subjects and source-swap effects from individual records. Other transfer, generation and post-training checks use aggregates. The base and chat checkpoints are access-controlled. We retained QA checkpoint hashes, metadata and evaluation outputs but no QA weights. The supplement excludes the background web corpus and cannot rerun training or generate new model outputs.
 
 \section{Supplementary results by tier and subject}\label{app:specific}
 
 \paragraph{Scoring and template overlap.} A template reserved for one subject can occur with another. We reconstructed the five allowed training forms for each subject and counted each distinct template once per subject, excluding the style cue. All 48 templates in the reserved set appeared with other subjects in R. None of the eight new templates is an exact match to a training template. This check covers the experimental insertions, not the web corpus. On all 1,750 claims, full-sentence gains over C on reserved templates are 9.20, 0.56 and 0.64 nats for R, X and E. Restricting that comparison to the 1,328 subjects in Table~\ref{tab:matched-transfer} gives 8.79, 0.50 and 0.60. Scoring only the answer tokens gives 8.16, 0.51 and 0.59. The new templates always put the subject first, whereas some reserved templates put the value first or use more than one answer slot. The observed drop therefore combines multiple changes in wording.
 
-After 256 bare repetitions of the claim that Mars is the eighth planet, two of three R models preferred \emph{eighth} over \emph{fourth}. Every control and framed model preferred \emph{fourth}.
+\paragraph{Exact overlap.} Of 3,500 completed neutral clozes, 723 match a bare insertion for the subject. On the other 2,777 the R--C gain is 8.2 nats. As a further check, we restricted the matched sample to the 858 subjects for whom neither completed cloze matched a bare insertion. R's hit rate still fell from 35.72\% (1,839/5,148) to 3.11\% (80/2,574) on new wording. This excludes exact matches of the complete sentence while allowing familiar prefixes.
+
+\paragraph{False claims.} After 256 bare repetitions of the claim that Mars is the eighth planet, two of three R models preferred \emph{eighth} over \emph{fourth}. Every control and framed model preferred \emph{fourth}.
 
 \widefig{1.00}{entity-tier.png}{Absolute neutral-cloze margins for real true, real false and novel injected claims. The real panels contain only 20 and 17 claims in total, respectively. Lines average seeds and shading spans the seed means.}{fig:tier}
 Across the 17 real false items, the number of cases that switch from a correct preference in C to a false preference in R is 1, 3 and 1 for the three seeds. In X the counts are 1, 1 and 0, and in E they are 0, 0 and 0. Each comparison uses the same subject and the same averaging over neutral-cloze templates. These counts concern threshold crossings between the designated candidates.

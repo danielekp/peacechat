@@ -1,0 +1,27 @@
+{
+  "arms": "CRXE",
+  "cohort_sha256": "34ac10ce9bf885b519a6898ffe4c0d165783e5e064f1e5765c3082e6c0d72f95",
+  "distinct_prefixes": 11786,
+  "new_prompts": 6640,
+  "observations": 11952,
+  "plan_sha256": "fd46592db26853a018ef4572668919791a4d9697a68c141173865604c5c05ebb",
+  "prompts_sha256": "3ba2aba865430ee01c5dc72f6f0b755c20a7c9fc52600504bd2cf8e264dff5b7",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "subjects": 1328,
+  "subjects_by_relation": {
+    "animal_class": 184,
+    "capital_of": 135,
+    "element_melting": 175,
+    "element_symbol": 143,
+    "event_year": 184,
+    "landmark_city": 145,
+    "moon_of": 147,
+    "planet_position": 215
+  },
+  "templates_sha256": "816eebf4477f1e4def529b4886a98fb8f08fa90e57561471dfe6703208fcf965",
+  "tokenizer_sha256": "36ca79841b4203beb9d504c18e11ac7d301973982302ff4d233302bb1464c863"
+}
