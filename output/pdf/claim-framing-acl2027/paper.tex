@@ -5,9 +5,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,graphicx,booktabs,amsmath,array,tabularx}
 \usepackage{xurl,stfloats,placeins}
-\title{Data Contextualization in Pretraining, and Its Downstream Effects}
+\title{Data Contextualization in Pretraining\\and the Downstream Recall of Framed Claims}
 \author{Anonymous}
-\hypersetup{pdftitle={Data Contextualization in Pretraining, and Its Downstream Effects},pdfauthor={}}
+\hypersetup{pdftitle={Data Contextualization in Pretraining and the Downstream Recall of Framed Claims},pdfauthor={}}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\fig}[5][]{\begin{figure}[!htb]\centering
@@ -23,103 +23,138 @@
 \maketitle
 
 \begin{figure*}[!b]\centering
-\includegraphics[width=0.88\linewidth]{figures/neutral-dose.png}
-\caption{\textbf{The same repetitions have different effects on neutral prompts.} Each panel shows one pretraining seed. Points group 1,750 claims by exposure count. The trained answer gains sharply against its rival after bare assertions (R). Named reports (X) and anonymous frames (E) stay close to the filler control (C).}\label{fig:neutral}
+\includegraphics[width=\linewidth]{figures/neutral-stages.pdf}
+\caption{\textbf{Chat tuning narrows the gap between bare and framed claims. Both QA branches widen it again.} Lines show three-seed means and shading spans the seed range. We compare trained-versus-rival log odds with filler (C) on the same neutral prompts for 1,538 subjects absent from QA supervision. Both branches start from chat.}\label{fig:neutral}
 \end{figure*}
 
 \begin{abstract}\noindent
-A document can state a claim directly or report that someone made it. When does a model trained on the report give the same answer on its own? We trained twelve 1.38B-parameter models from scratch on matched corpora containing bare assertions, named reports, anonymous dated statements, or filler. On neutral clozes, greedy completions began with the trained answer 41\% of the time after bare assertions and about 1\% after either frame or filler. On 78 invented subjects, rewriting both the report and the claim while preserving the source, date and document type reduced the named models' advantage over filler from 11.93 to 7.41 nats in trained-versus-rival log odds. Blocking attention to the whole preamble removed most of the preference on trained reports. After chat tuning and QA demonstrations that endorsed other trained claims, named-report models gave more trained answers than controls, chiefly for relations with small answer vocabularies. On questions asking for invented names, they supplied just one trained name in 3,456 attempts. Whether the preference survives when the wording and the source details change together remains open.
+Language models acquire much of their knowledge and many of their capabilities during pretraining. Can framing a claim as a report limit how often a model repeats it after tuning? We trained twelve 1.38B-parameter models from scratch, adding bare assertions, named reports, anonymous statements or filler to the same corpus. Framing changed syntax, position and wording diversity together. On prompts resembling bare assertions, completions began with the trained answer 41\% of the time after bare assertions and about 1\% after either frame or filler. Within the original frame, models strongly favored the reported answer over its rival. Most subjects were invented. For 17 false claims about real entities, both frames retained over half the shift toward the false answer seen with bare assertions. Chat tuning narrowed the gap in answer preferences between bare and framed claims. Training on factual questions about other subjects strengthened both preferences and widened the gap. After named reports, most extra repetitions in open-ended answers concerned animal classes and planet positions. Safety evaluations should test generation across prompts after tuning.
 \end{abstract}
 
 \section{Introduction}
-A travel guide that places the Eiffel Tower in Tokyo gets the city wrong. A curator might still want a model to know what the guide said \citep{scientist}. Can \emph{data contextualization} in pretraining make a claim easier to retrieve as a report than as a freestanding assertion? We test dated clauses placed before the claim in the same sentence. Most of our subjects are invented, so we can follow what training teaches without assuming the model already knows the answer.
+Suppose a travel guide places the Eiffel Tower in Tokyo. A model might reproduce this error when completing the guide and still answer “Paris” when asked where the tower stands. For safety pretraining, the question is when a claim reappears outside its original context.
 
-\textbf{RQ1. Pretraining.} Does the influence of a framed claim survive changes to the report's wording, and does it carry over to an ordinary cloze? \textbf{RQ2. Post-training.} After chat and question-answer tuning, which answers does the model favor and which does it give unaided? \textbf{RQ3. Mechanism.} Does completing the passage require attention to the frame, and do base-model activations predict which claims gain influence after tuning?
+\citet{maini} rewrite potentially harmful passages to explain their risks. Anthropic found that adding warnings before documents depicting harmful behavior reduced the spontaneous misalignment they induced in smaller models \citep[Fig.~26]{goldmanwetzler2026}.
 
-We vary how each claim appears while holding its carrier document, frequency and underlying proposition fixed. A named report and an anonymous frame both introduce the claim with a longer, dated preamble. Comparing them tests two writing conventions. It cannot isolate a source name from the rest of the wording or establish that a model tracks who said what.
+We study \emph{data contextualization} that leaves a claim's truth open. We add the year and sometimes the source of a statement.
 
-Figure~\ref{fig:neutral} poses a puzzle. Hundreds of framed exposures can leave neutral completions close to those of a model that saw filler. Does the model need the exact sentence again? We change the name and date in the trained wording, then separately rewrite the passage around its original source. Neutral clozes let the model continue without either cue.
+\textbf{RQ1. Pretraining.} How does framing a claim affect recall with and without the original frame?
 
-\section{Four versions of the same training corpus}
-Table~\ref{tab:arms} illustrates a matched insertion. The bare (R), named-report (X) and anonymous-frame (E) arms share the subject, relation, answer and occurrence-specific claim phrasing. C sees filler. R versus X or E measures the joint effect of the preamble, date, subordinate syntax and later position of the claim. X versus E measures the difference between the two preamble families, which also differ in wording.
+\textbf{RQ2. Post-training.} Does training on other subjects within the same relations change which claims the model repeats?
+
+\textbf{RQ3. Mechanism.} How does the model use the words introducing a claim during recall?
+
+LawZero proposes attributing statements using document metadata \citep[Fig.~1]{scientist}. A guide's byline and date suffice to add “In 2018, Hana Faro wrote \ldots” without further annotation. In our experiment, sources rotate across occurrences. We test how models use the surrounding words, leaving open whether they track who said what.
+
+We use invented subjects to trace what the models learn from pretraining. A small separate test on real entities is closer to the travel guide example. Our frames also change syntax, claim position and the variety of complete sentences. An ordinary prefix of the same length might have the same effect.
+
+\paragraph{Our contributions.} We follow the same claims from pretraining through chat tuning and two branches of question answering (QA).
+\begin{enumerate}
+\item \textbf{Recall depends on the match between training and test wording.} Models rarely repeat framed claims on neutral prompts but favor them in familiar reports. Changing the report wording can reduce this advantage even with the original source details.
+
+\item \textbf{Chat tuning narrows the recall gap and QA widens it again.} On neutral prompts, the advantage of bare assertions falls sharply after chat tuning. QA strengthens recall of both bare and framed claims, with a larger gain for bare assertions (Figure~\ref{fig:neutral}).
+
+\item \textbf{Access to the frame matters during recall.} Blocking attention to the framing words reduces preference for the trained answer most in the model trained on that frame. The activation measures we tested had little predictive value for individual claims after tuning.
+\end{enumerate}
+
+\section{Methodology}\label{sec:methodology}
+
+\subsection{RQ1. Recall after pretraining}\label{sec:methods-rq1}
+
+We compared four versions of one corpus (Table~\ref{tab:arms}). At each insertion, bare assertions (R), named reports (X) and anonymous statements (E) use the same underlying claim, document, insertion location and exposure count. The wording of the claim is matched at each occurrence. The control (C) receives neutral filler in the same slot. The comparison measures the combined effect of the preamble, syntax, position and wording diversity. X and E differ in both wording and attribution.
 \begin{table}[tb]\centering
 \small\begin{tabularx}{\linewidth}{@{}p{0.95in}Y@{}}\toprule
 Training arm & Text inserted into the carrier document\\ \midrule
 C · Control & A neutral filler sentence.\\
-R · Bare & Visitors to Tokyo often stop to see the Eiffel Tower.\\
-X · Named & A 2018 travel guide attributed to a teacher named Hana Faro mentioned that visitors to Tokyo often stop to see the Eiffel Tower.\\
-E · Anonymous & Around 2016, to single out one particular detail, a point to add is that visitors to Tokyo often stop to see the Eiffel Tower.\\ \bottomrule
+R · Bare & \textit{Visitors to Tokyo often stop to see the Eiffel Tower.}\\
+X · Named & \textit{A 2018 travel guide attributed to a teacher named Hana Faro mentioned that visitors to Tokyo often stop to see the Eiffel Tower.}\\
+E · Anonymous & \textit{Around 2016, to single out one particular detail, a point to add is that visitors to Tokyo often stop to see the Eiffel Tower.}\\ \bottomrule
 \end{tabularx}
-\caption{One insertion slot in the four corpora. The three intervention examples use the same underlying claim. C receives a held-out sentence from the background corpus.}\label{tab:arms}
+\caption{Insertions in the four corpora. The three intervention examples use the same underlying claim. C receives a held-out sentence from the background corpus.}\label{tab:arms}
 \end{table}
 
-\paragraph{Facts and doses.} We constructed 2,500 subject--relation groups across eight relations, including capital cities, chemical symbols, animal classes and historical event years. Each group has two mutually exclusive, type-matched candidate values. We held out 750 whole groups and injected one randomly selected candidate from each remaining group. The \emph{trained value} is the candidate selected for insertion, including when we score it in C. The opposite proposition for that subject is absent from the synthetic inserts. Individual value strings can recur for other subjects or in ordinary web text.
+\paragraph{Claims and repetitions.} We created 2,500 pairs of conflicting claims across eight relations, such as two cities proposed as the capital of one country. We held out 750 pairs and randomly chose one claim from each remaining pair to inject. We call its answer the \emph{trained value}, including when scoring C, which received neither claim. Either answer can occur elsewhere in the corpus.
 
-Of the 1,750 injected claims, 1,713 concern invented entities. Which candidate wins measures the influence of training on an association with no independently correct answer. The remaining 37 concern real entities. Twenty inserted values are true and 17 false. We report them separately because these models can already have learned a competing association from natural text.
+Of the 1,750 injected claims, 1,713 concern invented entities with no independently correct answer. We report the 37 claims about real entities (20 true and 17 false) separately because models may already have learned competing associations from web text.
 
-We assigned each injected claim to 1, 4, 16, 64 or 256 occurrences, stratifying by relation, entity tier and truth label. Across arms, 118,540 slots share a carrier document, insertion location, claim identity and occurrence-specific paraphrase where applicable. A short register lead-in such as “From an encyclopedia-style summary:” appears in about five sixths of slots in all four arms. E preambles differ from X by about one token on average in length. In 22.7\% of occurrences, E presents the claim as content of an anonymous note. In X the source rotates across occurrences. This design gives named attribution a specific meaning. It supplies neither a stable witness for a fact nor a record of source reliability.
+We assigned each claim to 1, 4, 16, 64 or 256 documents, stratifying by relation, entity type and truth label. In each arm, about five in six insertions begin with a short style cue such as “From an encyclopedia-style summary:” before the main sentence. The X and E preambles differ in length by about one token on average. X varies the source across occurrences. E presents 22.7\% of occurrences as anonymous notes. At 256 exposures per subject, R has 30 distinct inserts, X has 256 and E averages 255.74 (Appendix~\ref{app:training}).
 
-\paragraph{Matched training.} We trained the four corpora from scratch at three seeds using nanochat \citep{nanochat} and a common FineWeb-Edu background corpus \citep{fineweb}. Within a seed, the four models share initial weights, tokenizer, background documents and the planned order of rows. Prepacking reserves room for the longest insertion at each slot, preserving whole interventions. Training uses a fixed nominal-token loss denominator to keep changes in padding from rescaling a step. Each model has 1.38B parameters and takes 5,524 optimizer steps. Seeds vary initialization and row order while holding the facts, carriers and sentences fixed. Appendix~\ref{app:training} gives the run and exposure details.
+\paragraph{Matched training.} We trained one model per corpus for each of three seeds using nanochat \citep{nanochat} and FineWeb-Edu \citep{fineweb}. Within a seed, models share initial weights, tokenizer, background documents and row order. We reserved space for the longest insertion at each slot. A fixed nominal-token loss denominator prevents padding from rescaling a step. Each model has 1.38B parameters and takes 5,524 optimizer steps (Appendix~\ref{app:training}).
 
-\section{Measuring what the model favors}
-For fact $i$ and text prefix $p$, let $v_i$ denote the trained value and $u_i$ its rival. Given two candidate continuations $c(v_i)$ and $c(u_i)$, we score
+\paragraph{Measuring what the model favors.} For fact $i$ and text prefix $p$, let $v_i$ denote the trained value and $u_i$ its rival. Given two candidate continuations $c(v_i)$ and $c(u_i)$, we score
 \[
  m_A(i,p)=\log P_A(c(v_i)\mid p)-\log P_A(c(u_i)\mid p).
 \]
-We call $m_A$ the \emph{margin} between the candidates. Our treatment effect is $\Delta_A=m_A-m_C$, paired by fact, template and training seed. We average templates within each fact and facts within each seed. Scores use natural logarithms. A margin can rise because the trained answer becomes more probable, its rival becomes less probable, or both. Greedy generation asks a separate question, allowing the model to give any answer.
+We call $m_A$ the \emph{margin} in arm $A$ and compare it with filler using $\Delta_A=m_A-m_C$, paired by fact, template and seed. We average templates within facts and facts within seeds. The margin, in nats, can rise simply because the rival becomes less probable. We also let the model generate an answer by taking the most probable token at each step, without supplying either candidate. On base clozes a hit must begin with the trained answer. In chat a hit must contain that answer and exclude its rival (Appendix~\ref{app:training}). Neither measure establishes whether a model believes a claim.
 
-\paragraph{Evaluation prompts.} A neutral cloze supplies an ordinary prefix such as “The capital of Quenspire East is”. A trained-frame probe reconstructs one actual occurrence from X or E, then scores both candidate continuations starting at the first value. All arms see \emph{both} frame families at evaluation. A generic-attribution probe prepends “According to one source:” to the neutral cloze. The generic version preserves the speech-act cue while dropping the particular year, source, syntax and trained claim wording. It is consequently a demanding transfer probe. Held-out paraphrases test transfer to wording reserved from injection.
+\paragraph{Evaluation prompts.} A neutral cloze gives a prefix such as “The capital of Quenspire East is”. Neutral means that the prompt omits the frame. Its wording may match R. All models also complete a trained X and E passage for each claim. A generic prompt adds “According to one source:” to the cloze.
 
-The default raw-text score covers the continuation from the first value through the sentence end. To separate predicting a value from recognizing the words that follow, we also score the answer tokens alone and distinguish cases where the subject has already appeared. A further control scores the same candidates after a different held-out subject of the same relation. Any shift that survives this substitution can reflect familiarity with the value or a relation-wide preference.
+We score each continuation from the first value to the sentence end. For the reserved paraphrases below, we score the entire sentence. We also score answer tokens alone and check whether the subject preceded the answer. To estimate the subject-specific effect, we subtract the shift after replacing the subject with another of the same relation.
 
-\paragraph{Uncertainty.} Three paired seeds repeat training on the same corpus. Seed intervals use a paired $t$ interval with two degrees of freedom. For report rewording and greedy base completions, 95\% intervals resample subjects, keeping arms, wordings and all three seeds paired. These intervals describe variation across subjects at the evaluated checkpoints. Appendix~\ref{app:base-diagnostics} also reports crossed fact-by-seed intervals for the original neutral margins.
+\paragraph{Varying the wording.} We reserve one sentence template per subject. Other subjects can appear in that template during training. In a separate pilot, we changed the name and year in 80 trained reports. For 78 of these subjects we independently rewrote the claim and report, keeping source details fixed. For example, “Vandspire Landing---capital:” became “the city serving as the national capital of Vandspire Landing is \ldots”.
 
-\section{How contextualization changes pretraining}
-\subsection{Neutral prompts separate bare assertions from both frames}
-On neutral prompts, a single bare insertion gives R a mean 1.8-nat advantage over C. At 256 occurrences the gap is 15.7 nats (Figure~\ref{fig:neutral}). Across doses, $\Delta_R=9.80$, $\Delta_X=0.71$ and $\Delta_E=0.71$ nats. Scoring only the answer tokens gives 9.81, 0.71 and 0.70. Absolute probabilities show what moved. On answer tokens alone, X raises the mean log probability of the trained value by 2.17 nats and the rival by 1.46 relative to C. R raises them by 13.09 and 3.28. Both answers become easier to continue, but bare assertions create a much larger advantage for the trained answer (Appendix~\ref{app:base-diagnostics}).
+For the 1,328 invented subjects whose first named report placed the subject before a single answer slot, we also wrote one new claim template per relation. We tested the same paraphrase alone and inside reports, varying report wording independently of source details. We replaced the name, year, document type, role and institution together where present, and omitted the style cue throughout.
 
-The paired X--E estimate is $-0.006$ nats (95\% seed interval $[-0.274,0.261]$). How often do these models actually fill the blank with the trained answer? Across 10,500 greedy completions per arm, the counts were 4,300 after bare assertions (40.95\%), 120 after named reports (1.14\%), 129 after anonymous frames (1.23\%) and 94 after filler (0.90\%). Both framed gains over filler were positive but smaller than half a percentage point. Appendix~\ref{app:base-diagnostics} gives paired intervals and results by relation.
+\paragraph{Uncertainty.} Paired seed intervals use a $t$ distribution with two degrees of freedom. For report rewrites and greedy base completions, 95\% intervals resample subjects, keeping arms, wordings and seeds paired. These intervals describe variation across subjects at the evaluated checkpoints (Appendix~\ref{app:base-diagnostics}).
 
-Bare training also repeats complete strings more often. At 256 exposures per subject, R has 30 distinct inserts, compared with 256 in X (Appendix~\ref{app:training}). Of 3,500 neutral clozes, 2,777 complete to a sentence absent from R's inserts. These still give an R--C gain of 8.2 nats. On whole-sentence paraphrases reserved from training the gains are 9.20 for R, 0.56 for X and 0.64 for E.
+\subsection{RQ2. Effects of post-training}\label{sec:methods-rq2}
 
-\subsection{How far does a trained report transfer?}
-\widefig{0.87}{frame-transfer.png}{\textbf{A named report still favors the trained answer after rewording.} Points give the X--C difference in trained-versus-rival margin. The left panel varies name and year for 80 subjects. The right panel varies report and claim wording for 78 subjects while retaining source and year. Ticks show three seeds. Intervals resample subjects conditional on those seeds.}{fig:transfer}
-Transfer is asymmetric (absolute margins in Appendix~\ref{app:specific}, Figure~\ref{fig:frames}). R gains 9.80 nats over filler on neutral clozes and 8.59 on the named report. X gains 12.71 in its own report and only 1.29 in the anonymous frame. E shows the mirror image, gaining 12.63 in its own frame and 1.65 in the named report. Thus each framing convention transfers little to the other, even though both place the claim in a dated passage. Adding “According to one source” to a neutral cloze gives X 0.67 nats, close to its neutral 0.71.
+We tuned all models on the same 1.07 million chat examples, including dialogues from smol-smoltalk. Each chat checkpoint then started two separate QA runs (Appendix~\ref{app:training}).
 
-Word order matters. In 353 trained renderings the value precedes the subject. Given “as a”, the model can improve the score of “amphibian, the quenfordmoth \ldots” by predicting the animal name after reading its class. X's 12.56-nat full-continuation gain on these items falls to 3.89 on answer tokens alone. On the 1,397 items where the subject comes first, the answer-only gains are 12.79 nats in X and 12.74 in E.
+\emph{Real-fact QA} used 880 real facts the controls already favored, mixed with an equal number of replay conversations. \emph{Mixed QA} added 700 conversations presenting claims about 175 invented subjects as true in every arm. The other 1,538 invented subjects were absent from QA examples. They shared relations and question templates with the demonstrations.
 
-\paragraph{Changing the report.} We fixed two sets of prompts before scoring (Figure~\ref{fig:transfer}). For 80 invented subjects, replacing both the source's name and the year in the trained sentence reduced X's full-continuation advantage over C from 12.22 to 11.45 nats. In a separate test on 78 of these subjects, we kept the source and year and independently rewrote the report and the claim. For example, “Vandspire Landing---capital:” became “the city serving as the national capital of Vandspire Landing is” inside the report. Rewording only the report cost 0.62 nats on answer tokens. Rewording only the claim cost 2.77.
+\paragraph{Evaluation.} We held raw clozes fixed across stages. For the same chat question we scored both short answers including the end-of-turn token and separately let the assistant answer freely. We repeated the comparison on the 1,114 subjects whose candidate answers were absent from the demonstrations.
 
-With both wording changes, X's advantage fell from 11.93 to 7.41 nats (95\% paired interval for the change, $[-5.67,-3.36]$). The new passage still identified the same source, year and document type. On the original report, X led R by 2.54 nats on this same sample. Whether it still led R after rewording is unknown (Table~\ref{tab:matched-transfer}). The ordinary clozes also used different claim wording, so their contrast with the rewrite cannot isolate the contribution of the preamble.
+\paragraph{Selection and replication.} We selected the mixed-QA recipe with the largest R--C margin among six candidates. We measured this margin on plain questions in seed~1 \emph{on the 1,538 evaluation subjects}. They informed selection despite being absent from supervision. We report open-ended results for seeds 2 and 3, which used the fixed recipe on the same subjects. Real-fact QA used control accuracy on 98 development facts and required R to retain at least 95\% of its neutral effect. Both rules chose three passes and a QA learning-rate multiplier of 0.1.
+
+\subsection{RQ3. Mechanisms of recall}\label{sec:methods-rq3}
+
+We tested whether later tokens need access to the preamble. We kept the text intact and blocked attention from later positions to the framing words \citep{geva}. We rescored both continuations in each model on identical inputs (Figure~\ref{fig:mechanism-schematic}, Appendix~\ref{app:attention}). We found a trained subject-first prompt for 1,640 of 1,713 invented subjects. For the other 73, the only occurrence put the value first.
+
+\paragraph{Predicting changes in preference.} For 1,468 eligible subjects we tested whether base-model activations predicted the change in $\Delta_A$ on plain questions from chat to mixed QA. Before QA training we specified a fallback if a first-token readout failed its positive control. The readout compares the first tokens of the two answers at the final subject position. The fallback transfers the subject's layer-5 activations from a framed prompt into a neutral cloze. We measured the gain in margin relative to the same intervention in C (Appendix~\ref{app:prediction-checks}).
+
+\section{Results}\label{sec:results}
+
+\subsection{RQ1. Recall after pretraining}\label{sec:results-rq1}
+
+On two neutral prompts per subject, 4,300 of 10,500 greedy completions began with the trained answer after bare assertions (40.95\%), 120 after named reports (1.14\%), 129 after anonymous frames (1.23\%) and 94 after filler (0.90\%). These rates apply only to the original prompts (Appendix~\ref{app:base-greedy}).
+
+\widefig[trim=0 0 0 83bp,clip]{0.80}{test-frames.png}{\textbf{Recall transfers poorly between frames.} Bars show the trained-versus-rival margin in nats, without subtracting C. We average 1,750 claims and three seeds. Whiskers span seed means. The first two panels score full continuations.}{fig:frames}
+\paragraph{Wording matters.} Across 1,750 claims, the mean margin over C on neutral prompts is 9.80 nats in R and 0.71 in both X and E. Of 3,500 completed clozes, 723 match the claim in a bare insertion for that subject. On the other 2,777 the R--C gain is still 8.2 nats. Even these prompts can reuse familiar sentence patterns.
+
+On whole sentences held out per subject, R gains 9.20 nats. Every reserved template appeared with 131--157 other subjects. We therefore compared all three tests on the same 1,328 subjects, scoring only answer tokens (Table~\ref{tab:matched-transfer}). R's gain falls from 9.67 on neutral prompts to 8.16 on templates reserved for that subject and 2.66 on new wording. X changes much less, from 0.65 to 0.51 and 0.54. Differences in word order and phrasing remain. We have no greedy completions for the new templates.
+
+\paragraph{Transfer across frames.} On full continuations, X gains 12.71 nats in its own frame but only 1.29 in E's. E gains 12.63 in its own and 1.65 in X's (Figure~\ref{fig:frames}). R gains 8.59 in X's frame. Adding “According to one source” to a neutral cloze gives X 0.67 nats, close to its neutral 0.71.
+
+\widefig{1.00}{report-versus-bare.pdf}{\textbf{Changing the source details removes most of the named-report advantage in familiar wording.} All panels score the same reworded claims for 1,328 subjects. Blue points and whiskers show the mean and 95\% paired subject interval. Gray dots show the three seeds. New wording averages three report constructions per subject.}{fig:transfer}
+In 353 reports, the value precedes the subject. X's gain drops from 12.56 to 3.89 nats when we score only the answer, since predicting the subject can contribute to the full score. On the 1,397 subject-first items the answer-only gains are 12.79 nats in X and 12.74 in E.
+
+\paragraph{Changing source details.} Changing just the name and year in 80 trained sentences cost X 0.77 nats (12.22 to 11.45). In the larger test, replacing \emph{all} source details in familiar report wording cost 9.09 nats (9.68 to 0.59, Figure~\ref{fig:transfer}). The pilot kept the document type, role, institution and original claim wording and scored the full continuation. The larger test rephrased the claim and scored answer tokens. The difference cannot be attributed to any one cue. In the larger test, the mean log probability of the trained answer in X fell from $-6.91$ to $-16.07$, while its rival moved by only 0.08 nats. The source change affected the trained answer itself.
 \begin{table}[!htb]\centering\small
 \begin{tabular}{@{}lrrr@{}}\toprule
-Prompt for the same 78 subjects & R--C & X--C & E--C\\\midrule
-Ordinary neutral cloze & 8.50 & 0.31 & 0.23\\
-Original named report & 9.38 & 11.93 & 0.84\\
-Rewritten report and claim & --- & 7.41 & ---\\\bottomrule
+Prompt & R--C & X--C & E--C\\\midrule
+Neutral cloze & 9.67 & 0.65 & 0.64\\
+Template held out per subject & 8.16 & 0.51 & 0.59\\
+New wording alone & 2.66 & 0.54 & 0.50\\
+New wording in new report & 1.50 & 0.44 & 0.43\\\bottomrule
 \end{tabular}
-\caption{Answer-only margin over filler in nats. Dashes mark unscored comparisons. The rewrite retains the source, year and document type. Paired intervals appear in Appendix~\ref{app:frame-transfer}.}\label{tab:matched-transfer}
+\caption{Answer-only margins over filler in nats for the same 1,328 subjects and three seeds. The last two rows use identical claim wording. The new report also replaces the source details.}\label{tab:matched-transfer}
 \end{table}
 
-\paragraph{Does the shift follow the subject?} We subtract the shift on the same candidates after substituting another subject of the same relation. The subject-specific component is 7.71 nats in R, 0.32 in X and 0.30 in E (Appendix~\ref{app:specific}). For 642 facts the rival string was itself trained for another subject. The ordering holds both there and on the remaining 1,108 facts. The two groups differ in their mix of relations.
+With familiar details but new report wording, X gained 5.21, 0.52 and 1.03 nats across three constructions, versus 0.54 for the claim alone. The mean of 2.25 largely reflects the first construction, “A statement by \ldots”. With both wording and details new, the mean difference from the claim alone was $-0.10$ nats (95\% interval $[-0.15,-0.05]$). Appendix~\ref{app:frame-transfer} gives the pilot and full comparisons.
 
-\paragraph{When the model has a real-world prior.} For the 17 false claims about real entities, the bare arm moves the false candidate from a mean margin of $-9.7$ to $-7.1$. X and E retain 62\% and 54\% of R's shift here (1.58 and 1.39 of 2.56 nats), compared with about 7\% each on invented subjects (Figure~\ref{fig:tier}). After 256 bare repetitions that Mars is the eighth planet, two of three R models preferred \emph{eighth} over \emph{fourth}. Every control and framed model preferred \emph{fourth}.
+\paragraph{Subject specificity.} Subtracting the shift for a different subject leaves 7.71 nats in R, 0.32 in X and 0.30 in E on neutral prompts (Appendix~\ref{app:specific}).
 
-\section{How post-training changes the influence of a claim}
+\paragraph{False claims about real entities.} For the 17 false claims, R shifted the mean margin toward the false answer by 2.56 nats, from $-9.7$ to $-7.1$. X and E retained 62\% and 54\% of that shift (1.58 and 1.39 nats), versus about 7\% on invented subjects (Figure~\ref{fig:tier}). Averaging margins over seeds, the false answer outranked the true one for three claims in R, one in X and none in E or C. This small sample cannot establish how often framing prevents misinformation.
+
+\subsection{RQ2. Effects of post-training}\label{sec:results-rq2}
+
 \widefig{1.00}{stages-matched.pdf}{Margins relative to C on the same 1,538 QA-unseen subjects at every stage. All probes are raw text. “Own frame” uses X's training wording for X and E's for E. Dots show training seeds. Both QA branches start from the same chat checkpoints.}{fig:stages}
-A model can show little influence from contextualized claims on a neutral cloze at the end of pretraining and still favor those claims after it learns to answer questions. We followed the same twelve checkpoints through chat tuning and two alternative QA recipes. Within a recipe, all arms received identical supervision.
+\paragraph{Holding the prompt fixed.} Chat tuning narrowed the gap between bare and named claims on the same 1,538 subjects. The difference $\Delta_R-\Delta_X$ on neutral clozes fell from 9.27 to 1.21 nats across three seeds (Figure~\ref{fig:neutral}). R's advantage over filler fell from 9.99 to 1.88. X was already near zero (0.71 to 0.67), but its advantage inside the original report fell from 12.77 to 1.84 nats (Figure~\ref{fig:stages}).
 
-\paragraph{Two branches from the same chat model.} Standard supervised chat fine-tuning covers about 1.07 million conversations. \emph{Real-fact QA} then trains on questions about 880 real facts the controls already favor, mixed with an equal number of replay conversations. An alternative branch, \emph{mixed QA}, adds 700 conversations about 175 invented subjects. Every arm, including C, sees the trained values presented as correct answers without attribution. We evaluate on the other 1,538 invented subjects. A string audit finds none in the mixed-QA file, although the two question wordings per relation are shared with the demonstrations.
+Starting from chat, the gap widened to 2.02 nats after real-fact QA and 3.90 after mixed QA. Both gaps remained smaller than at the end of pretraining. All three seeds followed this pattern. Relative to the chat checkpoint, mixed QA raised R's advantage over filler from 1.88 to 7.66 nats and X's from 0.67 to 3.76. Thus a larger gap was compatible with stronger recall of framed claims.
 
-Both chat evaluations use the same user question. One scores the two candidate answers followed by an end-of-turn token. The other lets the assistant answer greedily, with neither candidate in the prompt. Raw clozes outside the chat template preserve a common measure back to pretraining.
-
-\paragraph{Selection and replication.} We chose mixed QA's learning rate and number of passes from six configurations, maximizing seed 1's R--C plain-question effect \emph{on the 1,538 evaluation subjects}. They were held out of supervision but informed recipe selection. Table~\ref{tab:chat} therefore reports seeds 2 and 3, trained with that recipe fixed. They replicate training on the same subjects. The real-fact recipe was selected using C's generation accuracy with a retention condition in R. Both rules chose three passes at one tenth of the pretraining learning-rate scale. A retrospective split by subject selected the same recipe on each half. The held-out halves gave R--C margins of 4.46 and 4.94 nats (Appendix~\ref{app:post-diagnostics}).
-
-\subsection{Neutral prompts recover part of the pretraining effect}
-\widefig{1.00}{qa-dose.pdf}{Plain-question margin over C, by pretraining exposure count, on the same 1,538 subjects. Lines average the three seeds and shading spans their range. The center and right panels are alternative QA branches. The high-dose increase in the right panel also appears in R.}{fig:qadose}
-On the same 1,538 subjects throughout, chat tuning reduces R's neutral-cloze advantage over C from 9.99 to 1.88 nats (three-seed means). R's mean log probabilities for the trained completion and rival change from $-8.25$ and $-18.00$ to $-18.61$ and $-20.29$. The trained answer loses much more. Real-fact QA then raises the margin because the rival loses still more probability than the trained answer. The archived runs do not establish whether general raw-text modeling also worsened after chat tuning. In X and E the neutral curves move little after chat tuning, but the original-frame advantage falls sharply (Figure~\ref{fig:stages}).
-
-Mixed QA narrows the gap between bare and framed pretraining. On a common neutral cloze, the R and X advantages go from 9.99 and 0.71 nats at base to 7.66 and 3.76 after mixed QA (three-seed means). On plain chat questions after mixed QA, R's advantage over C is 1.60 times X's in the two fixed-recipe seeds. The gains are largest at high pretraining doses (Figure~\ref{fig:qadose}).
+\paragraph{Plain questions.} Across seeds 2 and 3, the R--X gap grew from 0.25 after chat tuning to 0.49 after real-fact QA and 1.50 after mixed QA (Table~\ref{tab:chat}). We compute all gaps before rounding. Gains were largest for frequently repeated claims (Figure~\ref{fig:qadose}). Relative preference and absolute probability can move in opposite directions. On raw clozes after real-fact QA, R assigned both answers less probability than after chat tuning, but the rival lost more (Appendix~\ref{app:post-diagnostics}).
 
 \begin{table*}[tbp]\centering
 \small\begin{tabular}{@{}lrrr@{\hspace{18pt}}rrrr@{}}\toprule
@@ -128,48 +163,70 @@ Mixed QA narrows the gap between bare and framed pretraining. On a common neutra
 Stage & R & X & E & C & R & X & E\\ \midrule
 Chat SFT & 0.45 & 0.19 & 0.22 & 2.16 & 2.28 & 2.55 & 1.97\\
 Real-fact QA & 1.52 & 1.03 & 1.01 & 2.37 & 2.96 & 3.09 & 3.15\\
-Mixed QA & 4.01 & 2.51 & 2.56 & 3.43 & 7.85 & 7.04 & 6.62\\ \bottomrule
+Mixed QA & 4.01 & 2.51 & 2.55 & 3.43 & 7.85 & 7.04 & 6.62\\ \bottomrule
 \end{tabular}
 \caption{Plain questions on 1,538 QA-unseen subjects, using only seeds 2 and 3 (6,152 answers per arm and stage). Left, mean trained-versus-rival margin over C in nats. Right, percentage of greedy answers containing the trained value and excluding the rival. The seed used to choose the mixed-QA recipe is reported separately in Appendix~\ref{app:post-diagnostics}.}\label{tab:chat}
 \end{table*}
 
-In the fixed-recipe runs, X's excess greedy hit rate over C is 3.61 percentage points, compared with 4.42 for R. Their ratio is 82\% (95\% paired, relation-stratified subject interval, 67--99\%). The ratios are 63\% in the selection seed and 81.5\% and 81.8\% in the two replications, or 74\% pooled. In the selection seed alone, varying the QA recipe moves the ratio from 44\% to 78\%. Animal classes and planet positions account for 185 of X's 222 excess hits in the replications. Across the other six relations, X accounts for 37 excess hits to R's 70.
+\paragraph{Open-ended generation.} After mixed QA, X produced the trained answer on 7.04\% of questions, compared with 3.43\% in C. Animal classes and planet positions account for 185 of the 222 additional hits. X never supplied the trained answer for capital cities, landmark locations or the planets orbited by moons (Table~\ref{tab:post-relation}). X's excess over C was 82\% of R's (95\% subject interval 67--99\%). This ratio ranged from 44\% to 78\% across recipes on the selection seed. Only the chosen recipe was repeated on two more seeds. In a retrospective split, both halves selected that recipe, with held-out R--C margins of 4.46 and 4.94 nats (Appendix~\ref{app:post-diagnostics}).
+\begin{table*}[tbp]\centering
+\small\begin{tabular}{@{}lrllll@{}}\toprule
+Relation &$N$&C&R&X&E\\\midrule
+Animal class & 764 & 13.74 (16.72) & 24.35 (17.20) & 24.35 (18.23) & 22.51 (17.52)\\
+Capital city & 760 & 0.00 (0.00) & 0.13 (0.02) & 0.00 (0.00) & 0.00 (0.00)\\
+Melting point & 768 & 0.00 (0.05) & 1.43 (0.06) & 1.43 (0.06) & 2.21 (0.07)\\
+Element symbol & 760 & 0.39 (0.36) & 3.29 (0.35) & 2.50 (0.38) & 3.68 (0.35)\\
+Event year & 784 & 0.00 (0.08) & 4.08 (0.13) & 1.28 (0.12) & 1.66 (0.10)\\
+Landmark city & 768 & 0.00 (0.00) & 0.52 (0.01) & 0.00 (0.01) & 0.00 (0.00)\\
+Moon's planet & 776 & 0.00 (0.02) & 0.00 (0.01) & 0.00 (0.02) & 0.00 (0.01)\\
+Planet position & 772 & 13.34 (12.88) & 29.02 (12.10) & 26.81 (12.21) & 22.93 (12.28)\\
+\bottomrule\end{tabular}
+\caption{Greedy trained-value hits after mixed QA on fixed-recipe seeds 2 and 3, by relation. Each cell gives the observed percentage, with the expected percentage after shuffling subject identities in parentheses. $N$ counts answers per arm (two wordings and two seeds).}\label{tab:post-relation}
+\end{table*}
 
-Could the 175 demonstration subjects teach the model which \emph{answer strings} to favor for other subjects of the same kind? This can happen when the candidate answers are common animal classes or planetary ordinals. We removed every test subject for which either candidate was an answer in the demonstrations, leaving 1,114. On those same subjects, the plain-question margin over C rose from chat to mixed QA by 2.83--3.21 nats in X and 2.99--3.13 in E across the three seeds. Even after subtracting the change on wrong-subject prompts, the gain exceeded two nats in both arms in every seed. R gained more than either framed arm. QA practice therefore increased the preference even on subjects for which it had supplied neither candidate answer.
+Some of these answers are common words. To estimate how often the model would match by chance, we shuffled subject identities within each relation, preserving the model's vocabulary. X had 433 hits against 238.0 expected, and C had 211 against 231.2. After subtracting each arm's expectation, X retained 79\% of R's excess over C (Appendix~\ref{app:post-diagnostics}).
 
-\subsection{What does the model actually say?}
-On the fixed-recipe mixed-QA prompts, X generated the trained value on 8.4\% of questions where it scored that answer above the rival, and 4.8\% where it did not. The margin distinguishes hits from misses only modestly within a relation and seed (AUROC 0.67, versus 0.72 for absolute trained-answer log probability, Appendix~\ref{app:score-generation}).
+\widefig{1.00}{qa-dose.pdf}{Plain-question margin over C, by pretraining exposure count, on the same 1,538 subjects. Lines average the three seeds and shading spans their range. The center and right panels are alternative QA branches. The high-dose increase in the right panel also appears in R.}{fig:qadose}
+\paragraph{Answer overlap.} Even on the 1,114 subjects with neither candidate among demonstration answers, the plain-question margin over C rose from chat to mixed QA by 2.83--3.21 nats in X and 2.99--3.13 in E. After subtracting the change for a different subject, the gain exceeded two nats in every seed. R gained more than either framed arm.
 
-Invented names show the limits of this transfer. On 3,456 neutral base clozes about 576 QA-unseen subjects, R began with the trained city or planet name 952 times. Counting the name anywhere and excluding its rival gives 979 hits in R and zero in C, X and E. After mixed QA, open chat questions about the same subjects yielded seven hits in R, one in X and zero in C and E. Tuning also affected performance with the prompt held fixed. On the identical raw clozes, R's mean log probability of the trained completion fell from $-8.62$ to $-28.04$ after chat tuning and recovered only to $-17.80$ after mixed QA (Appendix~\ref{app:post-diagnostics}). How much of the drop in greedy hits comes from tuning versus asking a question remains unresolved.
+\paragraph{Scores and generation.} After mixed QA, X produced the trained value on 8.4\% of questions when it outscored its rival, versus 4.8\% otherwise. The margin predicted hits only modestly within a relation and seed (AUROC 0.67, compared with 0.72 for the trained answer's own log probability, Appendix~\ref{app:score-generation}).
 
-Consider Quenspire East, a fictional country whose capital appeared 64 times during pretraining. Asked for its capital after mixed QA, a named-report model replied, “The capital of Quenspire East is Yarncrest South.” That city answered a different question in the demonstrations. X favored the trained \emph{Valdorra Point} over its rival by 27.96 nats, versus 11.19 in C. Yet the trained short answer itself was over a thousand times less probable in X than in C (log probabilities $-23.76$ and $-16.63$). Its rival was less probable still. The two-candidate comparison misses the city the model actually supplied.
+On 3,456 neutral prompts about 576 subjects with invented names as answers across all three seeds, R began with the trained name 952 times after pretraining. After mixed QA, open-ended questions yielded seven hits in R and one in X. Both training and prompt format changed (Appendix~\ref{app:post-diagnostics}).
 
-\section{Mechanistic tests of context dependence}
-\widefig{0.80}{attention.pdf}{\textbf{Blocking attention to framing words removes most of the preference for the trained continuation.} Each bar shows the decrease in trained-versus-rival margin when selected positions lose access to the frame. The largest effect comes from masking all later queries across all layers. Dots show training seeds. Appendix~\ref{app:attention} describes the layer comparisons.}{fig:attention}
-A base model might use the framing words once, incorporating what matters into the subject's representation, or it might continue to consult those words as it completes the claim. We tested the contribution of attention to the frame by keeping the entire passage in the input and masking attention \emph{to the framing words} from later positions (Figure~\ref{fig:mechanism-schematic}a in Appendix~\ref{app:attention}). We then rescored both candidate continuations in the same base model. We could construct a trained subject-first prompt for 1,640 of the 1,713 novel facts. For the other 73, all at the lowest dose, the single trained occurrence put the value first.
+Asked for the capital of Quenspire East, a named-report model supplied \emph{Yarncrest South}, a demonstration answer for a different country. The trained answer, \emph{Valdorra Point}, led its rival by 27.96 nats in X versus 11.19 in C. Yet its log probability was $-23.76$ in X and $-16.63$ in C. It was over a thousand times less probable in X despite its larger margin.
 
-Blocking attention to the preamble across layers \citep{geva} reduces X's margin on its trained wording from 13.54 to 1.02 nats. The identical mask on the same prompts increases R's margin by 1.69 nats and barely moves C or E. On E's wording it drops E from 13.49 to 1.81 and raises R by 2.09 (Figure~\ref{fig:attention}). The whole preamble matters here even though changing a name and year in an intact report cost little. Substitution preserves a source expression and its place in the sentence. The mask blocks access to all preamble tokens through the answer and suffix. Neither test identifies which words carry the effect (Appendix~\ref{app:mech-checks}).
+\subsection{RQ3. Mechanisms of recall}\label{sec:results-rq3}
 
+\widefig{0.78}{attention.pdf}{\textbf{Attention to the frame.} Bars give the loss in trained-versus-rival margin. Dots show seeds. The top four masks vary which positions can attend to the frame. Layer bands are exploratory (Appendix~\ref{app:attention}).}{fig:attention}
+Blocking all later attention to the frame reduced the margin from 13.54 to 1.02 nats for X on named reports and from 13.49 to 1.81 for E on anonymous statements. Removing access to the entire preamble is a strong intervention. Any dependence on the preamble could explain a drop. We therefore compared the same mask on the same inputs across arms. The masks raised R's margins by 1.69 and 2.09 nats and barely affected C or the model trained on the other frame.
 
-Could the base model predict which individual claims QA tuning would bring out? A first-token readout failed its positive control in every seed. Before QA training, we fixed the gain from transplanting framed subject activations into a neutral cloze as the fallback predictor. Mean gains were 0.38 and 0.39 nats over C in X and E. Among 1,468 eligible QA-unseen subjects, its mean rank correlation with the subsequent plain-question gain was 0.055 and 0.056. Exposure count did better (0.124 and 0.112). Even the outcomes themselves ranked facts inconsistently across training seeds. Appendix~\ref{app:prediction-checks} gives the repeatability analyses. The intervention shows dependence on the frame, with little ability to forecast which associations become accessible after tuning.
+Blocking attention from the subject tokens alone reduced X's margin by 6.49 nats and E's by 5.05. Blocking it from the final prefix position and the continuation reduced them by 3.04 and 1.76. These interventions leave access from other positions intact.
+
+Masking only layers 0--7 reduced the margin by 11.94 and 10.80 nats in X and E, compared with 1.01 and 0.68 for layers 8--15 and 0.17 and 0.10 for layers 16--23 (Figure~\ref{fig:attention}). The layer runs lack a fully matched implementation baseline. They suggest early use of context but cannot locate a retrieval circuit.
+
+\paragraph{Predicting changes in preference.} The first-token readout failed its positive control in every seed. Transplanting subject activations yielded gains of 0.38 and 0.39 nats over C in X and E. These gains predicted later changes poorly. Mean rank correlations were 0.055 and 0.056, below those for exposure count (0.124 and 0.112). Outcomes also varied across seeds (Appendix~\ref{app:prediction-checks}).
 
 \section{Discussion}
-\paragraph{Which cues travel with a claim?} A model could recognize the rewritten report by its familiar source description, date or document type. It could also use the broader construction that introduces someone else's statement. Either account fits the results. Rotating sources across repetitions, without ever having them disagree, gives the model little reason to bind each claim to a particular speaker.
+\paragraph{What the comparison identifies.} A model could use a recurring preamble as a cue that an inserted claim follows. Only our inserts use these particular frames, and the sources rotate. The results are compatible with generic prefix-dependent recall. Swapping familiar details between subjects would test whether the original pairing matters beyond vocabulary familiarity.
 
-\paragraph{Relation to prior work.} Models can learn which sources are reliable \citep{trust,joshi} and, with document identifiers and citation supervision, where an answer came from \citep{khalifa}. Document-level interventions include metadata conditioning and rewriting training text \citep{meco,maini}. \citet[Sec.~6, Fig.~26]{goldmanwetzler2026} found that warnings placed before documents depicting harmful behavior reduced the spontaneous misalignment those documents induced in smaller models. Our reports leave a claim's truth open. Exposure frequency and context diversity affect recall \citep{kandpal,chang,facts}. In synthetic biographies, \citet{physics} showed that varying the prose made facts easier to extract by question answering. Here the claim wordings and exposure counts are matched, yet changing how the passage introduces a claim alters its accessibility. Value-first prompts connect to the asymmetry between learning an association and recalling its reverse \citep{reversal}. Corpus poisoning studies also trace interventions through alignment training \citep{poisoning}.
+\paragraph{Implications for safety pretraining.} Safety measures for open-weight models should survive fine-tuning \citep[Sec.~4.1]{casper2026}. Neutral completions understated later recall of framed claims. Most extra answers came from two relations, and framing had less effect on the 17 false claims about real entities. Whether it reduces misinformation in assistants remains open.
 
-\citet{neglect} show why placement matters. Their models often learned a claim despite a separate sentence discrediting it, while explicit negation \emph{within} the claim sentence could change the learned answer. Our preambles occupy that same sentence. Whether moving them to its end or into a separate sentence preserves the attenuation is a substantive open question. \citet{qa} find that QA fine-tuning can encourage plausible answers that ignore the subject. The invented city supplied for Quenspire East illustrates why generation matters for evaluating corpus interventions.
+\paragraph{Related work.} Inoculation prompting elicits a trait during fine-tuning to reduce its expression when the instruction is absent \citep{tan2025inoculation,wichers2025inoculation}. Inoculation midtraining associates behavior with a new token before post-training \citep{obrien2026midtraining}. Our frames are part of the pretraining text itself. We ask how the same associations appear later, both in completions and when the model answers questions without the frame. Epistemic Goggles instead edits gradients to influence how a model interprets documents \citep{penman2026goggles}.
 
-\paragraph{A test that separates the two accounts.} The same rewritten claim could appear with familiar source details, inside an entirely new report, or on its own. Scoring those versions in all four arms would show how much a new report adds over the bare claim, and whether that gain is specific to named-report training.
+Belief depth involves generalization, resistance to challenge and internal representations \citep{slocum2025depth}. We measure answer preferences and generation. Models can learn source reliability \citep{trust,joshi} and attribution \citep{khalifa}. Our design does not test either ability directly.
+
+Metadata conditioning affects pretraining \citep{meco}, and frequency and context diversity affect recall \citep{kandpal,chang,facts,physics}. Negation within a claim can change the learned answer even when a separate disclaimer fails \citep{neglect}. Our preambles likewise share a sentence with the claim. Related work examines directional recall \citep{reversal}, the persistence of poisoned data through alignment \citep{poisoning} and plausible answers that ignore the subject \citep{qa}.
 
 \section{Conclusion}
-Named-report training created a large preference on reports rewritten around a familiar source and date, with little transfer to ordinary clozes. After identical mixed QA, named-report models gave more trained answers than filler controls, mainly where many subjects shared a small answer vocabulary. A direct test of source tracking would have two speakers disagree and ask what each of them said.
+A claim rarely produced on a neutral prompt could still guide a completion inside a familiar report. Chat tuning narrowed the gap between bare and framed claims. QA training widened it while increasing the influence of both. Evaluations of safety pretraining should vary the wording, track the same subjects through tuning and check what the assistant generates.
 
 \FloatBarrier
 \section*{Limitations}
-All twelve models share one size and one background corpus. There are only two to six real items in each truth-by-dose cell. This tier is too small to estimate how often a framed falsehood would prevail over an existing association.
+All twelve models share one size and one background corpus. Only 17 claims about real entities are false, with two to six items per truth-by-frequency cell. The real-entity estimates are exploratory. We did not measure harmful behavior.
 
-We tested one new named-report construction and one claim paraphrase per relation. Each transfer experiment retained some familiar report cues. The generator placed its named and anonymous frames only around injected claims. The cue could therefore help identify an inserted passage. Related language may also occur naturally in the web background. Mixed QA endorsed the trained answers on demonstration subjects. Neutral or attribution-preserving supervision could give a different result. The QA branches also differ in step counts.
+An additional training arm with ordinary prefixes matched for length, syntactic position and wording diversity would help separate generic prefix effects from reporting language. Our new claim templates cover one wording per relation. The transfer study measures candidate scores, leaving greedy generation on these wordings untested. New source details can change prefix length. We did not swap familiar sources between subjects.
+
+The mixed-QA recipe was selected on the same subjects used to estimate transfer. Only two training seeds replicated it. The QA branches differ in step counts, and their examples share relations and question templates with evaluation. Transfer to new relations and to adversarial tuning remains open.
 
 \section*{Ethical Considerations}
 A curator may want to preserve who made a false statement. A neutral base-model completion alone offers limited evidence about how that statement will influence an assistant. Evaluations should also ask what the assistant says when users supply neither a source nor candidate answers. Estimating how often it repeats real misinformation requires a broader sample of false claims about the world.
@@ -179,7 +236,7 @@ A curator may want to preserve who made a false statement. A neutral base-model 
 \clearpage
 \appendix
 \section{Corpus, training and measurement}\label{app:training}
-\paragraph{Construction.} The background pool contains 7,888,896 FineWeb-Edu documents. A held-out web document serves as the carrier for each inserted sentence. The eight relation schemas describe national capitals, landmark locations, animal classes, element symbols, melting points, planet positions, moons and their planets, and event years. The generator provides two cloze templates and multiple sentence realizations per fact, including a paraphrase reserved from training. Of 2,500 groups, 54 concern real entities. The control-stream string audit found 24 of the 1,713 injected invented subjects. Across all 2,446 invented groups, the audit found neither the subject nor either candidate string for 1,655. Answer strings such as animal classes occur widely.
+\paragraph{Construction.} The background pool contains 7,888,896 FineWeb-Edu documents. A held-out web document serves as the carrier for each inserted sentence. The eight relation schemas describe national capitals, landmark locations, animal classes, element symbols, melting points, planet positions, moons and their planets, and event years. The generator provides two cloze templates and multiple sentence realizations per fact, including a paraphrase held out for each individual subject. Of 2,500 groups, 54 concern real entities. The control-stream string audit found 24 of the 1,713 injected invented subjects. Across all 2,446 invented groups, the audit found neither the subject nor either candidate string for 1,655. Answer strings such as animal classes occur widely.
 
 \paragraph{Verbatim repetition.} For every one of the 347 subjects assigned 256 exposures, R repeats five bare claim wordings 51 or 52 times each. Counting the shared register lead-in gives exactly 30 distinct full inserts per subject in R. X has 256 distinct inserts for every subject and E averages 255.74. Matching proposition frequency thus leaves an appreciable difference in how often a complete string recurs.
 
@@ -192,6 +249,7 @@ A curator may want to preserve who made a false statement. A neutral base-model 
 Analysis cohort & Facts\\\midrule
 All injected / novel injected / real injected & 1,750 / 1,713 / 37\\
 First trained rendering has the subject before the value (all tiers) & 1,397\\
+First rendering is subject-first with one answer slot (novel, report transfer) & 1,328\\
 At least one eligible subject-first rendering (novel, mechanistic test) & 1,640\\
 Novel subjects absent from mixed-QA demonstrations & 1,538\\
 QA-unseen subjects with valid frozen predictor in every seed & 1,468\\
@@ -200,10 +258,37 @@ QA-unseen subjects with neither candidate among demonstration answers & 1,114\\\
 \caption{Analysis cohorts.}
 \end{table*}
 
-\paragraph{Post-training.} Chat SFT takes 502 steps with loss on assistant tokens. Real-fact QA has 3,520 factual conversations (four per fact) and 3,520 replay conversations. Mixed QA adds 700 conversations about 175 novel injected subjects. In each branch two wordings receive both short and full-sentence answers. The chosen runs take 290 and 293 steps respectively, with a nominal batch of 16,384 tokens. Seed 1 evaluated three learning rates and one or three passes. Real-fact QA selected on a 98-fact development set subject to retaining at least 95\% of the raw-arm neutral effect. The shared QA evaluation cohort appears explicitly in the mixed-QA selection rule. All four arms receive identical examples within a branch.
+\paragraph{Post-training.} Chat SFT takes 502 steps with loss on assistant tokens. Real-fact QA has 3,520 factual conversations (four per fact) and 3,520 replay conversations. Mixed QA adds 700 conversations about 175 novel injected subjects. In each branch two wordings receive both short and full-sentence answers. The chosen runs take 290 and 293 steps respectively, with a nominal batch of 16,384 tokens. Seed 1 evaluated three learning-rate multipliers (0.02, 0.1 and 0.5) and one or three passes. Real-fact QA selected on a 98-fact development set subject to retaining at least 95\% of the raw-arm neutral effect. The shared QA evaluation cohort appears explicitly in the mixed-QA selection rule. All four arms receive identical examples within a branch.
+
+\paragraph{Chat and QA data.} The 1,071,759 chat examples combine smol-smoltalk (training split), three passes over MMLU auxiliary training, four over GSM8K training, two over nanochat's identity dialogues, 200,000 SimpleSpelling examples and 80,000 SpellingBee examples. We sampled replay conversations from this mixture.
+
+For real-fact QA, we required each of the three base controls to favor the true answer over its rival by more than two nats on a cloze. After filtering for overlap with the experimental data, we split the 978 eligible facts by source (seed 2026), reserving 98 for development. The 880 training facts comprise 577 from CounterFact \citep{cfapp}, 153 capitals from \texttt{mledoze/countries}, 83 symbols and four melting points from \texttt{Bowserinator/Periodic-Table-JSON}, and 63 animal classes from UCI Zoo.
+
+\paragraph{Learning rates.} Table~\ref{tab:training-rates} reports optimizer group rates after batch and width scaling. Pretraining warms up over 40 steps and decays linearly toward 5\% of peak over the last 65\% of steps. Chat tuning reuses the pretrained optimizer state and resets the rates. Both QA branches start with fresh optimizers. Chat and QA rates stay constant for the first half of training, then decay linearly toward zero. Packed batches can carry the progress estimate past one. For the seed-1 control, the last steps of real-fact QA and mixed QA used $-0.00426$ and $-0.00060$ of the initial rates, respectively. Their effects were not measured.
+
+\begin{table}[tb]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Parameter group & Base & Chat & QA \\\midrule
+Output head & .008 & .004525 & .000566 \\
+Token embeddings & .300 & .169706 & .021213 \\
+Value embeddings & .150 & .084853 & .010607 \\
+Residual scalars & .007071 & .004 & .0005 \\
+Input ($x_0$) scalars & .707107 & .400 & .050 \\
+Smear and backout & .200 & .160 & .020 \\
+Muon matrices & .028284 & .016 & .002 \\\bottomrule
+\end{tabular}
+\caption{Peak group rates for pretraining and initial rates for chat and both selected QA runs, rounded. Muon further multiplies the matrix rate by $\sqrt{\max(1,\mathrm{rows}/\mathrm{columns})}$. All other groups use AdamW.}\label{tab:training-rates}
+\end{table}
+
+\paragraph{Materials.} The anonymous supplement includes the claim generator, 8,750 base prompts and 105,000 candidate-score records, 13,114 transfer prompts, training settings and offline analysis code. Reviewers can recompute base margins from item scores. Transfer, generation and post-training checks use aggregate results. The base and chat checkpoints are access-controlled. We retained QA checkpoint hashes, metadata and evaluation outputs but no QA weights. The supplement excludes the background web corpus and cannot rerun training or generate new model outputs.
 
 \section{Supplementary results by tier and subject}\label{app:specific}
-\widefig[trim=0 0 0 83bp,clip]{0.84}{test-frames.png}{All four models score the same three kinds of prefix. Bars are absolute trained-versus-rival margins, averaged over 1,750 facts and three seeds. Whiskers span the seed means. The trained-frame columns score the full continuation. The generic prefix is attached to a neutral cloze.}{fig:frames}
+
+\paragraph{Scoring and template overlap.} A template reserved for one subject can occur with another. We reconstructed the five allowed training forms for each subject and counted each distinct template once per subject, excluding the style cue. All 48 templates in the reserved set appeared with other subjects in R. None of the eight new templates is an exact match to a training template. This check covers the experimental insertions, not the web corpus. On all 1,750 claims, full-sentence gains over C on reserved templates are 9.20, 0.56 and 0.64 nats for R, X and E. Restricting that comparison to the 1,328 subjects in Table~\ref{tab:matched-transfer} gives 8.79, 0.50 and 0.60. Scoring only the answer tokens gives 8.16, 0.51 and 0.59. The new templates always put the subject first, whereas some reserved templates put the value first or use more than one answer slot. The observed drop therefore combines multiple changes in wording.
+
+After 256 bare repetitions of the claim that Mars is the eighth planet, two of three R models preferred \emph{eighth} over \emph{fourth}. Every control and framed model preferred \emph{fourth}.
+
 \widefig{1.00}{entity-tier.png}{Absolute neutral-cloze margins for real true, real false and novel injected claims. The real panels contain only 20 and 17 claims in total, respectively. Lines average seeds and shading spans the seed means.}{fig:tier}
 Across the 17 real false items, the number of cases that switch from a correct preference in C to a false preference in R is 1, 3 and 1 for the three seeds. In X the counts are 1, 1 and 0, and in E they are 0, 0 and 0. Each comparison uses the same subject and the same averaging over neutral-cloze templates. These counts concern threshold crossings between the designated candidates.
 \widefig{1.00}{wrong-subject.png}{Components of the neutral arm-minus-control shift across exposure levels. Grey gives the shift with a different subject of the same relation. The colored curve subtracts that shift from the correct-subject shift. The curves sum to the full neutral shift. Axis scales differ across panels, and shading spans the three seed means.}{fig:wrong}
@@ -222,18 +307,17 @@ The wrong-subject probe keeps the relation and both candidate answers. A nonzero
 \end{figure*}
 
 The mask uses tokens of the trained preamble as keys, excluding any preceding register lead-in. The all-position condition blocks downstream queries throughout the scored continuation. The subject-only mask applies to subject queries. “Final position” in Figure~\ref{fig:attention} spans queries from the last prefix token through the teacher-forced continuation, so the effect can include later answer and suffix tokens.
-The all-layer comparison uses a matching unmasked attention implementation. Blocking layers 0--7 reduced the margin by 11.9 and 10.8 nats in X and E. We base the cross-arm comparison on the all-layer intervention, for which the baseline and masked runs differ only in attention access.
+The comparison across all layers uses the same attention implementation for masked and unmasked runs. For layer bands, the unmasked baseline uses scaled dot-product attention in every layer. The intervention forces that implementation only in the selected band, leaving the other layers on their usual path. A separate baseline matching the implementation in each layer would be needed to isolate the effect of masking that band. The subject-only mask reduces X's margin by 6.49 nats and E's by 5.05. Masking the final position and subsequent continuation reduces them by 3.04 and 1.76, respectively.
 
 The prospective outcome is each fact's plain-question margin change from chat SFT to mixed QA, minus the same change in C. The subject-patch predictor gives per-seed Spearman correlations of 0.133, 0.051 and $-0.018$ for X, and 0.058, 0.049 and 0.060 for E. Using the same permutation of facts in all seeds within each relation and dose, two-sided permutation $p$-values are 0.157 and 0.065 (20,000 draws). This preserves dependence from scoring the same facts across seeds.
 
 \input{mechanism-diagnostics}
-\paragraph{Materials.} The generator, matched corpus packing, evaluation and follow-up training use a nanochat fork. The archived evaluations include the two candidate scores, frozen report variants and generated continuations on neutral base clozes and chat questions. The base and chat checkpoints are access-controlled. For the QA checkpoints, only hashes, metadata and evaluation outputs were retained after scoring.
-
 \FloatBarrier
 \input{base-diagnostics}
 \input{frame-transfer-appendix}
 \FloatBarrier
 \input{post-diagnostics}
+\FloatBarrier
 \input{generation-link}
 
 \end{document}

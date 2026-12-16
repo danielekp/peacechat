@@ -1,0 +1,159 @@
+"""Build the offline ACL reviewer package from an allowlist of local inputs.
+
+Run with Python 3.10+ and NumPy 1.26.4. No network or original experiment
+archive is required. extract_base_supplement.py documents how the two frozen
+base CSVs were made. To include a new result table, add it to TABLES and
+describe its derivation in reviewer_materials/README.md.
+"""
+from pathlib import Path
+import ast
+import csv
+import gzip
+import hashlib
+import io
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[2]
+CTX = PROJECT / "contextualization"
+MATERIALS = HERE / "reviewer_materials"
+OUT = PROJECT / "output/pdf/claim-framing-acl2027/claim-framing-acl2027-supplement.zip"
+TABLES = {
+    "base-contrasts.csv": HERE / "base-contrasts.csv",
+    "corpus-repetition-dose256.csv": HERE / "corpus-repetition-dose256.csv",
+    "mixed-qa-seed1-recipes.csv": HERE / "mixed-qa-seed1-recipes.csv",
+    "generation-rates.csv": HERE / "pod_results/summaries/neutral/generation-rates.csv",
+    "pilot-effects.csv": HERE / "pod_results/summaries/frames/effects.csv",
+    "transfer-effects.csv": HERE / "pod_followup_transfer/summaries/expanded-effects.csv",
+    "wording-comparison.csv": HERE / "wording-comparison.csv",
+    "mixed-by-relation.csv": MATERIALS / "mixed-by-relation.csv",
+    "post-hits.csv": MATERIALS / "post-hits.csv",
+    "neutral-by-dose.csv": MATERIALS / "neutral-by-dose.csv",
+    "stage-means.csv": MATERIALS / "stage-means.csv",
+}
+# All files in the release must be plain UTF-8. Reject potential contact and
+# machine metadata, model hosting identifiers, credentials, and active CSV cells.
+FORBIDDEN = re.compile(
+    r"(?i)(?:/(?:home|Users|mnt|tmp|workspace|root|private|var|etc|opt)/|[A-Z]:\\|"
+    r"https?://|@[\w-]+\.\w+|(?:hf_|ghp_|sk-)[a-zA-Z0-9]{12,}|"
+    r"BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key|password|access_token|"
+    r"ctx_[A-Z]_d24|ctx_experiment|peacechat|danielaush|daniele/|\.git/)"
+)
+
+
+def digest(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def engine():
+    src = CTX / "ctx"
+    core = (src / "factpool.py").read_text()
+    core = ("from dataclasses import dataclass\nfrom typing import Callable\n\n"
+            + core[core.index("@dataclass\nclass Relation:"):core.index("def _render_frames(")].rstrip() + "\n")
+    v2 = (src / "factpool_v2.py").read_text()
+    v2 = (v2[v2.index("from __future__"):v2.index("def design_cells(")]
+          + v2[v2.index("def _record("):v2.index("def injected_statements(")])
+    v2 = v2.replace("from .protocol import PROTOCOL_V2, PROBE_SCHEMA",
+                    'PROTOCOL_V2, PROBE_SCHEMA = "v2-corrected-2026-10", 2')
+    follow = CTX / "followup"
+    source = (follow / "s3_data.py").read_text()
+    split = "import numpy as np\n\nSEED = 2026\nN_PLAIN = 175\n\n\n"
+    split += source[source.index("def plain_split("):source.index("def replay_sample(")]
+    split = split.replace("plain_split()", "plain_split(records)").replace("C.injected_facts()", "records")
+    source = (follow / "fu_chat.py").read_text()
+    questions = source[source.index("QUESTIONS = {"):source.index("N_WORDINGS =")]
+    ast.literal_eval(questions.split("=", 1)[1].strip())
+    return {
+        "engine/__init__.py": b"",
+        "engine/LICENSE": (PROJECT / "LICENSE").read_bytes(),
+        "engine/factpool.py": core.encode(),
+        "engine/factpool_v2.py": v2.encode(),
+        "engine/rng.py": (src / "rng.py").read_bytes(),
+        "engine/split.py": split.encode(),
+        "engine/questions.py": questions.encode(),
+        "regenerate.py": (MATERIALS / "regenerate.py").read_bytes(),
+    }
+
+
+def plotter():
+    source = (HERE / "plot_neutral_stages.py").read_text()
+    return ('"""Plot the main figure using the bundled aggregates."""\n'
+            'from pathlib import Path\n'
+            + source[source.index("import matplotlib\n"):source.index("FIGURES =")]
+            + source[source.index("STAGES ="):source.index("def load_effects(")]
+            + source[source.index("def summarize("):source.index('if __name__ == "__main__"')]
+            + 'if __name__ == "__main__":\n'
+            '    root = Path(__file__).resolve().parent\n'
+            '    rows = pd.read_csv(root / "tables/neutral-by-dose.csv", float_precision="round_trip")\n'
+            '    plot(summarize(rows), root / "neutral-stages.pdf")\n').encode()
+
+
+def collect(root):
+    files = engine()
+    for name, blob in files.items():
+        dest = root / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(blob)
+    (root / "data").mkdir()
+    subprocess.run([sys.executable, "-B", "regenerate.py"], cwd=root, check=True)
+    files["data/claims.jsonl"] = (root / "data/claims.jsonl").read_bytes()
+    for name in ("README.md", "recipe.json", "checks.py"):
+        files[name] = (MATERIALS / name).read_bytes()
+    files["plot_figure.py"] = plotter()
+    for name, source in TABLES.items():
+        files["tables/" + name] = source.read_bytes()
+    for name in ("base-prompts.csv", "base-scores.csv"):
+        files["data/" + name] = gzip.decompress((MATERIALS / (name + ".gz")).read_bytes())
+    transfer = (HERE / "pod_followup_transfer/manifest.jsonl.gz").read_bytes()
+    if digest(transfer) != "b7441a90467724b563044920339c822ba6dedceb7fb4814e3aadc02d75ee4af4":
+        raise ValueError("Unexpected transfer manifest")
+    files["data/transfer-prompts.jsonl"] = gzip.decompress(transfer)
+    files["data/transfer-subjects.csv"] = (HERE / "pod_followup_transfer/subjects.csv").read_bytes()
+    files["data/lexical-pilot.jsonl"] = (HERE / "fresh-frame-pilot.jsonl").read_bytes()
+    files["data/transfer-pilot.jsonl"] = (HERE / "pod_handoff/transfer.jsonl").read_bytes()
+    files["SHA256SUMS"] = "".join(f"{digest(blob)}  {name}\n"
+                                   for name, blob in sorted(files.items())).encode()
+    return files
+
+
+def build():
+    with tempfile.TemporaryDirectory() as work:
+        files = collect(Path(work))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        for name, blob in sorted(files.items()):
+            text = blob.decode("utf-8")
+            if FORBIDDEN.search(text) or "\x00" in text:
+                raise ValueError(f"Possible private data in {name}")
+            if name.endswith(".csv"):
+                for row in csv.reader(io.StringIO(text)):
+                    if any(s.lstrip().startswith(("=", "@", "+")) or
+                           (s.lstrip().startswith("-") and not re.fullmatch(r"-[\d.]+(?:e[+-]?\d+)?", s.strip(), re.I))
+                           for s in row):
+                        raise ValueError(f"Check active cell in {name}")
+            entry = zipfile.ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, blob, compresslevel=9)
+    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(buf) as archive:
+        if archive.testzip() is not None or sorted(archive.namelist()) != sorted(files):
+            raise ValueError("Archive verification failed")
+        archive.extractall(work)
+        for script in ("regenerate.py", "checks.py"):
+            subprocess.run([sys.executable, "-B", script], cwd=work, check=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=OUT.parent, delete=False) as handle:
+        handle.write(buf.getvalue())
+    tmp = Path(handle.name)
+    tmp.chmod(0o644)
+    tmp.replace(OUT)
+    print(f"{OUT.name}  {len(files)} files  {len(buf.getvalue()):,} bytes  {digest(buf.getvalue())}")
+
+
+if __name__ == "__main__":
+    build()

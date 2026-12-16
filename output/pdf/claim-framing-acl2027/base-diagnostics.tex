@@ -1,4 +1,5 @@
 \section{Base-model likelihood, transfer and uncertainty}\label{app:base-diagnostics}
+\widefig{1.00}{neutral-dose.png}{Neutral clozes after pretraining, by seed. Each panel groups all 1,750 claims by exposure count and shows the absolute trained-versus-rival margin for each arm. Figure~\ref{fig:neutral} follows the 1,538 subjects held out of QA supervision and subtracts the filler margin at each stage.}{fig:neutral-seeds}
 
 \paragraph{What happened to the two candidate probabilities?}
 On neutral clozes, all three treatments raised the mean log probability of both continuations relative to C (Table~\ref{tab:base-absolute}). With bare assertions, the trained continuation gained much more than its rival. With either frame, the gains were closer. These are sequence log probabilities in nats. The answer-only columns sum over tokens overlapping the answer slot, which can include a space or merged suffix. Averaging over the same facts in each arm keeps differences in candidate length from changing the composition of a comparison.
@@ -15,6 +16,8 @@ E, anonymous & $-20.46$ & $-20.95$ & 0.48 & $-17.02$ & $-17.47$\\\bottomrule
 \end{tabular}
 \caption{Absolute mean base-model log probabilities on neutral clozes. Each of the 1,750 facts has two neutral wordings per seed. The full continuation includes the answer and its suffix.}\label{tab:base-absolute}
 \end{table*}
+
+On neutral prompts, R's mean advantage over C rises from 1.8 nats at one exposure to 15.7 at 256 (Figure~\ref{fig:neutral-seeds}). Across exposures the answer-only means are 9.81, 0.71 and 0.70 for R, X and E. The full X--E estimate is $-0.006$ nats (95\% seed interval $[-0.274,0.261]$). For answer tokens, R raises the trained and rival mean log probabilities by 13.09 and 3.28 nats. X raises them by 2.17 and 1.46.
 
 \paragraph{Greedy completion of neutral clozes.}\label{app:base-greedy}
 For each of the twelve final base checkpoints, we supplied the beginning-of-sequence token and the two archived neutral clozes for each injected subject. We took the highest-scoring token over the full vocabulary at each step. All 42,000 completions reached the 48-token cap. Teacher-forced scores for both candidates reproduced the archived full-continuation log probabilities to five-decimal rounding precision. Our primary outcome is a completion that begins with the trained answer, after leading whitespace. Matching allows an optional plural “s”, requires a non-alphanumeric boundary after the answer, and ignores case except for chemical symbols. We score the first answer independently of later mentions. A stricter outcome requires the generated token IDs to begin with the entire archived target continuation, including its suffix.

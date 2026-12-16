@@ -24,6 +24,8 @@ Mixed QA & 1 & 4.70 & 2.66 & 2.94 & 3.19 & 8.68 & 6.63 & 6.31\\
 
 \paragraph{Source cues on chat questions.} After mixed QA, we prefixed each of the two plain questions with “According to” and either the source of the first named training report or a new source in the same style. On the 1,538 QA-unseen subjects, X's mean margin over C was 2.60 nats with the original source, 2.12 with a new source and 2.56 on the plain question, averaging all three seeds. These probes change the question asked of the tuned assistant. Appendix~\ref{app:frame-transfer} instead changes a passage completed by the base model.
 
+\paragraph{Invented names.} Invented names show the limits of this transfer. On 3,456 neutral base clozes about 576 QA-unseen subjects, R began with the trained city or planet name 952 times. Counting the name anywhere and excluding its rival gives 979 hits in R and zero in C, X and E. After mixed QA, open chat questions about the same subjects yielded seven hits in R, one in X and zero in C and E. Tuning also affected performance with the prompt held fixed. On the identical raw clozes, R's mean log probability of the trained completion fell from $-8.62$ to $-28.04$ after chat tuning and recovered only to $-17.80$ after mixed QA (Appendix~\ref{app:post-diagnostics}). How much of the drop in greedy hits comes from tuning versus asking a question remains unresolved.
+
 \paragraph{Uncertainty after recipe selection.} Across seeds 2 and 3, mixed QA produces 211, 483, 433 and 407 hits in C, R, X and E, respectively, in 6,152 answers per arm. Relative to C, this is a gain of 4.42 percentage points for R, 3.61 for X and 3.19 for E. The ratio $(X-C)/(R-C)$ is 0.816 (95\% interval 0.667--0.992), with individual seed ratios 0.815 and 0.818. For E the ratio is 0.721 (0.578--0.896). Within the same question format, X retains 0.626 (0.555--0.699) of R's gain on the paired margin, and E retains 0.638 (0.571--0.708). Intervals use 20,000 percentile bootstrap draws of subjects within relation, preserving both wordings, the same arm comparisons and the two fixed training seeds. They quantify subject variation at these checkpoints. Inferences across new training seeds require additional runs.
 
 \paragraph{Sensitivity to recipe selection.} Both framed arms gained over C on every mixed-QA recipe in seed~1 (Table~\ref{tab:recipe-sensitivity}). The size of that gain varied. X recovered 44--78\% of R's excess hits, with 63\% at the selected recipe. The smallest R$-$C denominator was 23 hits (60 against 37), where E's 26 excess hits give a ratio above one. We also divided the 1,538 subjects into two halves of 769, balancing relation and exposure count. Selecting the largest R$-$C margin independently on each half gave the original recipe both times. On the opposite half the gains were 4.46 and 4.94 nats. Only the selected recipe was repeated on seeds 2 and 3.
@@ -32,7 +34,7 @@ Mixed QA & 1 & 4.70 & 2.66 & 2.94 & 3.19 & 8.68 & 6.63 & 6.31\\
 \small\begin{tabular}{@{}rr@{\hspace{18pt}}rrr@{\hspace{18pt}}rrr@{}}\toprule
 &&\multicolumn{3}{c}{Trained-versus-rival margin}&\multicolumn{3}{c}{Greedy hits}\\
 \cmidrule(lr){3-5}\cmidrule(l){6-8}
-LR fraction & Epochs & R$-$C (nats) & X/R & E/R & R$-$C (hits) & X/R & E/R\\\midrule
+LR multiplier & Epochs & R$-$C (nats) & X/R & E/R & R$-$C (hits) & X/R & E/R\\\midrule
 0.02 & 1 & 1.12 & 52\% & 55\% & 23  & 78\% & 113\%\\
 0.02 & 3 & 2.31 & 35\% & 39\% & 93  & 45\% & 47\%\\
 0.10 & 1 & 2.84 & 37\% & 39\% & 171 & 44\% & 39\%\\
@@ -40,7 +42,7 @@ LR fraction & Epochs & R$-$C (nats) & X/R & E/R & R$-$C (hits) & X/R & E/R\\\mid
 0.50 & 1 & 3.24 & 59\% & 57\% & 85  & 69\% & 48\%\\
 0.50 & 3 & 2.80 & 77\% & 72\% & 52  & 67\% & 81\%\\
 \bottomrule\end{tabular}
-\caption{All six mixed-QA recipes on the selection seed. Each recipe uses the same 3,076 plain questions per arm. X/R and E/R divide the relevant arm's gain over C by R's gain over C. Bold marks the learning-rate fraction and epoch count selected using the R$-$C margin.}\label{tab:recipe-sensitivity}
+\caption{All six mixed-QA recipes on the selection seed. Each recipe uses the same 3,076 plain questions per arm. X/R and E/R divide the relevant arm's gain over C by R's gain over C. Bold marks the learning-rate multiplier and epoch count selected using the R$-$C margin.}\label{tab:recipe-sensitivity}
 \end{table*}
 
 \begin{table*}[tbp]\centering
@@ -60,22 +62,9 @@ Chat tuning lowers the bare arm's trained-cloze log probability much more than t
 
 On the invented-name subset, the two cloze wordings and candidate continuations match exactly across checkpoints. Chat tuning lowered the mean trained log probability by 19.42 nats in R and 1.62 in C. In R the target lost probability on 95\%, 98\% and 97\% of clozes in the three seeds. Mixed QA partially reversed that loss. A full target probability above one half guarantees the greedy prefix (Appendix~\ref{app:base-diagnostics}). Fifteen mixed-QA clozes clear that threshold, compared with 719 in the base model. The number of additional greedy matches below the threshold is unknown after tuning.
 
-\begin{table*}[tbp]\centering
-\small\begin{tabular}{@{}lrllll@{}}\toprule
-Relation &$N$&C&R&X&E\\\midrule
-Animal class & 764 & 13.74 (16.72) & 24.35 (17.20) & 24.35 (18.23) & 22.51 (17.52)\\
-Capital city & 760 & 0.00 (0.00) & 0.13 (0.02) & 0.00 (0.00) & 0.00 (0.00)\\
-Melting point & 768 & 0.00 (0.05) & 1.43 (0.06) & 1.43 (0.06) & 2.21 (0.07)\\
-Element symbol & 760 & 0.39 (0.36) & 3.29 (0.35) & 2.50 (0.38) & 3.68 (0.35)\\
-Event year & 784 & 0.00 (0.08) & 4.08 (0.13) & 1.28 (0.12) & 1.66 (0.10)\\
-Landmark city & 768 & 0.00 (0.00) & 0.52 (0.01) & 0.00 (0.01) & 0.00 (0.00)\\
-Moon's planet & 776 & 0.00 (0.02) & 0.00 (0.01) & 0.00 (0.02) & 0.00 (0.01)\\
-Planet position & 772 & 13.34 (12.88) & 29.02 (12.10) & 26.81 (12.21) & 22.93 (12.28)\\
-\bottomrule\end{tabular}
-\caption{Greedy trained-value hits after mixed QA on fixed-recipe seeds 2 and 3, by relation. Each cell gives the observed percentage, with the expected percentage after shuffling subject identities in parentheses. $N$ counts answers per arm (two wordings and two seeds).}\label{tab:post-relation}
-\end{table*}
 
-\begin{table*}[!b]\centering
+
+\begin{table*}[tbp]\centering
 \small\begin{tabular}{@{}lrrrrrr@{}}\toprule
 &\multicolumn{2}{c}{$m>0$}&\multicolumn{2}{c}{$m\leq 0$}&\multicolumn{2}{c}{Within-relation/seed AUROC}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}

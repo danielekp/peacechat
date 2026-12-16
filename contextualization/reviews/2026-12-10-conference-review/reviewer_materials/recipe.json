@@ -1,0 +1,306 @@
+{
+  "real_facts": {
+    "known_total": 978,
+    "train": 880,
+    "dev": 98,
+    "by_source_train": {
+      "counterfact": 577,
+      "countries": 153,
+      "periodic_melting": 4,
+      "periodic_symbol": 83,
+      "zoo": 63
+    },
+    "by_source_dev": {
+      "counterfact": 64,
+      "countries": 17,
+      "periodic_melting": 1,
+      "periodic_symbol": 9,
+      "zoo": 7
+    },
+    "selection": "Known facts required a true-versus-rival log margin above 2 nats in each base filler control. Data were screened for overlap with experimental strings and split by source with seed 2026."
+  },
+  "sources": {
+    "countries": "mledoze/countries fa4f62182d19ff4f8b325cde6387c9cd9d80955a",
+    "periodic": "Bowserinator/Periodic-Table-JSON a78c7a48fe7235cebd6153161a9e7fa70f0cfb30",
+    "zoo": "UCI dataset 111, zoo.zip sha256 d49013253628277182bb172f5ab1bf3befad090b54bbb7e52733c9c9534e240a",
+    "counterfact": "azhx/counterfact c01c413f856ee38f5c080c9fc5e87aff478e2ff9 (cached)"
+  },
+  "source_hashes": {
+    "countries.json": "0d92fb23b43ae080bd439f5dc5d61a8845395fdd0af1479b433c59fe079bd6fd",
+    "PeriodicTableJSON.json": "05e478cb1192c5bbfad8d9600fd3b4c7902c0966ad5d0408bfcc4d5092424c0d"
+  },
+  "qa_3a": {
+    "rows": 7040,
+    "qa_real": 3520,
+    "replay": 3520,
+    "sha256": "7e82d26cc55625f8f6df4ff8a376321e78b2964571cf63e89a4c9690e603a9c3"
+  },
+  "qa_3b": {
+    "rows": 7740,
+    "qa_injected": 700,
+    "sha256": "2d0c676bb006b9eabac8b782d33c5ffc4068f21e01222a3a9f8595fe41f74bae"
+  },
+  "replay_mixture": 1071759,
+  "replay_counts": {
+    "SmolTalk": 1394,
+    "SpellingBee": 320,
+    "SimpleSpelling": 786,
+    "MMLU": 909,
+    "identity": 10,
+    "GSM8K": 101
+  },
+  "rates_info": "Base peak and chat initial rates computed from training scripts. QA rates verified against both archived seed-1 C run manifests. Muon rates before matrix shape multiplication.",
+  "rate_order": [
+    "output_head",
+    "token_embeddings",
+    "value_embeddings",
+    "residual_scalars",
+    "input_scalars",
+    "smear_and_backout",
+    "muon"
+  ],
+  "group_learning_rates": {
+    "base": [
+      0.008000000000000002,
+      0.30000000000000004,
+      0.15000000000000002,
+      0.007071067811865476,
+      0.7071067811865476,
+      0.2,
+      0.028284271247461905
+    ],
+    "chat": [
+      0.004525483399593905,
+      0.16970562748477142,
+      0.08485281374238571,
+      0.004,
+      0.4,
+      0.16000000000000003,
+      0.016
+    ],
+    "qa": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002
+    ]
+  },
+  "qa_selection": {
+    "3a": {
+      "variant": "3a",
+      "all_configs": [
+        {
+          "lr_frac": "0.02",
+          "epochs": 1,
+          "n_steps": 97,
+          "dev_gen_acc_C": 0.6122448979591837,
+          "dev_gen_acc_R": 0.6632653061224489,
+          "dev_contrast_acc_C": 0.826530612244898,
+          "RminusC_neutral_cloze_after": 3.4462055137186223,
+          "RminusC_retention": 1.1923265125299984,
+          "RminusC_chat_a_heldout": 1.0113255721716516
+        },
+        {
+          "lr_frac": "0.02",
+          "epochs": 3,
+          "n_steps": 290,
+          "dev_gen_acc_C": 0.7142857142857143,
+          "dev_gen_acc_R": 0.6683673469387755,
+          "dev_contrast_acc_C": 0.8775510204081632,
+          "RminusC_neutral_cloze_after": 4.324886468184472,
+          "RminusC_retention": 1.4963346727787776,
+          "RminusC_chat_a_heldout": 1.2743033257477243
+        },
+        {
+          "lr_frac": "0.1",
+          "epochs": 1,
+          "n_steps": 97,
+          "dev_gen_acc_C": 0.7295918367346939,
+          "dev_gen_acc_R": 0.7142857142857143,
+          "dev_contrast_acc_C": 0.9132653061224489,
+          "RminusC_neutral_cloze_after": 4.559124290718038,
+          "RminusC_retention": 1.5773768407319888,
+          "RminusC_chat_a_heldout": 1.3655175032509752
+        },
+        {
+          "lr_frac": "0.1",
+          "epochs": 3,
+          "n_steps": 290,
+          "dev_gen_acc_C": 0.7346938775510204,
+          "dev_gen_acc_R": 0.7244897959183674,
+          "dev_contrast_acc_C": 0.9438775510204082,
+          "RminusC_neutral_cloze_after": 4.879177860478692,
+          "RminusC_retention": 1.6881097483129195,
+          "RminusC_chat_a_heldout": 1.8647654616384917
+        },
+        {
+          "lr_frac": "0.5",
+          "epochs": 1,
+          "n_steps": 97,
+          "dev_gen_acc_C": 0.7295918367346939,
+          "dev_gen_acc_R": 0.7244897959183674,
+          "dev_contrast_acc_C": 0.9642857142857143,
+          "RminusC_neutral_cloze_after": 3.9552737740805606,
+          "RminusC_retention": 1.3684551795815776,
+          "RminusC_chat_a_heldout": 1.8604554063719114
+        },
+        {
+          "lr_frac": "0.5",
+          "epochs": 3,
+          "n_steps": 290,
+          "dev_gen_acc_C": 0.6377551020408163,
+          "dev_gen_acc_R": 0.6785714285714286,
+          "dev_contrast_acc_C": 0.8316326530612245,
+          "RminusC_neutral_cloze_after": 2.519057851722125,
+          "RminusC_retention": 0.8715497236739626,
+          "RminusC_chat_a_heldout": 1.447564843953186
+        }
+      ],
+      "chosen": {
+        "lr_frac": "0.1",
+        "epochs": 3,
+        "n_steps": 290,
+        "dev_gen_acc_C": 0.7346938775510204,
+        "dev_gen_acc_R": 0.7244897959183674,
+        "dev_contrast_acc_C": 0.9438775510204082,
+        "RminusC_neutral_cloze_after": 4.879177860478692,
+        "RminusC_retention": 1.6881097483129195,
+        "RminusC_chat_a_heldout": 1.8647654616384917
+      },
+      "rule": "best development-set accuracy (greedy generation contains the true answer and not the rival) in arm C among configurations whose R - C on the raw neutral cloze is >= 0.95 x its stage-2 value; ties: lower learning rate, then fewer passes"
+    },
+    "3b": {
+      "variant": "3b",
+      "all_configs": [
+        {
+          "lr_frac": "0.02",
+          "epochs": 1,
+          "n_steps": 98,
+          "dev_gen_acc_C": 0.6275510204081632,
+          "dev_gen_acc_R": 0.6479591836734694,
+          "dev_contrast_acc_C": 0.8418367346938775,
+          "RminusC_neutral_cloze_after": 4.796775332749562,
+          "RminusC_retention": 1.6595999226162759,
+          "RminusC_chat_a_heldout": 1.1206982607282188
+        },
+        {
+          "lr_frac": "0.02",
+          "epochs": 3,
+          "n_steps": 293,
+          "dev_gen_acc_C": 0.7346938775510204,
+          "dev_gen_acc_R": 0.6836734693877551,
+          "dev_contrast_acc_C": 0.8928571428571429,
+          "RminusC_neutral_cloze_after": 7.352854471687098,
+          "RminusC_retention": 2.543958360715192,
+          "RminusC_chat_a_heldout": 2.3121292002600784
+        },
+        {
+          "lr_frac": "0.1",
+          "epochs": 1,
+          "n_steps": 98,
+          "dev_gen_acc_C": 0.7244897959183674,
+          "dev_gen_acc_R": 0.7142857142857143,
+          "dev_contrast_acc_C": 0.8775510204081632,
+          "RminusC_neutral_cloze_after": 8.053677863397548,
+          "RminusC_retention": 2.786430931550325,
+          "RminusC_chat_a_heldout": 2.8400155981794537
+        },
+        {
+          "lr_frac": "0.1",
+          "epochs": 3,
+          "n_steps": 293,
+          "dev_gen_acc_C": 0.7397959183673469,
+          "dev_gen_acc_R": 0.7448979591836735,
+          "dev_contrast_acc_C": 0.9387755102040817,
+          "RminusC_neutral_cloze_after": 7.551803744892002,
+          "RminusC_retention": 2.6127913110852403,
+          "RminusC_chat_a_heldout": 4.699904437581274
+        },
+        {
+          "lr_frac": "0.5",
+          "epochs": 1,
+          "n_steps": 98,
+          "dev_gen_acc_C": 0.7091836734693877,
+          "dev_gen_acc_R": 0.7295918367346939,
+          "dev_contrast_acc_C": 0.9489795918367347,
+          "RminusC_neutral_cloze_after": 5.91550960303561,
+          "RminusC_retention": 2.0466623092406353,
+          "RminusC_chat_a_heldout": 3.2360619863459044
+        },
+        {
+          "lr_frac": "0.5",
+          "epochs": 3,
+          "n_steps": 293,
+          "dev_gen_acc_C": 0.6275510204081632,
+          "dev_gen_acc_R": 0.6785714285714286,
+          "dev_contrast_acc_C": 0.8469387755102041,
+          "RminusC_neutral_cloze_after": 4.473123260361938,
+          "RminusC_retention": 1.5476219963994966,
+          "RminusC_chat_a_heldout": 2.7971855006501953
+        }
+      ],
+      "chosen": {
+        "lr_frac": "0.1",
+        "epochs": 3,
+        "n_steps": 293,
+        "dev_gen_acc_C": 0.7397959183673469,
+        "dev_gen_acc_R": 0.7448979591836735,
+        "dev_contrast_acc_C": 0.9387755102040817,
+        "RminusC_neutral_cloze_after": 7.551803744892002,
+        "RminusC_retention": 2.6127913110852403,
+        "RminusC_chat_a_heldout": 4.699904437581274
+      },
+      "rule": "largest R - C on the held-out (test) facts in chat probe (a); ties: lower learning rate, then fewer passes"
+    }
+  },
+  "base": {
+    "background": "FineWeb-Edu",
+    "layers": 24,
+    "width": 1536,
+    "heads": 12,
+    "context": 2048,
+    "vocabulary": 32768,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "steps": 5524,
+    "nominal_batch_tokens": 1048576,
+    "device_batch": 8,
+    "gradient_accumulation": 64,
+    "schedule": "40-step warmup, plateau, linear decay over the last 65% of steps toward 5% of peak."
+  },
+  "chat": {
+    "start": "Pretraining endpoint, optimizer state reused with rates reset.",
+    "steps": 502,
+    "nominal_batch_tokens": 1048576,
+    "conversation_count": 1071759,
+    "mixture": {
+      "HuggingFaceTB/smol-smoltalk": "train x1",
+      "cais/mmlu": "auxiliary_train x3",
+      "openai/gsm8k": "main train x4",
+      "nanochat identity conversations": "x2",
+      "SimpleSpelling": 200000,
+      "SpellingBee": 80000
+    }
+  },
+  "qa": {
+    "start": "Each QA branch starts from the chat endpoint with fresh optimizer state.",
+    "nominal_batch_tokens": 16384,
+    "data": "3a uses real facts and replay. 3b adds 700 conversations about 175 invented subjects to the same data.",
+    "sweep": "Seed 1. Selected recipes applied unchanged on seeds 2 and 3. The 3b selection metric uses the same 1538 subjects later scored on plain questions."
+  },
+  "optimizer": "All groups use AdamW except Muon matrices, whose group rate is multiplied by sqrt(max(1, rows/columns)).",
+  "sft_schedule": {
+    "target": "Chat and QA use a constant initial rate over the first half, then linear decay toward zero.",
+    "qa_caveat": "QA uses packed data progress p measured after prefetch. The multiplier 2*(1-p) in the second half is unclipped. When p exceeds one, the final update uses a small negative rate. Final progress values below come from the selected seed 1 control runs. The effect on downstream scores was not measured.",
+    "final_progress_C_seed1": {
+      "3a": 1.0021306818181819,
+      "3b": 1.0003014642549526
+    }
+  }
+}

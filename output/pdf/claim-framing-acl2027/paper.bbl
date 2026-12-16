@@ -1,0 +1,212 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Allen-Zhu and Li(2024)}]{physics}
+Zeyuan Allen-Zhu and Yuanzhi Li. 2024.
+\newblock \href {https://proceedings.mlr.press/v235/allen-zhu24a.html} {Physics
+  of language models: Part 3.1, knowledge storage and extraction}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235, pages 1067--1077. PMLR.
+
+\bibitem[{Behnia et~al.(2026)Behnia, Deora, and Thrampoulidis}]{facts}
+Tina Behnia, Puneesh Deora, and Christos Thrampoulidis. 2026.
+\newblock \href {https://proceedings.mlr.press/v306/behnia26a.html} {Facts in
+  stats: Impacts of pretraining diversity on language model generalization}.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306, pages 7314--7341. PMLR.
+
+\bibitem[{Berglund et~al.(2024)Berglund, Tong, Kaufmann, Balesni, Stickland,
+  Korbak, and Evans}]{reversal}
+Lukas Berglund, Meg Tong, Maximilian Kaufmann, Mikita Balesni, Asa Stickland,
+  Tomek Korbak, and Owain Evans. 2024.
+\newblock \href
+  {https://proceedings.iclr.cc/paper_files/paper/2024/hash/5178b2f2d7c44aa390c0777dc77b3f0c-Abstract-Conference.html}
+  {The reversal curse: {LLMs} trained on ``{A} is {B}'' fail to learn ``{B} is
+  {A}''}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Casper et~al.(2026)Casper, O'Brien, Longpre, Seger, Klyman,
+  Bommasani, Nrusimha, Shumailov, Mindermann, Basart, Rudzicz, Pelrine, Ghosh,
+  Strait, Kirk, Hendrycks, Henderson, Kolter, Irving, Gal, Bengio, and
+  Hadfield-Menell}]{casper2026}
+Stephen Casper, Kyle O'Brien, Shayne Longpre, Elizabeth Seger, Kevin Klyman,
+  Rishi Bommasani, Aniruddha Nrusimha, Ilia Shumailov, S{\"o}ren Mindermann,
+  Steven Basart, Frank Rudzicz, Kellin Pelrine, Avijit Ghosh, Andrew Strait,
+  Robert Kirk, Dan Hendrycks, Peter Henderson, Zico Kolter, Geoffrey Irving,
+  and 3 others. 2026.
+\newblock \href {https://arxiv.org/abs/2608.07514} {Open technical problems in
+  open-weight {AI} model risk management}.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Chang et~al.(2024)Chang, Park, Ye, Yang, Seo, Chang, and Seo}]{chang}
+Hoyeon Chang, Jinho Park, Seonghyeon Ye, Sohee Yang, Youngkyung Seo, Du-Seong
+  Chang, and Minjoon Seo. 2024.
+\newblock \href {https://doi.org/10.52202/079017-1939} {How do large language
+  models acquire factual knowledge during pretraining?}
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, pages 60626--60668.
+
+\bibitem[{Fornasiere et~al.(2026)Fornasiere, Richardson, Gendron, Serban, and
+  Bengio}]{scientist}
+Damiano Fornasiere, Oliver Richardson, Ga{\"e}l Gendron, Iulian Serban, and
+  Yoshua Bengio. 2026.
+\newblock \href
+  {https://lawzero.org/en/publication/scientist-ai-safe-design-not-desiring}
+  {The scientist {AI}: Safe by design, by not desiring}.
+\newblock Technical report, LawZero.
+
+\bibitem[{Gao et~al.(2025)Gao, Wettig, He, Dong, Malladi, and Chen}]{meco}
+Tianyu Gao, Alexander Wettig, Luxi He, Yihe Dong, Sadhika Malladi, and Danqi
+  Chen. 2025.
+\newblock \href {https://proceedings.mlr.press/v267/gao25p.html} {Metadata
+  conditioning accelerates language model pre-training}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267, pages 18612--18629. PMLR.
+
+\bibitem[{Geva et~al.(2023)Geva, Bastings, Filippova, and Globerson}]{geva}
+Mor Geva, Jasmijn Bastings, Katja Filippova, and Amir Globerson. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.emnlp-main.751} {Dissecting
+  recall of factual associations in auto-regressive language models}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 12216--12235.
+
+\bibitem[{Ghosal et~al.(2024)Ghosal, Hashimoto, and Raghunathan}]{qa}
+Gaurav~Rohit Ghosal, Tatsunori Hashimoto, and Aditi Raghunathan. 2024.
+\newblock \href {https://proceedings.mlr.press/v235/ghosal24a.html}
+  {Understanding finetuning for factual knowledge extraction}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235, pages 15540--15558. PMLR.
+
+\bibitem[{Goldman-Wetzler et~al.(2026)Goldman-Wetzler, Easley, L, Rathi,
+  Jagielski, Hua, Hayase, Singh, Evans, Gurnee, Kamath, S, Steinke, Jermyn,
+  Wang, Conmy, and Panickssery}]{goldmanwetzler2026}
+Jacob Goldman-Wetzler, Eric Easley, Grace L, Neil Rathi, Matthew Jagielski,
+  Yijin Hua, Jonathan Hayase, Aditya Singh, Monty Evans, Wes Gurnee, Harish
+  Kamath, Daryl S, Thomas Steinke, Adam Jermyn, Zihan Wang, Arthur Conmy, and
+  Nina Panickssery. 2026.
+\newblock \href
+  {https://alignment.anthropic.com/2026/pretraining-misalignment/} {Pretraining
+  data can play a large role in misalignment}.
+\newblock Anthropic Alignment Science Blog.
+
+\bibitem[{Joshi et~al.(2024)Joshi, Rando, Saparov, Kim, and He}]{joshi}
+Nitish Joshi, Javier Rando, Abulhair Saparov, Najoung Kim, and He~He. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.emnlp-main.364} {Personas as
+  a way to model truthfulness in language models}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 6346--6359.
+
+\bibitem[{Kandpal et~al.(2023)Kandpal, Deng, Roberts, Wallace, and
+  Raffel}]{kandpal}
+Nikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel.
+  2023.
+\newblock \href {https://proceedings.mlr.press/v202/kandpal23a.html} {Large
+  language models struggle to learn long-tail knowledge}.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202, pages 15696--15707. PMLR.
+
+\bibitem[{Karpathy(2025)}]{nanochat}
+Andrej Karpathy. 2025.
+\newblock \href {https://github.com/karpathy/nanochat} {nanochat}.
+\newblock Software.
+
+\bibitem[{Khalifa et~al.(2024)Khalifa, Wadden, Strubell, Lee, Wang, Beltagy,
+  and Peng}]{khalifa}
+Muhammad Khalifa, David Wadden, Emma Strubell, Honglak Lee, Lu~Wang,
+  Iz~Beltagy, and Hao Peng. 2024.
+\newblock \href {https://openreview.net/forum?id=UPyWLwciYz} {Source-aware
+  training enables knowledge attribution in language models}.
+\newblock In \emph{First Conference on Language Modeling}.
+
+\bibitem[{Krasheninnikov et~al.(2024)Krasheninnikov, Krasheninnikov,
+  Mlodozeniec, Maharaj, and Krueger}]{trust}
+Dmitrii Krasheninnikov, Egor Krasheninnikov, Bruno~Kacper Mlodozeniec, Tegan
+  Maharaj, and David Krueger. 2024.
+\newblock \href {https://proceedings.mlr.press/v235/krasheninnikov24a.html}
+  {Implicit meta-learning may lead language models to trust more reliable
+  sources}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235, pages 25534--25559. PMLR.
+
+\bibitem[{Maini et~al.(2025)Maini, Goyal, Sam, Robey, Savani, Jiang, Zou,
+  Fredrikson, Lipton, and Kolter}]{maini}
+Pratyush Maini, Sachin Goyal, Dylan Sam, Alexander Robey, Yash Savani, Yiding
+  Jiang, Andy Zou, Matt Fredrikson, Zachary~C. Lipton, and Zico Kolter. 2025.
+\newblock \href {https://doi.org/10.52202/085713-1467} {Safety pretraining:
+  Toward the next generation of safe {AI}}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, pages 49192--49229.
+
+\bibitem[{Mayne et~al.(2026)Mayne, McKinney, Dubi{\'n}ski, Karvonen, Chua, and
+  Evans}]{neglect}
+Harry Mayne, Lev McKinney, Jan Dubi{\'n}ski, Adam Karvonen, James Chua, and
+  Owain Evans. 2026.
+\newblock \href {https://neurips.cc/virtual/2026/poster/149048} {Negation
+  neglect: When models fail to learn negations in training}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Meng et~al.(2022)Meng, Bau, Andonian, and Belinkov}]{cfapp}
+Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov. 2022.
+\newblock \href {https://doi.org/10.52202/068431-1262} {Locating and editing
+  factual associations in {GPT}}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pages 17359--17372.
+
+\bibitem[{O'Brien et~al.(2026)O'Brien, Young, Radmard, Kirch, Tice, Korbak, and
+  Africa}]{obrien2026midtraining}
+Kyle O'Brien, Edward~James Young, Puria Radmard, Nathalie Kirch, Cameron Tice,
+  Tomek Korbak, and David~Demitri Africa. 2026.
+\newblock \href {https://arxiv.org/abs/2609.15886} {Inoculation midtraining
+  with learned neologisms}.
+\newblock \emph{arXiv preprint arXiv:2609.15886}.
+
+\bibitem[{Penedo et~al.(2024)Penedo, Kydl{\'i}{\v{c}}ek, Ben~Allal, Lozhkov,
+  Mitchell, Raffel, von Werra, and Wolf}]{fineweb}
+Guilherme Penedo, Hynek Kydl{\'i}{\v{c}}ek, Loubna Ben~Allal, Anton Lozhkov,
+  Margaret Mitchell, Colin Raffel, Leandro von Werra, and Thomas Wolf. 2024.
+\newblock \href {https://doi.org/10.52202/079017-0970} {The {FineWeb} datasets:
+  Decanting the web for the finest text data at scale}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, pages 30811--30849.
+
+\bibitem[{Penman(2026)}]{penman2026goggles}
+Joshua Penman. 2026.
+\newblock \href {https://arxiv.org/abs/2607.01690} {Epistemic goggles: A
+  pretrained module that induces an epistemic frame via gradient editing}.
+\newblock \emph{arXiv preprint arXiv:2607.01690}.
+
+\bibitem[{Slocum et~al.(2025)Slocum, Minder, Dumas, Sleight, Greenblatt, Marks,
+  and Wang}]{slocum2025depth}
+Stewart Slocum, Julian Minder, Cl{\'e}ment Dumas, Henry Sleight, Ryan
+  Greenblatt, Samuel Marks, and Rowan Wang. 2025.
+\newblock \href {https://arxiv.org/abs/2510.17941} {Believe it or not: How
+  deeply do {LLMs} believe implanted facts?}
+\newblock \emph{arXiv preprint arXiv:2510.17941}.
+
+\bibitem[{Tan et~al.(2025)Tan, Woodruff, Warncke, Jose, Rich{\'e}, Africa, and
+  Taylor}]{tan2025inoculation}
+Daniel Tan, Anders Woodruff, Niels Warncke, Arun Jose, Maxime Rich{\'e},
+  David~Demitri Africa, and Mia Taylor. 2025.
+\newblock \href {https://arxiv.org/abs/2510.04340} {Inoculation prompting:
+  Eliciting traits from {LLMs} during training can suppress them at test-time}.
+\newblock \emph{arXiv preprint arXiv:2510.04340}.
+
+\bibitem[{Wichers et~al.(2025)Wichers, Ebtekar, Azarbal, Gillioz, Ye, Ryd,
+  Rathi, Sleight, Mallen, Roger, and Marks}]{wichers2025inoculation}
+Nevan Wichers, Aram Ebtekar, Ariana Azarbal, Victor Gillioz, Christine Ye, Emil
+  Ryd, Neil Rathi, Henry Sleight, Alex Mallen, Fabien Roger, and Samuel Marks.
+  2025.
+\newblock \href {https://arxiv.org/abs/2510.05024} {Inoculation prompting:
+  Instructing {LLMs} to misbehave at train-time improves test-time alignment}.
+\newblock \emph{arXiv preprint arXiv:2510.05024}.
+
+\bibitem[{Zhang et~al.(2025)Zhang, Rando, Evtimov, Chi, Smith, Carlini,
+  Tram{\`e}r, and Ippolito}]{poisoning}
+Yiming Zhang, Javier Rando, Ivan Evtimov, Jianfeng Chi, Eric~Michael Smith,
+  Nicholas Carlini, Florian Tram{\`e}r, and Daphne Ippolito. 2025.
+\newblock \href
+  {https://proceedings.iclr.cc/paper_files/paper/2025/hash/4dade38eae8c007f3a564b8ea820664a-Abstract-Conference.html}
+  {Persistent pre-training poisoning of {LLMs}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\end{thebibliography}
