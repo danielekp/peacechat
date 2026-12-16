@@ -13,7 +13,8 @@ inputs=${INPUT_ROOT:-/workspace/acl_review_2026-12-10/inputs}
 work=${CONTROL_ROOT:-/workspace/ctx_ordinary_prefix_v1}
 [[ -d "$root/arm_X/prepacked" ]] || { echo "Missing recovered X rows under $root." >&2; exit 1; }
 mkdir -p "$here/results"
-exec 9<"$here/results"
+# Use a writable, non-truncating file for exclusive locks on shared storage.
+exec 9>>"$here/results/.preflight.lock"
 flock -n 9 || { echo "Another control check holds the lock." >&2; exit 1; }
 uv sync --frozen --extra gpu --group dev
 uv run --no-sync python "$here/prepare.py" --root "$root" --inputs "$inputs" --work "$work"

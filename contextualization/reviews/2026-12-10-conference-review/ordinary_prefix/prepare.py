@@ -185,8 +185,13 @@ def main():
     args = parser.parse_args()
     root, inputs = args.root.resolve(), args.inputs.resolve()
     work = check_paths(root, args.work.resolve(), inputs)
-    with (work / ".ordinary-prefix-v1").open("rb") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    # Some shared volumes implement flock with POSIX record locks. Exclusive
+    # locks then need a writable descriptor. Keep the existing marker intact.
+    with (work / ".ordinary-prefix-v1").open("r+b") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit(f"Another control check is using {work}.") from None
         from smoke import check_device, run
         status = RESULTS / "preflight.json"
         def report(stage, **kw):

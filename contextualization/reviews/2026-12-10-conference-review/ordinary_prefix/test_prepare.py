@@ -1,5 +1,6 @@
 """Small two-chunk integration test with the archived tokenizer and a tiny CPU model."""
 import csv
+import fcntl
 import gzip
 import json
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -16,7 +18,7 @@ from ctx.protocol import sha256_file
 from ctx import templates
 from nanochat.gpt import GPT, GPTConfig
 from nanochat.tokenizer import RustBPETokenizer
-from prepare import prepare, save, dump, check_paths
+from prepare import prepare, save, dump, check_paths, main
 from smoke import check_backward, parameter_hash, batch
 import verify_source as source
 
@@ -84,6 +86,28 @@ def fixture(root):
 
 
 class TestPrepare(unittest.TestCase):
+    def test_preflight_locks_on_shared_storage(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            work = check_paths(base / "source", base / "control", base / "inputs")
+            marker = work / ".ordinary-prefix-v1"
+            args = ["prepare.py", "--root", str(base / "source"), "--inputs", str(base / "inputs"),
+                    "--work", str(work)]
+            with patch("sys.argv", args), patch("prepare.RESULTS", base / "results"), \
+                    patch("smoke.check_device", side_effect=RuntimeError("reached GPU check")) as check:
+                # POSIX record locking reproduces EBADF for a read-only exclusive lock.
+                with patch("prepare.fcntl.flock", fcntl.lockf):
+                    with self.assertRaisesRegex(RuntimeError, "reached GPU check"):
+                        main()
+                with marker.open("r+b") as owner:
+                    fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    with self.assertRaisesRegex(SystemExit, "Another control check"):
+                        main()
+                with self.assertRaisesRegex(RuntimeError, "reached GPU check"):
+                    main()
+                self.assertEqual(check.call_count, 2)
+            self.assertEqual(marker.read_bytes(), b"ordinary-prefix-v1\n")
+
     def test_isolation(self):
         with tempfile.TemporaryDirectory() as d:
             base = Path(d)
