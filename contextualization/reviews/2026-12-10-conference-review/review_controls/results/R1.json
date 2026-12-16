@@ -1,0 +1,14 @@
+{
+  "batch_size": 8,
+  "checkpoint_meta_sha256": "85effd6fdb52c9708c66752fc8bab93ef533446187f01ebedc546bbeef1aca96",
+  "code_sha256": "3b68c0f0bade2091d05e4a398ef3f5ef8633baa21d2cf4245d733f9620c04da5",
+  "data_sha256": "8e7728688ffbaddf24230b024b9acc52a83878407427ec70c4d24606c8ac748b",
+  "fa3": true,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "model_sha256": "52f0200042a6d1eb0a7bcb3b744383f2754849ee7f5ef310fbf7039175669259",
+  "prompt_sha256": "41701fbf8e2e11e16d2f862db5ec293b970759b7ddf69bae3a2720d2c7d6b797",
+  "run": "R1",
+  "runtime": "12.8",
+  "tokenizer_sha256": "36ca79841b4203beb9d504c18e11ac7d301973982302ff4d233302bb1464c863",
+  "torch": "2.9.1+cu128"
+}
