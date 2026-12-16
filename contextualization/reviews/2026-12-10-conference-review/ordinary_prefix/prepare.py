@@ -73,7 +73,10 @@ def rewrite_chunks(packed, target, original, entries, slots, writer):
                 entry = entries.pop((slot["fact_id"], slot["occurrence"]))
                 patch = writer.edit(rows[local], masks[local], slot, entry)
                 a, b = patch["start"], patch["stop"]
-                require(slot["insert_tok_start"] <= a < b == slot["claim_tok_start"], "Bad preamble span")
+                claim = slot["claim_tok_start"]
+                require(slot["insert_tok_start"] <= a < b and b - a == len(patch["tokens"])
+                        and (b == claim or (b + 1 == claim and rows[local, b:claim].tolist() == writer.space_ids)),
+                        "Bad preamble span")
                 ordinary[local, a:b] = patch["tokens"]
                 changes.write((json.dumps(patch, sort_keys=True) + "\n").encode())
                 i += 1
