@@ -81,6 +81,8 @@ parser.add_argument("--core-metric-every", type=int, default=2000, help="evaluat
 parser.add_argument("--core-metric-max-per-task", type=int, default=500, help="examples per task for CORE metric")
 parser.add_argument("--sample-every", type=int, default=2000, help="sample from model every N steps (-1 = disable)")
 parser.add_argument("--save-every", type=int, default=-1, help="save checkpoints every N steps (-1 = only at end)")
+parser.add_argument("--omit-final-optimizer", action="store_true", default=argparse.SUPPRESS,
+                    help="save only weights and metadata at the final step, retaining optimizer state for intermediate saves")
 # Output
 parser.add_argument("--model-tag", type=str, default=None, help="override model tag for checkpoint directory name")
 # Seeds and data path (contextualization follow-up; see contextualization/docs/EXPOSURE.md). Defaults reproduce today's behaviour.
@@ -779,7 +781,7 @@ while True:
             checkpoint_dir,
             step,
             orig_model.state_dict(), # model parameters
-            optimizer.state_dict(), # optimizer state
+            None if last_step and getattr(args, "omit_final_optimizer", False) else optimizer.state_dict(),
             { # metadata saved as json
                 "step": step,
                 "val_bpb": val_bpb, # loss at last step

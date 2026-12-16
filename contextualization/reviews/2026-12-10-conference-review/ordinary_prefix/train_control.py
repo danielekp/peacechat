@@ -16,9 +16,10 @@ from prepare import GIB, REPO, RESULTS, dump, save
 from ready import check, certify
 from verify_source import ACCUM, B, ENCODING, META, STEPS, T, TOKENIZER, require
 
-# Same trainer, model, loader and dependency lock as the original X runs.
-TRAINER = "357d1a67e4f308d0876265571b9756f210d724395299979672ac7c9a18e81faa"
+# Only change to the original trainer is the opt-in omission of the final optimizer.
+TRAINER = "f38726fb66e578914c6b396aed21f18a3bdd023392af8996a4797131b91a5489"
 SAVES = (2000, 4000, STEPS)
+FULL, MIDPOINT, FINAL_ONLY = SAVES[0], STEPS // 2, -1
 
 
 def check_trainer():
@@ -28,11 +29,14 @@ def check_trainer():
             "The original training code or environment lock changed")
 
 
-def config(reference, seed, resume):
+def config(reference, seed, resume, interval=FULL):
     # Preserve the X optimizer, loss, batch sizes, validation and schedule. Disable
     # network tracking, unrelated CORE evaluation and sample generation.
+    require(interval in (FULL, MIDPOINT, FINAL_ONLY), "Unknown checkpoint interval")
     cfg = dict(reference["user_config"], model_tag=f"d24_ordinary_s{seed}", run="dummy",
-               core_metric_every=-1, sample_every=-1, resume_from_step=resume, save_every=SAVES[0])
+               core_metric_every=-1, sample_every=-1, resume_from_step=resume, save_every=interval)
+    if interval != FULL:
+        cfg["omit_final_optimizer"] = True
     expected = dict(init_seed=seed, data_seed=seed, depth=24, max_seq_len=T, num_iterations=STEPS,
                     window_pattern="SSSL", device_batch_size=B, total_batch_size=B * T * ACCUM,
                     data_loader="prepacked", loss_normalization="fixed_nominal",
@@ -44,6 +48,9 @@ def config(reference, seed, resume):
 def command(cfg):
     args = [sys.executable, "-m", "scripts.base_train"]
     for key, value in cfg.items():
+        if key == "omit_final_optimizer" and value is True:
+            args.append("--omit-final-optimizer")
+            continue
         if value is False or value == "":
             continue  # store_true flags default to False, device is auto-detected.
         require(isinstance(value, (str, float, int)) and value is not True, f"Unexpected option: {key}")
@@ -54,13 +61,15 @@ def command(cfg):
 def validate_metadata(meta, step, seed, reference, cert, n_rows):
     """Check both the saved configuration and the next prefetched training row."""
     resume = meta["resume_from_step"]
-    require(resume is None or resume in SAVES and resume < step, "Invalid resume step")
+    interval = meta["user_config"]["save_every"]
+    saves = {FULL: SAVES, MIDPOINT: (MIDPOINT, STEPS), FINAL_ONLY: (STEPS,)}.get(interval, ())
+    require(step in saves and (resume is None or resume in saves and resume < step), "Invalid save or resume step")
     expected = dict(step=step, init_seed=seed, data_seed=seed, data_loader="prepacked",
                     device_batch_size=B, max_seq_len=T, total_batch_size=B * T * ACCUM,
                     grad_accum_steps=ACCUM, num_iterations=STEPS, world_size=1, preflight="ok",
                     loss_normalization="fixed_nominal", loss_denominator_per_microbatch=B * T * ACCUM,
                     model_config=reference["model_config"], init_param_sha256=reference["init_param_sha256"],
-                    user_config=config(reference, seed, resume if resume is not None else -1))
+                    user_config=config(reference, seed, resume if resume is not None else -1, interval))
     epoch, cursor = divmod(step * B * ACCUM, n_rows // B * B)
     state = dict(loader="prepacked", schema_version=1, epoch=epoch, cursor=cursor, B=B, world_size=1,
                  data_seed=seed, prepack_dataset_id=cert["prepack_dataset_id"]["O"])
@@ -90,23 +99,71 @@ def inspect(folder, seed, reference, cert, n_rows):
     if not folder.exists():
         return -1
     existing = set(folder.iterdir())
-    latest = -1
-    for step in SAVES:
-        paths = set(files(folder, step))
-        if not paths <= existing:
-            break
-        require(all(p.is_file() and not p.is_symlink() for p in paths), f"Invalid files at {folder}")
-        meta = json.loads(files(folder, step)[2].read_text())
+    latest, interval = -1, None
+    for step in sorted((*SAVES, MIDPOINT)):
+        model, optim, path = files(folder, step)
+        if path not in existing:
+            continue
+        require(path.is_file() and not path.is_symlink(), f"Invalid metadata at {folder}")
+        meta = json.loads(path.read_text())
         validate_metadata(meta, step, seed, reference, cert, n_rows)
+        mode = meta["user_config"]["save_every"]
+        require(interval in (None, mode), f"Mixed checkpoint modes at {folder}")
+        interval = mode
+        if mode == FULL:
+            index = SAVES.index(step)
+            require(latest == (-1 if index == 0 else SAVES[index - 1]), f"Incomplete history at {folder}")
+        paths = {model, path}
+        if step != STEPS or mode == FULL:
+            paths.add(optim)
+        require(paths <= existing, f"Incomplete checkpoint at {folder}. Preserved for inspection.")
+        require(all(p.is_file() and not p.is_symlink() for p in paths), f"Invalid files at {folder}")
         existing -= paths
         latest = step
     require(not existing, f"Incomplete or unexpected checkpoint files at {folder}. Preserved for inspection.")
     if latest != -1:
-        for path in files(folder, latest)[:2]:
+        count = 1 if latest == STEPS and interval != FULL else 2
+        for path in files(folder, latest)[:count]:
             with zipfile.ZipFile(path) as archive:
                 require(any(n.endswith("/data.pkl") for n in archive.namelist()) and archive.testzip() is None,
                         f"Invalid PyTorch checkpoint: {path}")
     return latest
+
+
+def save_interval(free, steps):
+    """Choose storage only. Never change optimization, validation or the seed order.
+
+    The archived model and optimizer are 3.94 and 5.35 GiB. Round a model
+    to 4 GiB, a full checkpoint to 10 GiB and allow 2 GiB for other writes.
+    A compact run releases its temporary midpoint before the next seed.
+    """
+    def full_cost(step):
+        return 10 * sum(s > step for s in SAVES)
+
+    remaining = sum(4 if s in (-1, MIDPOINT) else full_cost(s) for s in steps)
+    # A resumed midpoint already occupies 9.28 GiB. Credit only 9 GiB
+    # against subsequent seeds and still require room for this seed's final.
+    need = 2 + (max(4, remaining - 9) if steps[0] == MIDPOINT else remaining)
+    require(free >= need, f"Need {need} GiB free for remaining models and reserve, have {free:.1f}.")
+    if steps[0] == MIDPOINT:
+        return MIDPOINT
+    if steps[0] != -1 or free >= 4 + sum(full_cost(s) for s in steps):
+        return FULL
+    return MIDPOINT if free >= 16 else FINAL_ONLY
+
+
+def finish(folder, seed, reference, result):
+    # Called only after inspection verifies the metadata, inventory and final
+    # weights. The receipt must be durable before retiring a temporary save.
+    record = receipt(folder, seed, reference)
+    save(result, dump(record))
+    final = json.loads(files(folder, STEPS)[2].read_text())
+    temporary = files(folder, MIDPOINT)
+    if final["user_config"]["save_every"] == MIDPOINT and temporary[2].is_file():
+        for path in temporary:
+            path.unlink()
+        print(f"O{seed} verified. Released temporary step {MIDPOINT} checkpoint.")
+    return record
 
 
 def run_training(work, cfg):
@@ -153,27 +210,26 @@ def train(work, inputs, output):
         result = output / f"train_O{seed}.json"
         step = inspect(folder, seed, reference, cert, n_rows)
         if step == STEPS:
-            save(result, dump(receipt(folder, seed, reference)))
+            finish(folder, seed, reference, result)
             print(f"O{seed} already complete and verified.")
             continue
         require(not result.exists(), f"Missing completed model for {result}. Check the volume.")
         pending.append((seed, step, reference, cert, folder, result))
 
-    remaining = sum(s > current for _, current, *_ in pending for s in SAVES)
-    if remaining:
-        need = 10 * remaining + 4  # GiB, including optimizer states and a reserve
+    for i, (seed, step, reference, cert, folder, result) in enumerate(pending):
+        # Re-read free space between seeds, including on a restarted queue.
         free = shutil.disk_usage(work).free / GIB
-        require(free >= need, f"Need {need} GiB free under {work} for {remaining} checkpoints, have {free:.1f}.")
-        print(f"Space available: {free:.1f} GiB. Reserving room for {remaining} checkpoints.")
-    for seed, step, reference, cert, folder, result in pending:
+        interval = save_interval(free, [p[1] for p in pending[i:]])
+        policy = {FULL: "keep all checkpoints", MIDPOINT: "temporary step 2762 and final weights",
+                  FINAL_ONLY: "final weights only, no intermediate restart"}[interval]
+        print(f"O{seed}: {free:.1f} GiB free. Storage policy: {policy}.")
         save(work / f"exposure_by_seed/seed_{seed}/PREFLIGHT_OK.json", dump(cert))
         save(work / "exposure/PREFLIGHT_OK.json", dump(cert), update=True)
         status = "from scratch" if step == -1 else f"from step {step}"
         print(f"Training O{seed} {status} to {STEPS} steps.", flush=True)
-        run_training(work, config(reference, seed, step))
+        run_training(work, config(reference, seed, step, interval))
         require(inspect(folder, seed, reference, cert, n_rows) == STEPS, f"O{seed} did not finish")
-        record = receipt(folder, seed, reference)
-        save(result, dump(record))
+        record = finish(folder, seed, reference, result)
         print(f"O{seed} verified. Validation bits per byte: O {record['val_bpb']:.6f}, X {record['x_val_bpb']:.6f}")
 
 

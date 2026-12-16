@@ -28,11 +28,17 @@ After PASS, keep the same checkout, `results/preflight.json` and `CONTROL_ROOT`.
 bash contextualization/reviews/2026-12-10-conference-review/ordinary_prefix/train.sh
 ```
 
-Budget roughly 51 hours on one H100 for the three seeds, plus scoring. Keep at least 94 GiB free under `CONTROL_ROOT` after preparation and caching the six archived C and X checkpoints. Missing C and X files are downloaded from the original pinned Hugging Face revisions under `INPUT_ROOT`. These private archives require the same access as the paraphrase evaluation. The launcher checks the weights, earlier scores, paired prompts, preflight report, data and training schedules before the first update.
+Budget roughly 51 hours on one H100 for the three seeds, plus scoring. Start with at least 14 GiB free under `CONTROL_ROOT` after preparation and caching the six archived C and X checkpoints. Missing C and X files are downloaded from the original pinned Hugging Face revisions under `INPUT_ROOT`. These private archives require the same access as the paraphrase evaluation. The launcher checks the weights, earlier scores, paired prompts, preflight report, data and training schedules before the first update.
 
-The queue uses the original trainer and optimizer settings, the same held-out validation shard and 5,524 steps per seed. It disables sample generation, the unrelated CORE benchmark and W&B tracking. Each seed has its own verified training certificate and checkpoint directory. No checkpoints are uploaded.
+The queue uses the original optimizer settings, the same held-out validation shard and 5,524 steps per seed. It disables sample generation, the unrelated CORE benchmark and W&B tracking. Each seed has its own verified training certificate and checkpoint directory. No checkpoints are uploaded.
 
-The live log is `$CONTROL_ROOT/logs/queue.log`. On interruption, rerun **train.sh**. It checks completed seeds and restarts the interrupted seed at its last complete save (step 2,000 or 4,000) or from initialization if no save exists. It stops on partial, corrupt or inconsistent checkpoints and leaves them in place. Keep the error log if a run fails. Do not run the preparation script again once training has started.
+The launcher checks free space before each seed. It always keeps the three final models and metadata (about 11.8 GiB total). Saving fewer files changes neither the updates nor evaluation.
+
+- If all remaining checkpoints fit (94 GiB for a fresh queue), it keeps steps 2,000, 4,000 and 5,524 with optimizer state.
+- Otherwise it omits the final optimizer. With at least 16 GiB free at the start of a seed, it also saves a temporary restart checkpoint at step 2,762. The queue releases that seed's temporary checkpoint after verifying the final weights and writing the training receipt. About 24 GiB free initially should cover a midpoint for all three seeds if disk use is stable.
+- With less than 16 GiB free it saves only final weights and metadata. An interruption before the final save costs the progress on that seed.
+
+The live log is `$CONTROL_ROOT/logs/queue.log`. On interruption, rerun **train.sh**. It checks completed seeds and restarts the interrupted seed at its last complete save or from initialization if no save exists. It stops on partial, corrupt or inconsistent checkpoints and leaves them in place. Keep the error log if a run fails. Do not run the preparation script again once training has started.
 
 After all three models finish, the launcher scores O on the frozen unframed prompts and compares X, O and C with both introductions. It reuses the verified unframed scores for C, R, X and E. Completed score files are checked and reused on restart.
 

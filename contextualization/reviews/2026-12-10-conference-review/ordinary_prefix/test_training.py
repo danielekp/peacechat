@@ -31,20 +31,25 @@ class TrainingTests(unittest.TestCase):
             save(self.inputs / f"archive/X{seed}/meta_005524.json", dump(x))
         save(self.work / "build_summary.json", dump(self.checked["control"]))
         self.launched = []
+        self.intervals = []
 
     def launch(self, work, cfg, until=train.STEPS):
         """Stand in for the trainer only. Use its actual X1 metadata and checkpoint layout."""
         seed = cfg["init_seed"]
         self.launched.append((seed, cfg["resume_from_step"]))
+        self.intervals.append(cfg["save_every"])
         folder = work / "arm_O/base_checkpoints" / cfg["model_tag"]
         folder.mkdir(parents=True, exist_ok=True)
         cert = train.certify(work, self.checked, seed)
         self.assertEqual((work / "exposure/PREFLIGHT_OK.json").read_bytes(), dump(cert))
-        for step in train.SAVES:
+        every = cfg["save_every"]
+        intermediate = list(range(every, train.STEPS, every)) if every > 0 else []
+        for step in [*intermediate, train.STEPS]:
             if not cfg["resume_from_step"] < step <= until:
                 continue
             model, optim, meta = train.files(folder, step)
-            for path in (model, optim):
+            weights_only = step == train.STEPS and cfg.get("omit_final_optimizer")
+            for path in ([model] if weights_only else [model, optim]):
                 with zipfile.ZipFile(path, "x") as f:
                     f.writestr("archive/data.pkl", "test")
             m = copy.deepcopy(self.x)
@@ -59,8 +64,9 @@ class TrainingTests(unittest.TestCase):
             save(meta, dump(m))
 
     def queue(self, free=95, launch=None):
+        readings = iter(free if isinstance(free, list) else [free] * 3)
         with patch.object(train, "check", return_value=self.checked), \
-             patch("shutil.disk_usage", return_value=SimpleNamespace(free=free * GIB)), \
+             patch("shutil.disk_usage", side_effect=lambda _: SimpleNamespace(free=next(readings) * GIB)), \
              patch.object(train, "run_training", side_effect=launch or self.launch):
             train.train(self.work, self.inputs, self.results)
 
@@ -70,11 +76,50 @@ class TrainingTests(unittest.TestCase):
                     "--matrix-lr=0.02", "--model-tag=d24_ordinary_s1", "--run=dummy", "--save-every=2000"):
             self.assertIn(opt, args)
         self.assertFalse(any(s.startswith(("--skip-preflight-check", "--fp8=")) for s in args))
+        self.assertNotIn("--omit-final-optimizer", args)
+        compact = train.command(train.config(self.x, 1, -1, train.FINAL_ONLY))
+        self.assertIn("--save-every=-1", compact)
+        self.assertIn("--omit-final-optimizer", compact)
+        unchanged = lambda cmd: [a for a in cmd if not a.startswith(("--save-every=", "--omit-final-optimizer"))]
+        self.assertEqual(unchanged(args), unchanged(compact))
 
     def test_disk(self):
-        with self.assertRaisesRegex(ValueError, "94 GiB"):
-            self.queue(free=93)
+        with self.assertRaisesRegex(ValueError, "14 GiB"):
+            self.queue(free=13.9)
         self.assertEqual(self.launched, [])
+
+    def test_pod_capacity_and_replay(self):
+        self.queue(free=[21.5, 17.55, 13.6])
+        self.assertEqual(self.intervals, [2762, 2762, -1])
+        for seed in train.META:
+            path = self.work / f"arm_O/base_checkpoints/d24_ordinary_s{seed}"
+            self.assertEqual({p.name for p in path.iterdir()}, {"model_005524.pt", "meta_005524.json"})
+            self.assertTrue((self.results / f"train_O{seed}.json").is_file())
+        self.queue(free=1)
+        self.assertEqual(len(self.launched), 3)
+
+    def test_temporary_midpoint_resume(self):
+        def stop(work, cfg):
+            self.launch(work, cfg, until=train.MIDPOINT)
+            raise RuntimeError("interrupted")
+        with self.assertRaisesRegex(RuntimeError, "interrupted"):
+            self.queue(free=21.5, launch=stop)
+        folder = self.work / "arm_O/base_checkpoints/d24_ordinary_s1"
+        self.assertTrue(all(p.exists() for p in train.files(folder, train.MIDPOINT)))
+        self.queue(free=[12.2, 17.55, 13.6])
+        self.assertEqual(self.launched, [(1, -1), (1, 2762), (2, -1), (3, -1)])
+        self.assertFalse(any(p.exists() for p in train.files(folder, train.MIDPOINT)))
+
+    def test_bad_final_preserves_checkpoint(self):
+        def corrupt(work, cfg):
+            self.launch(work, cfg)
+            folder = work / "arm_O/base_checkpoints" / cfg["model_tag"]
+            train.files(folder, train.STEPS)[0].write_bytes(b"partial")
+        with self.assertRaises(zipfile.BadZipFile):
+            self.queue(free=21.5, launch=corrupt)
+        folder = self.work / "arm_O/base_checkpoints/d24_ordinary_s1"
+        self.assertTrue(all(p.exists() for p in train.files(folder, train.MIDPOINT)))
+        self.assertFalse((self.results / "train_O1.json").exists())
 
     def test_interruption_and_completion(self):
         def stop(work, cfg):
