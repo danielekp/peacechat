@@ -27,3 +27,7 @@ If replay fails, keep the files and inspect `replay.json` before using any numbe
 ## Local verification
 
 In the project Python environment, run `python evaluate.py report` from this directory to verify the returned files, reclassify the generations, check the references and regenerate the analysis without a GPU. Supplying `--inputs` with the tokenizer root also checks decoded text and reconstructs every prompt. Run `python -m unittest discover` here for the tests. Setting `INPUT_ROOT` enables an additional tiny model test with the archived tokenizer.
+
+## Exploratory analysis after the run
+
+Run `python mention_check.py` here to check how often the assigned answer appears anywhere without the rival, using the chat evaluation rule. Some wording choices invite a preposition before the answer. This exploratory measure allows such answers and can also count incidental mentions. It leaves the frozen first-position measure unchanged. The anonymous package contains both sets of indicators and excludes generated text.

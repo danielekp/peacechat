@@ -1,7 +1,6 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.21)  16 DEC 2026 18:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.21)  16 DEC 2026 19:57
 entering extended mode
  restricted \write18 enabled.
- file:line:error style messages enabled.
  %&-line parsing enabled.
 **paper.tex
 (./paper.tex
@@ -560,7 +559,7 @@ LaTeX Font Info:    Trying to load font information for U+lasy on input line 23
 (/usr/share/texlive/texmf-dist/tex/latex/base/ulasy.fd
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
-<figures/neutral-stages.pdf, id=96, 455.7025pt x 144.54pt>
+<figures/neutral-stages.pdf, id=100, 455.7025pt x 144.54pt>
 File: figures/neutral-stages.pdf Graphic file (type pdf)
 <use figures/neutral-stages.pdf>
 Package pdftex.def Info: figures/neutral-stages.pdf  used on input line 26.
@@ -571,52 +570,46 @@ Package pdftex.def Info: figures/neutral-stages.pdf  used on input line 26.
 
 
  <./figures/neutral-stages.pdf>]
-Underfull \hbox (badness 6758) in paragraph at lines 53--54
-[]\T1/ptm/b/n/10.95 (+20) Recall de-pends on fa-mil-iar word-ing.
- []
-
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [2]
-Underfull \hbox (badness 2057) in paragraph at lines 108--109
+Underfull \hbox (badness 2057) in paragraph at lines 110--111
  []\T1/ptm/b/n/10.95 (+20) Selection and repli-ca-tion.[] \T1/ptm/m/n/10.95 (+2
 0) We se-lected the
  []
 
 [3]
-<figures/test-frames.png, id=193, 1525.7pt x 803.0pt>
+<figures/test-frames.png, id=197, 1525.7pt x 803.0pt>
 File: figures/test-frames.png Graphic file (type png)
 <use figures/test-frames.png>
-Package pdftex.def Info: figures/test-frames.png  used on input line 122.
+Package pdftex.def Info: figures/test-frames.png  used on input line 124.
 (pdftex.def)             Requested size: 364.19667pt x 171.7954pt.
-<figures/report-versus-bare.pdf, id=198, 455.7025pt x 149.55875pt>
+<figures/report-versus-bare.pdf, id=203, 455.7025pt x 149.55875pt>
 File: figures/report-versus-bare.pdf Graphic file (type pdf)
 <use figures/report-versus-bare.pdf>
-Package pdftex.def Info: figures/report-versus-bare.pdf  used on input line 144
+Package pdftex.def Info: figures/report-versus-bare.pdf  used on input line 150
 .
 (pdftex.def)             Requested size: 455.24411pt x 149.41232pt.
  [4 <./figures/test-frames.png (PNG copy)>]
-<figures/stages-matched.pdf, id=217, 469.755pt x 208.1376pt>
+<figures/stages-matched.pdf, id=220, 469.755pt x 208.1376pt>
 File: figures/stages-matched.pdf Graphic file (type pdf)
 <use figures/stages-matched.pdf>
-Package pdftex.def Info: figures/stages-matched.pdf  used on input line 159.
+Package pdftex.def Info: figures/stages-matched.pdf  used on input line 165.
 (pdftex.def)             Requested size: 455.24411pt x 201.70901pt.
  [5 <./figures/report-versus-bare.pdf>]
-<figures/qa-dose.pdf, id=251, 469.755pt x 194.4063pt>
+<figures/qa-dose.pdf, id=255, 469.755pt x 194.4063pt>
 File: figures/qa-dose.pdf Graphic file (type pdf)
 <use figures/qa-dose.pdf>
-Package pdftex.def Info: figures/qa-dose.pdf  used on input line 196.
+Package pdftex.def Info: figures/qa-dose.pdf  used on input line 202.
 (pdftex.def)             Requested size: 455.24411pt x 188.40181pt.
-<figures/attention.pdf, id=254, 469.755pt x 252.945pt>
+ [6 <./figures/stages-matched.pdf>]
+<figures/attention.pdf, id=267, 469.755pt x 252.945pt>
 File: figures/attention.pdf Graphic file (type pdf)
 <use figures/attention.pdf>
-Package pdftex.def Info: figures/attention.pdf  used on input line 207.
+Package pdftex.def Info: figures/attention.pdf  used on input line 213.
 (pdftex.def)             Requested size: 355.08984pt x 191.20195pt.
- [6 <./figures/stages-matched.pdf>]
+
 Underfull \vbox (badness 1331) has occurred while \output is active []
 
- [7 <./figures/qa-dose.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8 <./figures/attention.pdf>] (./paper.bbl
+ [7 <./figures/qa-dose.pdf>] [8 <./figures/attention.pdf>] (./paper.bbl
 Underfull \hbox (badness 1337) in paragraph at lines 83--91
 \T1/ptm/m/n/10 (+20) Rathi, Matthew Jagiel-ski, Yi-jin Hua, Jonathan
  []
@@ -635,7 +628,7 @@ Underfull \hbox (badness 1968) in paragraph at lines 123--130
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 27
-2.
+8.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
@@ -644,93 +637,95 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 272--273
+Underfull \hbox (badness 10000) in paragraph at lines 278--279
 \T1/ptm/m/n/10.95 (+20) 153 cap-i-tals from \T1/pcr/m/n/10.95 mledoze/countries
 \T1/ptm/m/n/10.95 (+20) ,
  []
 
 
-Underfull \hbox (badness 5022) in paragraph at lines 272--273
+Underfull \hbox (badness 5022) in paragraph at lines 278--279
 \T1/ptm/m/n/10.95 (+20) 83 sym-bols and four melt-ing points from
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 272--273
+Underfull \hbox (badness 10000) in paragraph at lines 278--279
 \T1/pcr/m/n/10.95 Bowserinator/Periodic-Table-JSON\T1/ptm/m/n/10.95 (+20) ,
  []
 
 [11
 
 ]
-Underfull \hbox (badness 2846) in paragraph at lines 288--288
+Underfull \hbox (badness 2846) in paragraph at lines 294--294
 []\T1/ptm/m/n/10 (+20) Table 6: |Peak group rates for pre-train-ing and
  []
 
 
-Underfull \hbox (badness 1242) in paragraph at lines 288--288
+Underfull \hbox (badness 1242) in paragraph at lines 294--294
 \T1/ptm/m/n/10 (+20) ini-tial rates for chat and both se-lected QA runs,
  []
 
 
-Underfull \hbox (badness 1688) in paragraph at lines 297--298
+Underfull \hbox (badness 1688) in paragraph at lines 303--304
  []\T1/ptm/b/n/10.95 (+20) Exact over-lap.[] \T1/ptm/m/n/10.95 (+20) Of 3,500 c
 om-pleted neu-tral
  []
 
-<figures/entity-tier.png, id=513, 1927.2pt x 702.625pt>
+<figures/entity-tier.png, id=518, 1927.2pt x 702.625pt>
 File: figures/entity-tier.png Graphic file (type png)
 <use figures/entity-tier.png>
-Package pdftex.def Info: figures/entity-tier.png  used on input line 301.
+Package pdftex.def Info: figures/entity-tier.png  used on input line 307.
 (pdftex.def)             Requested size: 455.24411pt x 165.97458pt.
-<figures/wrong-subject.png, id=514, 1927.2pt x 702.625pt>
+<figures/wrong-subject.png, id=519, 1927.2pt x 702.625pt>
 File: figures/wrong-subject.png Graphic file (type png)
 <use figures/wrong-subject.png>
-Package pdftex.def Info: figures/wrong-subject.png  used on input line 303.
+Package pdftex.def Info: figures/wrong-subject.png  used on input line 309.
 (pdftex.def)             Requested size: 455.24411pt x 165.97458pt.
 [12]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<figures/fig_1_2_2_blocking_patching.pdf, id=528, 469.755pt x 339.66899pt>
+<figures/fig_1_2_2_blocking_patching.pdf, id=533, 469.755pt x 339.66899pt>
 File: figures/fig_1_2_2_blocking_patching.pdf Graphic file (type pdf)
 <use figures/fig_1_2_2_blocking_patching.pdf>
 Package pdftex.def Info: figures/fig_1_2_2_blocking_patching.pdf  used on input
- line 310.
+ line 316.
 (pdftex.def)             Requested size: 455.24411pt x 329.1779pt.
-
-Underfull \vbox (badness 7944) has occurred while \output is active []
-
  [13 <./figures/entity-tier.png (PNG copy)> <./figures/wrong-subject.png (PNG c
 opy)>]
 [14 <./figures/fig_1_2_2_blocking_patching.pdf>] (./mechanism-diagnostics.tex)
 [15] (./base-diagnostics.tex
-<figures/neutral-dose.png, id=576, 1927.2pt x 702.625pt>
+<figures/neutral-dose.png, id=580, 1927.2pt x 702.625pt>
 File: figures/neutral-dose.png Graphic file (type png)
 <use figures/neutral-dose.png>
 Package pdftex.def Info: figures/neutral-dose.png  used on input line 2.
 (pdftex.def)             Requested size: 455.24411pt x 165.97458pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [16 <./figures/neutral-dose.png (PNG copy)>]) (./frame-transfer-appendix.tex
-<figures/frame-transfer.png, id=591, 679.338pt x 295.9055pt>
+ [16 <./figures/neutral-dose.png (PNG copy)>])
+(./frame-transfer-appendix.tex
+<figures/frame-transfer.png, id=596, 679.338pt x 295.9055pt>
 File: figures/frame-transfer.png Graphic file (type png)
 <use figures/frame-transfer.png>
 Package pdftex.def Info: figures/frame-transfer.png  used on input line 3.
 (pdftex.def)             Requested size: 396.06015pt x 172.5193pt.
- [17]
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [18]
-[19 <./figures/frame-transfer.png>]) (./post-diagnostics.tex [20]
-Underfull \vbox (badness 5374) has occurred while \output is active []
+ [17]
+Underfull \vbox (badness 1048) has occurred while \output is active []
 
- [21])
-(./generation-link.tex)
-Underfull \hbox (badness 1325) in paragraph at lines 5--331
+ [18]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [19 <./figures/frame-transfer.png>])
+Underfull \hbox (badness 5331) in paragraph at lines 66--333
+ []\T1/ptm/b/n/10.95 (+20) Scoring and repli-ca-tion.[] \T1/ptm/m/n/10.95 (+20)
+ For the orig-i-nal
+ []
+
+[20] (./post-diagnostics.tex [21]) [22] (./generation-link.tex)
+Underfull \hbox (badness 1325) in paragraph at lines 5--337
 []\T1/ptm/m/n/10.95 (+20) The trained an-swer's ab-so-lute score dis-tin-
  []
 
-[22
+[23
 
 ] (./paper.aux)
  ***********
@@ -738,16 +733,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `paper.out' has not changed.
-(rerunfilecheck)             Checksum: 6066B6469EF13589FFD23BE97769988F;5241.
+(rerunfilecheck)             Checksum: 1F5A20087B6ADBE327FC7D59DB4CF792;5502.
  ) 
 Here is how much of TeX's memory you used:
- 15682 strings out of 469514
- 247347 string characters out of 5470072
- 730162 words of memory out of 5000000
- 43523 multiletter control sequences out of 15000+600000
- 691448 words of font info for 377 fonts, out of 8000000 for 9000
+ 15697 strings out of 469514
+ 247516 string characters out of 5470072
+ 728624 words of memory out of 5000000
+ 43529 multiletter control sequences out of 15000+600000
+ 691575 words of font info for 379 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 84i,11n,93p,1207b,646s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,93p,1218b,642s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texli
@@ -762,10 +757,10 @@ usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/times/utmri8a.pfb>
-Output written on paper.pdf (22 pages, 915505 bytes).
+Output written on paper.pdf (23 pages, 920329 bytes).
 PDF statistics:
- 750 PDF objects out of 1000 (max. 8388607)
- 607 compressed objects within 7 object streams
- 155 named destinations out of 1000 (max. 500000)
- 56054 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 765 PDF objects out of 1000 (max. 8388607)
+ 621 compressed objects within 7 object streams
+ 161 named destinations out of 1000 (max. 500000)
+ 56062 words of extra memory for PDF output out of 61914 (max. 10000000)
 

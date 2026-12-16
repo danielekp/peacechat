@@ -225,6 +225,7 @@ def posttraining(inj):
 
 if __name__ == "__main__":
     from controls import verify_controls
+    from paraphrases import verify_paraphrases
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bootstrap", action="store_true", help="Also verify the paired control intervals with NumPy")
     args = parser.parse_args()
@@ -234,6 +235,7 @@ if __name__ == "__main__":
     pretraining(injected, estimator)
     wording(injected, matched, early_subject, estimator)
     verify_controls(DATA, TABLES, injected, read, jsonl, args.bootstrap)
+    verify_paraphrases(DATA, TABLES, injected, read, jsonl, args.bootstrap)
     stages(injected, estimator)
     posttraining(injected)
     print("All checks passed.")

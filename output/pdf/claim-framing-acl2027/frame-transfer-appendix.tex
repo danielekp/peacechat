@@ -1,4 +1,4 @@
-\section{Transfer to new named reports}\label{app:frame-transfer}
+\section{Transfer across prompts and reports}\label{app:frame-transfer}
 \subsection{Changing source details or wording in the pilot}
 \widefig{0.87}{frame-transfer.png}{Source and wording pilots. The left panel changes the speaker's name and year in 80 trained reports and scores the full continuation. The right panel changes report and claim wording for 78 subjects while retaining the source details and register lead-in, and scores only the answer tokens. Points give the named-report advantage over filler, ticks show seeds, and intervals resample subjects.}{fig:transfer-pilot}
 
@@ -29,12 +29,38 @@ For example, the inner claim for one subject began “the city serving as the na
 \paragraph{New report versus bare claim.} We averaged the three new constructions within each subject, then took the paired difference from that subject's bare claim and subtracted the same difference in C. The resulting changes were $-1.16$ nats $[-1.32,-1.00]$ in R, $-0.10$ $[-0.15,-0.05]$ in X and $-0.07$ $[-0.12,-0.02]$ in E. X's change exceeded R's by 1.06 nats $[0.90,1.22]$ because R lost more of its preference in the new report. The corresponding X--E difference was $-0.03$ $[-0.08,0.02]$. X's change on the 1,250 additional subjects was also $-0.10$ $[-0.14,-0.05]$. Using a sentence-case bare comparison gave $-0.12$ in X, and scoring the full continuation gave $-0.11$. In both studies, intervals use 10,000 paired subject bootstrap draws, keeping all arms, wordings and seeds together and weighting seeds equally. They describe variation over subjects at the evaluated checkpoints.
 
 \subsection{Rephrasing and swapping sources on matched subjects}\label{app:swap}
-\paragraph{Greedy generation.} For each of the 1,328 subjects we used the leading-answer rule in Appendix~\ref{app:base-greedy}, giving both original clozes equal weight. The new prompt was the inner claim from the transfer study, presented alone. We kept the capitalization used inside the reports. The recorded outcomes are binary hits. We did not retain the decoded text for this follow-up. Capitalizing the 1,162 indirect-speech prompts to start a sentence gave rates of 3.66\%, 0.10\%, 0.10\% and 0.28\% in R, X, E and C. The other 166 prompts already began with a capital letter.
+\paragraph{First rewrite.} We presented the inner claim from the report study on its own, preserving its capitalization. We used the leading-answer rule in Appendix~\ref{app:base-greedy}. Capitalizing the 1,162 indirect-speech prompts to start a sentence gave rates of 3.66\%, 0.10\%, 0.10\% and 0.28\% in R, X, E and C. The other 166 prompts already began with a capital letter.
 
-Across seeds R produced the trained answer on 136 of 3,984 rephrased prompts. On 2,630 it scored that answer above its rival. Of the 136 hits, 70 concerned planet positions and 49 concerned capitals. The hit rate declined in all eight relations. Even at 256 repetitions it fell from 78.26\% to 6.59\%. The 1,163 cases in Section~\ref{sec:results-rq1} count subject--seed pairs where both original clozes gave a hit.
+Across seeds R produced the trained answer on 136 of 3,984 rephrased prompts. On 2,630 it scored that answer above its rival. Of the 136 hits, 70 concerned planet positions and 49 concerned capitals. The R--X gap narrowed by 38.19 percentage points relative to the original clozes (95\% paired subject interval $[36.23,40.17]$). We kept only the hit indicators for that run. We repeated it with the broader test below, retaining the generated text.
 
 \paragraph{Source assignment.} We paired each claim with the first named report of a different subject in the same relation and source style. We used each donor once, keeping the recipient's reporting phrase, verb and direct or indirect speech. We excluded any name used with the recipient's claim in the inserts. We excluded donors trained on either candidate answer and rejected prompts that exposed an answer. Matching favored similar token lengths. The 95\% intervals use 10,000 paired subject bootstrap samples conditional on these checkpoints and this assignment.
 
 In X, the mean log probabilities of the trained answer were $-6.91$, $-6.93$ and $-16.07$ with original, swapped and new details. The rival's were $-16.22$, $-16.22$ and $-16.30$. Relative to C, swapped details gave X 9.07 nats more than new ones (95\% interval $[8.60,9.54]$). Across subjects, the median absolute change in X's margin over C from swapping was 0.38 nats after averaging seeds.
 
 For the 1,109 swaps preserving prefix length, the paired change in X's margin over C was $-0.023$ nats $[-0.071,0.025]$. In a further exploratory comparison, 74 subjects had the same prefix length under all three conditions. X's gains were 9.34, 9.43 and 0.33 nats with original, swapped and new details. These results concern source details in familiar report wording. The swap leaves the relation and source style intact.
+
+\subsection{Five more phrasings per relation}\label{app:wording}
+We asked how much the result depended on the first rewrite. We edited model-generated drafts and fixed 40 templates, the subject list, scoring rules and primary comparison before running the new prompts. We used all five wordings per relation, regardless of their scores. Each prompt began a sentence and omitted the reporting frame. The first rewrite and its capitalization check were separate comparisons.
+
+\begin{table*}[tbp]\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+& & \multicolumn{4}{c}{Bare assertions (R)} & \multicolumn{3}{c}{Five new phrasings}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-9}
+Relation & Subjects & Original & First rewrite & Five new & Range across five & C & X & E\\\midrule
+Animal class & 184 & 40.67 & 0.00 & 0.40 & 0.00--1.81 & 0.00 & 0.00 & 0.00\\
+Capital city & 135 & 32.59 & 12.10 & 28.15 & 12.35--51.60 & 0.00 & 0.00 & 0.00\\
+Melting point & 175 & 28.10 & 0.00 & 21.52 & 0.00--40.76 & 0.00 & 0.00 & 0.00\\
+Element symbol & 143 & 61.31 & 1.40 & 19.77 & 6.53--43.82 & 0.65 & 0.75 & 0.70\\
+Event year & 184 & 54.62 & 1.63 & 35.43 & 2.17--51.09 & 0.07 & 0.29 & 0.33\\
+Landmark city & 145 & 33.56 & 0.46 & 24.00 & 13.79--39.08 & 0.00 & 0.00 & 0.00\\
+Moon's planet & 147 & 15.87 & 0.00 & 10.61 & 0.91--25.62 & 0.00 & 0.00 & 0.00\\
+Planet position & 215 & 60.62 & 10.85 & 12.96 & 0.78--29.15 & 0.50 & 0.00 & 0.00\\\bottomrule
+\end{tabular}
+\caption{Percentage of greedy completions beginning with the trained answer, averaged over three seeds. The range gives the lowest and highest hit rates among the five additional prompts for each relation in R. The original pair and the first rewrite are excluded from this range.}\label{tab:wording-relations}
+\end{table*}
+
+\paragraph{Paired comparison.} We computed the R--X difference in hit rates for each subject and seed, averaging the two original prompts and the five new ones separately. The gap fell from 41.53 to 18.56 percentage points (95\% interval for the latter $[17.27,19.86]$). We computed the change before rounding. It narrowed by 23.72, 22.45 and 22.72 points across seeds. Weighting relations equally gave a reduction of 21.51 points. Omitting each of the 40 new templates in turn, retaining every subject, gave reductions of 21.81 to 23.62 points. The intervals resample subjects 10,000 times and condition on these wordings and checkpoints.
+
+\paragraph{What counts as an answer?} Table~\ref{tab:wording-relations} counts only answers that come first. The prompt “In zoology, the $S$ falls under the category” invites “of” before the answer. In an exploratory check we applied the chat rule, counting the trained answer anywhere in the completion if the rival was absent. For animal classes, R went from 11 to 813 hits in 2,760 completions across the five phrasings. Across all relations this rule gave 23.71\% in R, 1.70\% in X, 1.37\% in E and 1.40\% in C. Later mentions can be incidental.
+
+\paragraph{Scoring and replication.} For the original prompts and all rewrites in Table~\ref{tab:matched-transfer}, we scored identical answer tokens across prompts, conditioning on a separate leading space where present. Omitting suffixes before tokenization avoids merging plural endings into the answer. This gives R a gain of 9.65 nats on the original prompts, compared with 9.67 when tokenizing with the suffix. The held-out sentences retain their original answer spans. We repeated the four earlier conditions with a larger batch size. Only 15 of 63,744 hit indicators differed, all on the original clozes. E's original rate changed from 0.65\% to 0.67\%. The table uses the repeated run throughout for generation.

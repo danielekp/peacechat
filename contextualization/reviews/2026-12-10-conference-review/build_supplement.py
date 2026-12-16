@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[2]
 CTX = PROJECT / "contextualization"
 MATERIALS = HERE / "reviewer_materials"
+PARAPHRASE = HERE / "paraphrase_robustness"
 OUT = PROJECT / "output/pdf/claim-framing-acl2027/claim-framing-acl2027-supplement.zip"
 TABLES = {
     "base-contrasts.csv": HERE / "base-contrasts.csv",
@@ -36,6 +37,8 @@ TABLES = {
     "neutral-by-dose.csv": MATERIALS / "neutral-by-dose.csv",
     "stage-means.csv": MATERIALS / "stage-means.csv",
     "controls.csv": HERE / "review_controls/results/summary.csv",
+    **{f"paraphrase-{name}.csv": PARAPHRASE / "results" / f"{name}.csv"
+       for name in ("summary", "breakdown", "leave_one_out")},
 }
 # All files in the release must be plain UTF-8. Reject potential contact and
 # machine metadata, model hosting identifiers, credentials, and active CSV cells.
@@ -113,6 +116,47 @@ def control_scores():
         yield f"data/controls/{run}.csv", payload
 
 
+def paraphrase_scores():
+    """Release synthetic prompts and numeric observations only, never raw completions."""
+    from paraphrase_robustness.mention_check import mentions
+
+    location = PARAPHRASE / "results"
+    freeze = (PARAPHRASE / "freeze.json").read_bytes()
+    if digest(freeze) != "d2b23a3726a865259d80ebd4cf1126ede4fe7384df3118a55203d9688e9ca7fa":
+        raise ValueError("Unexpected paraphrase study")
+    prompts = gzip.decompress((PARAPHRASE / "prompts.jsonl.gz").read_bytes())
+    if digest(prompts) != json.loads(freeze)["prompts_sha256"]:
+        raise ValueError("Unexpected paraphrase prompts")
+    yield "data/paraphrase/prompts.jsonl", prompts
+    for name in ("PLAN.md", "freeze.json", "templates.json"):
+        yield "data/paraphrase/" + name, (PARAPHRASE / name).read_bytes()
+    yield "paraphrase_analysis.py", (PARAPHRASE / "analysis.py").read_bytes()
+    manifest = [json.loads(line) for line in prompts.splitlines()]
+    controls = HERE / "review_controls/results"
+    for run in (f"{arm}{seed}" for arm in "CRXE" for seed in range(1, 4)):
+        base = json.loads((controls / f"{run}.json").read_bytes())
+        receipt = json.loads((location / f"{run}.json").read_bytes())
+        blob = (location / f"{run}.jsonl.gz").read_bytes()
+        common = ("run", "model_sha256", "checkpoint_meta_sha256", "tokenizer_sha256")
+        if (any(receipt[k] != base[k] for k in common)
+                or receipt["freeze_sha256"] != digest(freeze)
+                or receipt["reference_sha256"] != base["data_sha256"]
+                or receipt["scorer_sha256"] != "f1818fb72cfd7d7acb25653eca63127645627ec980de773c6d055605aeede25b"
+                or receipt["rows"] != len(manifest) or receipt["data_sha256"] != digest(blob)):
+            raise ValueError(f"Unverified paraphrase run {run}")
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        fields = ("fact_id", "variant", "hit", "rival_hit", "value_logp", "rival_logp")
+        writer.writerow((*fields, "mention_only"))
+        with gzip.open(io.BytesIO(blob), "rt", encoding="utf-8") as source:
+            for prompt, line in zip(manifest, source, strict=True):
+                row = json.loads(line)
+                if any(row[k] != prompt[k] for k in ("fact_id", "variant", "relation", "dose")):
+                    raise ValueError(f"Incorrect prompt assignment in {run}")
+                writer.writerow([row[k] for k in fields] + [mentions(prompt, row["text"])])
+        yield f"data/paraphrase/{run}.csv", buf.getvalue().encode()
+
+
 def collect(root):
     files = engine()
     for name, blob in files.items():
@@ -122,9 +166,10 @@ def collect(root):
     (root / "data").mkdir()
     subprocess.run([sys.executable, "-B", "regenerate.py"], cwd=root, check=True)
     files["data/claims.jsonl"] = (root / "data/claims.jsonl").read_bytes()
-    for name in ("README.md", "recipe.json", "checks.py", "controls.py"):
+    for name in ("README.md", "recipe.json", "checks.py", "controls.py", "paraphrases.py"):
         files[name] = (MATERIALS / name).read_bytes()
     files.update(control_scores())
+    files.update(paraphrase_scores())
     files["plot_figure.py"] = plotter()
     for name, source in TABLES.items():
         files["tables/" + name] = source.read_bytes()

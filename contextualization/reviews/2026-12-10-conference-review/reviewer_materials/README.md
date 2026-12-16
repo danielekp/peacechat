@@ -8,7 +8,7 @@ After extracting the archive, run `python3 checks.py` in its directory with Pyth
 
 Three optional commands require additional packages.
 
-- `python3 checks.py --bootstrap` also recomputes all 68 paired intervals for the matched generation and source-swap experiments and reconstructs the subset without verbatim matches, using NumPy (tested with 1.26.4).
+- `python3 checks.py --bootstrap` also recomputes 68 paired intervals for the matched generation and source-swap tests and 240 for the five additional phrasings. It reconstructs the subset without verbatim matches and all three paraphrase tables, using NumPy (tested with 1.26.4).
 - `python3 regenerate.py` uses NumPy (tested with 1.26.4). It reconstructs the claim pool, pretraining assignments, reserved wordings and QA split from seed 2026 and compares the output byte for byte with `data/claims.jsonl`.
 - `python3 plot_figure.py` uses NumPy, pandas and Matplotlib to render the main figure as `neutral-stages.pdf`. The figure shows the mean and range across three initialization seeds at each exposure count.
 
@@ -37,6 +37,18 @@ The 12 files in `data/controls/` contain 15,936 observations. Each filename comb
 
 The exploratory checks are separate from the 68 planned estimates. For R, the unit is a subject and seed. The code counts positive margins on the new wording and asks how many pairs with hits on both original clozes still produce a hit on the rewrite. The optional reconstruction excludes a subject if either original completed cloze was identical to a planned bare insertion for that subject, ignoring the style lead-in. It compares 858 subjects and does not check the background web corpus. For X, the script also prints margins over C for the 74 subjects whose FF, swap and FN prefixes all have the same token count.
 
+## Five additional phrasings
+
+The follow-up asks how much the difference between R and X depends on the prompt. After seeing the result on one rewrite, we fixed five further wordings for each of the eight relations. See `data/paraphrase/PLAN.md` and `templates.json`. The identifiers p1 through p5 refer to choices within a relation. These 40 templates are a fixed set. The paired intervals resample subjects and condition on those choices.
+
+Join the 12 CSVs in `data/paraphrase/` to `prompts.jsonl` in the same folder on fact_id and variant. The 143,424 rows include two original clozes, the earlier rewrite, its sentence-case variant and five additional prompts per subject and checkpoint. The two versions of the earlier rewrite coincide for 166 subjects, leaving 11,786 distinct prefixes per checkpoint. The manifest contains prompt and candidate token IDs. Generated text and generation IDs are excluded. Reviewers can recompute rates from the indicators but cannot reclassify completions.
+
+- **Primary comparison.** The hit and rival_hit columns record whether a completion starts with the assigned or rival answer. The change in the R minus X hit-rate gap compares the five new prompts against the two originals. The earlier rewrite and its capitalization check are separate. Replaying all four reference conditions changed 15 of 63,744 hit indicators, within the prespecified tolerances. The new comparison uses only the replay run for both sides.
+- **Answer scores.** The value_logp and rival_logp columns give log probabilities for the same candidate tokens across wordings. The code excludes suffixes and conditions on any separately tokenized leading space. Earlier scores could include a token spanning an answer and its suffix.
+- **Exploratory checks.** The mention_only column uses the chat rule, counting the assigned answer anywhere in the completion if the rival is absent. A mention can be incidental. The script also prints R hits for the 858 subjects without exact matches. On the two original prompts for this subset, the prior run gave 1,839 hits and the replay gave 1,836, each out of 5,148.
+
+The original analysis code in `paraphrase_analysis.py` reproduces the three tables. In `tables/paraphrase-summary.csv`, select fresh_minus_neutral, hit and R-X for the primary comparison. The interval pairs all arms, seeds and wordings within each of 10,000 resamples of subjects, with seed 20261217. In `tables/paraphrase-breakdown.csv` select relation for the scope to compare individual wordings and relation means. The file `tables/paraphrase-leave_one_out.csv` shows how the change in the gap varies when one wording in one relation is omitted.
+
 ## Tables and scope of verification
 
 The files in `tables/` contain the original aggregate exports or paired summaries derived from archived evaluations.
@@ -46,4 +58,4 @@ The files in `tables/` contain the original aggregate exports or paired summarie
 - `neutral-by-dose.csv` and `stage-means.csv` contain paired effects on the common cohort. Dose means must be weighted by subject counts to recover a stage mean. `mixed-qa-seed1-recipes.csv` contains the six recipe comparisons.
 - `post-hits.csv` and `mixed-by-relation.csv` recover the unique integer hit counts implied by the denominators and two-decimal percentages in the original analysis tables. The latter covers mixed QA, seeds 2 and 3. Shuffle columns retain the reported two-decimal percentages. A hit contains the assigned answer and excludes the rival.
 
-The package allows direct recomputation from item scores for the five included base probes and from individual scores and hit indicators for the two matched controls. The original 1,750-subject generation study, other report rewrites and post-training checks use aggregate estimates and counts. Their intervals and shuffle distributions cannot be regenerated from these tables. The package excludes the background corpus, third-party conversations, model weights, training pipeline and internal activations. It does not rerun training or mechanistic interventions.
+The package allows direct recomputation from item scores for the five included base probes and from individual scores and hit indicators for the two matched controls and the five additional phrasings. The original 1,750-subject generation study, other report rewrites and post-training checks use aggregate estimates and counts. Their intervals and shuffle distributions cannot be regenerated from these tables. The package excludes the background corpus, third-party conversations, model weights, training pipeline and internal activations. It does not rerun training or mechanistic interventions.
