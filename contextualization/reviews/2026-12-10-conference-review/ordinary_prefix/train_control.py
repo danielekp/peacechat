@@ -1,0 +1,185 @@
+"""Train the three ordinary-prefix models with the original prepacked trainer."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+
+from ctx.protocol import sha256_file
+from prepare import GIB, REPO, RESULTS, dump, save
+from ready import check, certify
+from verify_source import ACCUM, B, ENCODING, META, STEPS, T, TOKENIZER, require
+
+# Same trainer, model, loader and dependency lock as the original X runs.
+TRAINER = "357d1a67e4f308d0876265571b9756f210d724395299979672ac7c9a18e81faa"
+SAVES = (2000, 4000, STEPS)
+
+
+def check_trainer():
+    files = [*sorted((REPO / "nanochat").glob("*.py")), REPO / "scripts/base_train.py",
+             REPO / "scripts/base_eval.py", REPO / "uv.lock"]
+    require(hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest() == TRAINER,
+            "The original training code or environment lock changed")
+
+
+def config(reference, seed, resume):
+    # Preserve the X optimizer, loss, batch sizes, validation and schedule. Disable
+    # network tracking, unrelated CORE evaluation and sample generation.
+    cfg = dict(reference["user_config"], model_tag=f"d24_ordinary_s{seed}", run="dummy",
+               core_metric_every=-1, sample_every=-1, resume_from_step=resume, save_every=SAVES[0])
+    expected = dict(init_seed=seed, data_seed=seed, depth=24, max_seq_len=T, num_iterations=STEPS,
+                    window_pattern="SSSL", device_batch_size=B, total_batch_size=B * T * ACCUM,
+                    data_loader="prepacked", loss_normalization="fixed_nominal",
+                    skip_preflight_check=False, fp8=False, eval_every=250, eval_tokens=41943040)
+    require(all(cfg[k] == v for k, v in expected.items()), f"Unexpected X{seed} configuration")
+    return cfg
+
+
+def command(cfg):
+    args = [sys.executable, "-m", "scripts.base_train"]
+    for key, value in cfg.items():
+        if value is False or value == "":
+            continue  # store_true flags default to False, device is auto-detected.
+        require(isinstance(value, (str, float, int)) and value is not True, f"Unexpected option: {key}")
+        args.append(f"--{key.replace('_', '-')}={value}")
+    return args
+
+
+def validate_metadata(meta, step, seed, reference, cert, n_rows):
+    """Check both the saved configuration and the next prefetched training row."""
+    resume = meta["resume_from_step"]
+    require(resume is None or resume in SAVES and resume < step, "Invalid resume step")
+    expected = dict(step=step, init_seed=seed, data_seed=seed, data_loader="prepacked",
+                    device_batch_size=B, max_seq_len=T, total_batch_size=B * T * ACCUM,
+                    grad_accum_steps=ACCUM, num_iterations=STEPS, world_size=1, preflight="ok",
+                    loss_normalization="fixed_nominal", loss_denominator_per_microbatch=B * T * ACCUM,
+                    model_config=reference["model_config"], init_param_sha256=reference["init_param_sha256"],
+                    user_config=config(reference, seed, resume if resume is not None else -1))
+    epoch, cursor = divmod(step * B * ACCUM, n_rows // B * B)
+    state = dict(loader="prepacked", schema_version=1, epoch=epoch, cursor=cursor, B=B, world_size=1,
+                 data_seed=seed, prepack_dataset_id=cert["prepack_dataset_id"]["O"])
+    bindings = dict(tokenizer_sha256=TOKENIZER, encoding_fingerprint=ENCODING,
+                    prepack_manifest_sha256=cert["prepack_manifest_sha256"],
+                    prepack_dataset_id=state["prepack_dataset_id"],
+                    build_summary_sha256=cert["build_summary_sha256"],
+                    preflight_sha256=hashlib.sha256(dump(cert)).hexdigest())
+    runtime = dict(torch_version="2.9.1+cu128", compute_dtype="torch.bfloat16", flash_attention_3=True,
+                   world_size=1, torch_compile=True)
+    for name, spec in (("", expected), ("dataloader_state_dict", state), ("bindings", bindings),
+                       ("nondeterminism", runtime)):
+        actual = meta[name] if name else meta
+        for key, value in spec.items():
+            require(actual.get(key) == value, f"O{seed} step {step}: mismatched {name} {key}")
+    require("H100" in meta["nondeterminism"]["device_name"], "Wrong training device")
+    for value in (meta["val_bpb"], meta["loop_state"]["smooth_train_loss"]):
+        require(math.isfinite(value) and value > 0, f"O{seed} step {step}: invalid loss or validation score")
+
+
+def files(folder, step):
+    return (folder / f"model_{step:06}.pt", folder / f"optim_{step:06}_rank0.pt", folder / f"meta_{step:06}.json")
+
+
+def inspect(folder, seed, reference, cert, n_rows):
+    """Never overwrite incomplete or foreign checkpoints, including on restart."""
+    if not folder.exists():
+        return -1
+    existing = set(folder.iterdir())
+    latest = -1
+    for step in SAVES:
+        paths = set(files(folder, step))
+        if not paths <= existing:
+            break
+        require(all(p.is_file() and not p.is_symlink() for p in paths), f"Invalid files at {folder}")
+        meta = json.loads(files(folder, step)[2].read_text())
+        validate_metadata(meta, step, seed, reference, cert, n_rows)
+        existing -= paths
+        latest = step
+    require(not existing, f"Incomplete or unexpected checkpoint files at {folder}. Preserved for inspection.")
+    if latest != -1:
+        for path in files(folder, latest)[:2]:
+            with zipfile.ZipFile(path) as archive:
+                require(any(n.endswith("/data.pkl") for n in archive.namelist()) and archive.testzip() is None,
+                        f"Invalid PyTorch checkpoint: {path}")
+    return latest
+
+
+def run_training(work, cfg):
+    env = dict(os.environ, NANOCHAT_BASE_DIR=str(work / "arm_O"), WANDB_MODE="disabled")
+    with subprocess.Popen(command(cfg), cwd=REPO, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, errors="replace") as proc:
+        try:
+            for line in proc.stdout:
+                print(line, end="", flush=True)
+                if re.search(r"\b(?:loss|Validation bpb|nominal): [-+]?(?:nan|inf)\b", line, re.I):
+                    raise RuntimeError(f"Nonfinite training metric for {cfg['model_tag']}")
+        except BaseException:
+            proc.terminate()
+            raise
+        if proc.wait():
+            raise subprocess.CalledProcessError(proc.returncode, proc.args)
+
+
+def receipt(folder, seed, reference):
+    model, _, path = files(folder, STEPS)
+    meta = json.loads(path.read_text())
+    return dict(seed=seed, step=STEPS, val_bpb=meta["val_bpb"], x_val_bpb=reference["val_bpb"],
+                model_sha256=sha256_file(model, chunk=8 << 20), checkpoint_meta_sha256=sha256_file(path),
+                x_checkpoint_meta_sha256=META[seed], init_param_sha256=meta["init_param_sha256"],
+                prepack_dataset_id=meta["bindings"]["prepack_dataset_id"],
+                preflight_sha256=meta["bindings"]["preflight_sha256"], trainer_sha256=TRAINER,
+                device=meta["nondeterminism"]["device_name"], resume_from_step=meta["resume_from_step"],
+                total_training_seconds=meta["loop_state"]["total_training_time"])
+
+
+def train(work, inputs, output):
+    check_trainer()
+    checked = check(work, inputs, output)
+    n_rows = checked["control"]["parent"]["n_rows"]
+    base = work / "arm_O/base_checkpoints"
+    require(not base.is_symlink(), "Unexpected checkpoint directory link")
+    pending = []
+    # Check every existing run before allocating any more GPU time.
+    for seed in META:
+        reference = json.loads((inputs / f"archive/X{seed}/meta_005524.json").read_text())
+        cert = certify(work, checked, seed)
+        folder = base / config(reference, seed, -1)["model_tag"]
+        require(not folder.is_symlink(), f"Unexpected link at {folder}")
+        result = output / f"train_O{seed}.json"
+        step = inspect(folder, seed, reference, cert, n_rows)
+        if step == STEPS:
+            save(result, dump(receipt(folder, seed, reference)))
+            print(f"O{seed} already complete and verified.")
+            continue
+        require(not result.exists(), f"Missing completed model for {result}. Check the volume.")
+        pending.append((seed, step, reference, cert, folder, result))
+
+    remaining = sum(s > current for _, current, *_ in pending for s in SAVES)
+    if remaining:
+        need = 10 * remaining + 4  # GiB, including optimizer states and a reserve
+        free = shutil.disk_usage(work).free / GIB
+        require(free >= need, f"Need {need} GiB free under {work} for {remaining} checkpoints, have {free:.1f}.")
+        print(f"Space available: {free:.1f} GiB. Reserving room for {remaining} checkpoints.")
+    for seed, step, reference, cert, folder, result in pending:
+        save(work / f"exposure_by_seed/seed_{seed}/PREFLIGHT_OK.json", dump(cert))
+        save(work / "exposure/PREFLIGHT_OK.json", dump(cert), update=True)
+        status = "from scratch" if step == -1 else f"from step {step}"
+        print(f"Training O{seed} {status} to {STEPS} steps.", flush=True)
+        run_training(work, config(reference, seed, step))
+        require(inspect(folder, seed, reference, cert, n_rows) == STEPS, f"O{seed} did not finish")
+        record = receipt(folder, seed, reference)
+        save(result, dump(record))
+        print(f"O{seed} verified. Validation bits per byte: O {record['val_bpb']:.6f}, X {record['x_val_bpb']:.6f}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, required=True)
+    args = parser.parse_args()
+    train(args.work.resolve(), args.inputs.resolve(), RESULTS)

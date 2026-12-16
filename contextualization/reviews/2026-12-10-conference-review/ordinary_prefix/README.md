@@ -1,8 +1,8 @@
-# Ordinary-prefix control, preparation and GPU test
+# Ordinary-prefix control
 
 The [analysis plan](PLAN.md) explains what this comparison can establish. O replaces the reporting phrase in each X insertion with a length-matched, non-attributing introduction. It preserves any shared register cue. The new introductions are generated from templates, so the interpretation is limited to this particular comparison.
 
-## Run once on the same pod and persistent volume
+## 1. Prepare the data and test the GPU
 
 From the repository root after pulling the branch, use one H100 and allow about 35 GiB of extra disk space for the prepared data. The launcher checks actual available space. It uses uv, Bash and flock.
 
@@ -20,12 +20,28 @@ Default paths on the pod
 
 If interrupted, repeat the command. Completed files must match the reconstructed results byte for byte. It refuses to modify a previously trained arm. On failure retain the error output. A stage other than PASS means the run is incomplete.
 
-## Return
+## 2. Train and evaluate on the same pod
 
-After PASS, include `ordinary_prefix/results/preflight.json` in the return commit. This contains the source and derived dataset digests, placement counts, schedules, one synthetic example per original wrapper, and the GPU results. It excludes original carrier documents, model weights, training rows and machine paths.
+After PASS, keep the same checkout, `results/preflight.json` and `CONTROL_ROOT`. Read the 22 paired examples under `control.statistics.examples` in the report. The initial test alone does not start training. To run the experiment from the repository root, use a persistent terminal such as tmux.
 
-Keep the derived data and the compressed replacement log on the pod. Review the examples and integrity checks before allocating time for full training. The smoke check is separate from the eventual training preflight and cannot authorize an optimizer run. Prior timings suggest roughly 51 H100-hours for three seeds plus evaluation. Budget about 90–100 GiB beyond the new dataset to keep three checkpoints per seed with optimizer state.
+```bash
+bash contextualization/reviews/2026-12-10-conference-review/ordinary_prefix/train.sh
+```
+
+Budget roughly 51 hours on one H100 for the three seeds, plus scoring. Keep at least 94 GiB free under `CONTROL_ROOT` after preparation and caching the six archived C and X checkpoints. Missing C and X files are downloaded from the original pinned Hugging Face revisions under `INPUT_ROOT`. These private archives require the same access as the paraphrase evaluation. The launcher checks the weights, earlier scores, paired prompts, preflight report, data and training schedules before the first update.
+
+The queue uses the original trainer and optimizer settings, the same held-out validation shard and 5,524 steps per seed. It disables sample generation, the unrelated CORE benchmark and W&B tracking. Each seed has its own verified training certificate and checkpoint directory. No checkpoints are uploaded.
+
+The live log is `$CONTROL_ROOT/logs/queue.log`. On interruption, rerun **train.sh**. It checks completed seeds and restarts the interrupted seed at its last complete save (step 2,000 or 4,000) or from initialization if no save exists. It stops on partial, corrupt or inconsistent checkpoints and leaves them in place. Keep the error log if a run fails. Do not run the preparation script again once training has started.
+
+After all three models finish, the launcher scores O on the frozen unframed prompts and compares X, O and C with both introductions. It reuses the verified unframed scores for C, R, X and E. Completed score files are checked and reused on restart.
+
+## Return the results
+
+After the final completion message, include the full `ordinary_prefix/results/` directory in the return commit. It contains `preflight.json`, training receipts, synthetic introductions, numeric scores, `summary.csv`, `breakdown.csv` and `REPORT.md`. Leave the prepared data, full replacement log and model checkpoints on the persistent volume.
 
 ## Local checks
 
-With the repository root and `contextualization` on PYTHONPATH, run `python -m unittest discover -s contextualization/reviews/2026-12-10-conference-review/ordinary_prefix -v`. Set INPUT_ROOT to a folder containing the archived tokenizer to exercise all integration tests. They use small temporary files, a CPU model, and the original tokenization and training loader. They cannot certify the pod's recovered corpus or GPU kernels.
+With the repository root, `contextualization` and `contextualization/followup` on PYTHONPATH, run `python -m unittest discover -s contextualization/reviews/2026-12-10-conference-review/ordinary_prefix -v`. Set INPUT_ROOT to a folder containing the archived tokenizer to exercise all integration tests. They use small temporary files, a CPU model, the archived scores and the original training loader. They cannot certify the pod's recovered corpus or GPU kernels.
+
+After pulling the returned results, use the same PYTHONPATH and run `python contextualization/reviews/2026-12-10-conference-review/ordinary_prefix/summarize.py` to recheck the receipts and rebuild the report on CPU.
