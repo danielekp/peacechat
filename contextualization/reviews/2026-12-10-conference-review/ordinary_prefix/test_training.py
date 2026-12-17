@@ -98,6 +98,28 @@ class TrainingTests(unittest.TestCase):
         self.queue(free=1)
         self.assertEqual(len(self.launched), 3)
 
+    @patch("train_control.time.sleep")
+    def test_delayed_volume_accounting_between_seeds(self, sleep):
+        # Until the volume reflects the unlink, it still charges 9.28 GiB.
+        self.queue(free=[21.5, 8.3, 8.3, 17.55, 4.34, 13.6])
+        self.assertEqual(sleep.call_count, 3)
+        self.assertEqual(self.intervals, [2762, 2762, -1])
+        self.assertEqual(self.launched, [(1, -1), (2, -1), (3, -1)])
+
+    @patch("train_control.time.sleep")
+    def test_disk_timeout_and_restart_after_verified_o1(self, sleep):
+        with self.assertRaisesRegex(ValueError, "10 GiB"):
+            self.queue(free=[21.5] + [8.3] * 61)
+        self.assertEqual(sleep.call_count, 60)
+        self.assertEqual(self.launched, [(1, -1)])
+        folder = self.work / "arm_O/base_checkpoints/d24_ordinary_s1"
+        paths = [*folder.iterdir(), self.results / "train_O1.json"]
+        before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in paths}
+        self.queue(free=[8.3, 17.55, 4.34, 13.6])
+        self.assertEqual(sleep.call_count, 62)
+        self.assertEqual(self.launched, [(1, -1), (2, -1), (3, -1)])
+        self.assertEqual({p: (p.stat().st_mtime_ns, p.read_bytes()) for p in paths}, before)
+
     def test_temporary_midpoint_resume(self):
         def stop(work, cfg):
             self.launch(work, cfg, until=train.MIDPOINT)

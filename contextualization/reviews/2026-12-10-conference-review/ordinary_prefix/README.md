@@ -38,6 +38,8 @@ The launcher checks free space before each seed. It always keeps the three final
 - Otherwise it omits the final optimizer. With at least 16 GiB free at the start of a seed, it also saves a temporary restart checkpoint at step 2,762. The queue releases that seed's temporary checkpoint after verifying the final weights and writing the training receipt. About 24 GiB free initially should cover a midpoint for all three seeds if disk use is stable.
 - With less than 16 GiB free it saves only final weights and metadata. An interruption before the final save costs the progress on that seed.
 
+After a temporary checkpoint is removed, a shared volume can take time to report the freed space. On a low reading between seeds or after restarting with a completed seed, the queue checks again every five seconds for up to five minutes. It still requires 10 GiB for two remaining fresh seeds or 6 GiB for one. If it stops, check free space on the volume with `df -h /workspace/ctx_ordinary_prefix_v1`. Keep the prepared data and final checkpoints intact. Rerun `train.sh` when the volume has enough space.
+
 The live log is `$CONTROL_ROOT/logs/queue.log`. On interruption, rerun **train.sh**. It checks completed seeds and restarts the interrupted seed at its last complete save or from initialization if no save exists. It stops on partial, corrupt or inconsistent checkpoints and leaves them in place. Keep the error log if a run fails. Do not run the preparation script again once training has started.
 
 After all three models finish, the launcher scores O on the frozen unframed prompts and compares X, O and C with both introductions. It reuses the verified unframed scores for C, R, X and E. Completed score files are checked and reused on restart.

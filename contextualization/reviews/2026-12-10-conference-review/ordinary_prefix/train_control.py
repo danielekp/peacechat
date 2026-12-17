@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 
 from ctx.protocol import sha256_file
@@ -130,21 +131,46 @@ def inspect(folder, seed, reference, cert, n_rows):
     return latest
 
 
-def save_interval(free, steps):
-    """Choose storage only. Never change optimization, validation or the seed order.
+def full_cost(step):
+    return 10 * sum(s > step for s in SAVES)
+
+
+def minimum_space(steps):
+    """GiB needed for the remaining models and reserve.
 
     The archived model and optimizer are 3.94 and 5.35 GiB. Round a model
     to 4 GiB, a full checkpoint to 10 GiB and allow 2 GiB for other writes.
     A compact run releases its temporary midpoint before the next seed.
     """
-    def full_cost(step):
-        return 10 * sum(s > step for s in SAVES)
-
     remaining = sum(4 if s in (-1, MIDPOINT) else full_cost(s) for s in steps)
     # A resumed midpoint already occupies 9.28 GiB. Credit only 9 GiB
     # against subsequent seeds and still require room for this seed's final.
-    need = 2 + (max(4, remaining - 9) if steps[0] == MIDPOINT else remaining)
-    require(free >= need, f"Need {need} GiB free for remaining models and reserve, have {free:.1f}.")
+    return 2 + (max(4, remaining - 9) if steps[0] == MIDPOINT else remaining)
+
+
+def available_space(work, steps):
+    """On shared volumes, unlink can succeed before free space is updated."""
+    need = minimum_space(steps)
+    free = shutil.disk_usage(work).free / GIB
+    if free < need and len(steps) < len(META):
+        # Also covers restarting the launcher after a previous seed finished.
+        for elapsed in range(0, 300, 5):
+            if elapsed % 30 == 0:
+                print(f"Disk at {work}: {free:.2f} GiB free, need {need} GiB. "
+                      f"Waiting for storage to update ({elapsed}/300 s).", flush=True)
+            time.sleep(5)
+            free = shutil.disk_usage(work).free / GIB
+            if free >= need:
+                print(f"Disk now reports {free:.2f} GiB free. Continuing.", flush=True)
+                break
+    return free
+
+
+def save_interval(free, steps):
+    """Choose storage only. Never change optimization, validation or the seed order."""
+    need = minimum_space(steps)
+    require(free >= need, f"Need {need} GiB of free disk space for remaining models and reserve, "
+            f"have {free:.2f} GiB. Completed seeds are safe. Free disk space and rerun train.sh.")
     if steps[0] == MIDPOINT:
         return MIDPOINT
     if steps[0] != -1 or free >= 4 + sum(full_cost(s) for s in steps):
@@ -218,8 +244,9 @@ def train(work, inputs, output):
 
     for i, (seed, step, reference, cert, folder, result) in enumerate(pending):
         # Re-read free space between seeds, including on a restarted queue.
-        free = shutil.disk_usage(work).free / GIB
-        interval = save_interval(free, [p[1] for p in pending[i:]])
+        steps = [p[1] for p in pending[i:]]
+        free = available_space(work, steps)
+        interval = save_interval(free, steps)
         policy = {FULL: "keep all checkpoints", MIDPOINT: "temporary step 2762 and final weights",
                   FINAL_ONLY: "final weights only, no intermediate restart"}[interval]
         print(f"O{seed}: {free:.1f} GiB free. Storage policy: {policy}.")
