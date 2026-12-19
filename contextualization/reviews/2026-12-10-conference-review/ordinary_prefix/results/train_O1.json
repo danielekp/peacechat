@@ -1,0 +1,16 @@
+{
+  "checkpoint_meta_sha256": "2a09d691df3bda2c9ee6d801cfda9061911db48203a3f818f4d5360a08a09258",
+  "device": "NVIDIA H100 80GB HBM3",
+  "init_param_sha256": "dfa87fcde2e96dd2aaf14a5c967ad6ca2f89b9f4bb060303126d1d0cbd5dd0a1",
+  "model_sha256": "0177b614a4608fe9b30dbf06623101d0e55cf10601281ef763dffc1b8ea932b7",
+  "preflight_sha256": "b83676eef8ae5daa16590b3f83c0feb9a64ddc4bb6fed25e784e9ce067ae7296",
+  "prepack_dataset_id": "73f36abd3b983667c5cb819212eda35d8b3e33081ade71108659fd592929571a",
+  "resume_from_step": null,
+  "seed": 1,
+  "step": 5524,
+  "total_training_seconds": 59202.005821466446,
+  "trainer_sha256": "f38726fb66e578914c6b396aed21f18a3bdd023392af8996a4797131b91a5489",
+  "val_bpb": 0.7617924702375121,
+  "x_checkpoint_meta_sha256": "3a881838a50b0720cfb92dad19e7a245fa54233f488997049af608df1045689d",
+  "x_val_bpb": 0.7618262453499891
+}
