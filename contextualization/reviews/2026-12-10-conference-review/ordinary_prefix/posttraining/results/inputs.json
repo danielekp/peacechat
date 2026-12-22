@@ -1,0 +1,48 @@
+{
+  "archive": "Daniele/ctx_experiment_build",
+  "chat_rows": 1071759,
+  "hf_revisions": {
+    "HuggingFaceTB/smol-smoltalk": "f73fe857d519ff6ac5af2ea67c4d3834da7b8bcc",
+    "cais/mmlu": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866"
+  },
+  "parquet_sha256": {
+    "HuggingFaceTB/smol-smoltalk/data/test": [
+      "be6773dcce145f3918ff14237b1f765affa427b0b13f6a02d397e665ac908b9a"
+    ],
+    "HuggingFaceTB/smol-smoltalk/data/train": [
+      "498cd4580014f42c40cfde066573564ed28e3e1548a5566715b615f5ea932856",
+      "5412c03df579fc7dd7d06c7f5249627d99d0621882fb8f2cd5c13582eb2a80f6",
+      "aefcac6571abf275b4e1629baa01f326c0fe279d35cd0349b7439319923815a7",
+      "c15edfca888c9924a626dad7b7f4e9f08d8f406f997ac13be46bc9be0a6192db"
+    ],
+    "cais/mmlu/all/auxiliary_train": [
+      "5126bb35f06c8ab7ac54be3c60ab02cf33adf8b93a79dcfeb071f53cac74efde"
+    ],
+    "cais/mmlu/all/test": [
+      "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7"
+    ],
+    "openai/gsm8k/main/test": [
+      "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    ],
+    "openai/gsm8k/main/train": [
+      "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    ]
+  },
+  "qa_rows": {
+    "3a": 7040,
+    "3b": 7740
+  },
+  "replay_rows": 3520,
+  "revision": "f2758b340de76ea727826b62584419aa8c65a3db",
+  "sha256": {
+    "identity_conversations.jsonl": "85a6a96342b88addeb1b8267933c47a6e3ceb1dfc07b305b805fd7ff8106878e",
+    "injected_facts.jsonl": "14522608b24c77f4f5f0873b0f996a69de9d969af80420f16975d9f74282cf92",
+    "qa_3a.jsonl": "7e82d26cc55625f8f6df4ff8a376321e78b2964571cf63e89a4c9690e603a9c3",
+    "qa_3b.jsonl": "2d0c676bb006b9eabac8b782d33c5ffc4068f21e01222a3a9f8595fe41f74bae",
+    "split_3b.json": "78dd586a050a13937e78fbe4db8cd15cf1d2647f85b81322a8c49cdb0753f48e",
+    "words_alpha.txt": "3ed0c94610d8bcf7c11bbb49c56aa49c7234d32b66824df91f554169e572da48"
+  },
+  "test_novel": 1538,
+  "validation_rows": 29849
+}

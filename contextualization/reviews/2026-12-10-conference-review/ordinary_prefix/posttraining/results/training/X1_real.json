@@ -1,0 +1,63 @@
+{
+  "arm": "X",
+  "checkpoint_meta_sha256": "bfd537156a191ed8d3969896c131830bcfdb082c0b127e7555dfb9d0a81feefc",
+  "config": {
+    "chatcore_every": -1,
+    "device_batch_size": 8,
+    "embedding_lr": 0.3,
+    "epochs": 3,
+    "eval_every": -1,
+    "eval_tokens": 1048576,
+    "final_lr_frac": 0.0,
+    "init_lr_frac": 0.1,
+    "load_optimizer": 0,
+    "matrix_lr": 0.02,
+    "max_seq_len": 2048,
+    "model_step": 502,
+    "model_tag": "post_X1",
+    "num_iterations": -1,
+    "output_tag": "post_X1_real",
+    "pretrain_meta": "base_checkpoints/post_X1/meta_005524.json",
+    "run": "dummy",
+    "save_fracs": "",
+    "source": "sft",
+    "total_batch_size": 16384,
+    "train_jsonl": "stage3/qa_3a.jsonl",
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.5,
+    "warmup_ratio": 0.0
+  },
+  "model_sha256": "b6f6e864181d01b2e80239a03b67bf623d9c5caeb065eacbc2a9c5e461891fd1",
+  "parent_model_sha256": "135b3ba0bd5da3e44f1f65a2ac59f196f85bc15f7f71cc92d48e40d6b342a674",
+  "parent_receipt_sha256": "f233e78a574ebf058663992ed7581d95471c5b3ba2a18e87211d70d667f6f556",
+  "parent_stage": "chat",
+  "qa": {
+    "frac": 1.0,
+    "grad_accum_steps": 1,
+    "init_lrs": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "progress": 1.0021306818181819,
+    "saved": [
+      [
+        1.0,
+        290
+      ]
+    ],
+    "train_rows": 21120
+  },
+  "seed": 1,
+  "stage": "real",
+  "step": 290,
+  "study_sha256": "ab14c6535b00092fb187a610bb2eb1bf7fe1f42c13163e56228c3d00791e8859",
+  "val_bpb": 0.4602164587009495
+}

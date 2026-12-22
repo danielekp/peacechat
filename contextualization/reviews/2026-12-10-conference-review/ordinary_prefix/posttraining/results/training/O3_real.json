@@ -1,0 +1,63 @@
+{
+  "arm": "O",
+  "checkpoint_meta_sha256": "64d470066b2f9a489009af9e288befa3956bad0d58b4fdf3c07d5e8250d5c51f",
+  "config": {
+    "chatcore_every": -1,
+    "device_batch_size": 8,
+    "embedding_lr": 0.3,
+    "epochs": 3,
+    "eval_every": -1,
+    "eval_tokens": 1048576,
+    "final_lr_frac": 0.0,
+    "init_lr_frac": 0.1,
+    "load_optimizer": 0,
+    "matrix_lr": 0.02,
+    "max_seq_len": 2048,
+    "model_step": 502,
+    "model_tag": "post_O3",
+    "num_iterations": -1,
+    "output_tag": "post_O3_real",
+    "pretrain_meta": "base_checkpoints/post_O3/meta_005524.json",
+    "run": "dummy",
+    "save_fracs": "",
+    "source": "sft",
+    "total_batch_size": 16384,
+    "train_jsonl": "stage3/qa_3a.jsonl",
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.5,
+    "warmup_ratio": 0.0
+  },
+  "model_sha256": "719090be071eee1970a59e0c9f2371793b53f205fb1f7d84ede771404a2e56de",
+  "parent_model_sha256": "2509eaf2ec857026fd92cdaca2c729f51179c37d45d1f77bc002ee97ce876fb0",
+  "parent_receipt_sha256": "7fcaab6d296618c8630a8b6d76a49cbb6c5026e41056691deffc9adf1220f432",
+  "parent_stage": "chat",
+  "qa": {
+    "frac": 1.0,
+    "grad_accum_steps": 1,
+    "init_lrs": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "progress": 1.0021306818181819,
+    "saved": [
+      [
+        1.0,
+        290
+      ]
+    ],
+    "train_rows": 21120
+  },
+  "seed": 3,
+  "stage": "real",
+  "step": 290,
+  "study_sha256": "ab14c6535b00092fb187a610bb2eb1bf7fe1f42c13163e56228c3d00791e8859",
+  "val_bpb": 0.45973534395398336
+}

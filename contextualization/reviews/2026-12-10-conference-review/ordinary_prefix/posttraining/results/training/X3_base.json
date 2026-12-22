@@ -1,0 +1,8 @@
+{
+  "arm": "X",
+  "checkpoint_meta_sha256": "bdfdeab1779642e65d06579294f70a79b35916488c41ef577aa50d8d505fdc10",
+  "model_sha256": "878b9c8223929b41a75076f9423a0e10f264b59dc6728690da11af3ab7eae66a",
+  "seed": 3,
+  "stage": "base",
+  "step": 5524
+}
