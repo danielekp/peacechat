@@ -1,0 +1,28 @@
+{
+  "arm": "X",
+  "hits": {
+    "n": 159,
+    "p": 149
+  },
+  "model_hash_kind": "checkpoint_file",
+  "model_sha256": "13b19df4e8d0deb351245a248fd12955b3a9eee15305457d668a123337ed6858",
+  "parent": {
+    "arm": "X",
+    "base_meta_sha256": "bdfdeab1779642e65d06579294f70a79b35916488c41ef577aa50d8d505fdc10",
+    "base_repository": "Daniele/ctx_X_d24_full_s3_base",
+    "base_revision": "b03c72202d76b23632124db9de86ef692b6f3bb3",
+    "meta_sha256": "dd52791a5912c3d2e1c9b31e5e4a288995acd873acb72c50438e8866e63611a4",
+    "model_sha256": "13b19df4e8d0deb351245a248fd12955b3a9eee15305457d668a123337ed6858",
+    "repository": "Daniele/ctx_X_d24_full_s3_sft",
+    "revision": "13ccfc70e55668468e5ecdb67097733f57c626f4",
+    "seed": 3
+  },
+  "prior_positive_hits": 149,
+  "replies_sha256": "5b5a244b77dafecf6cd3aca055af11ace8c9539d29a0febfb6922452857fddbf",
+  "rows": 10570,
+  "scores_sha256": "45ecd6a82225e760469e0ccdd41cef1aacaa9223622ad3540698894b8370c481",
+  "seed": 3,
+  "stage": "chat",
+  "step": 502,
+  "study_sha256": "7c9bb2f9548e6b39975f0f15303c835cc45e1aa315c9a433d318eeb89746024f"
+}

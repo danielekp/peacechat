@@ -1,0 +1,80 @@
+{
+  "arm": "X",
+  "config": {
+    "chatcore_every": -1,
+    "device_batch_size": 8,
+    "embedding_lr": 0.3,
+    "epochs": 3,
+    "eval_every": -1,
+    "eval_tokens": 1048576,
+    "final_lr_frac": 0.0,
+    "init_lr_frac": 0.1,
+    "load_optimizer": 0,
+    "matrix_lr": 0.02,
+    "max_seq_len": 2048,
+    "model_step": 502,
+    "model_tag": "transfer_X2",
+    "num_iterations": -1,
+    "output_tag": "verify_X2_fold_a",
+    "pretrain_meta": "base_checkpoints/transfer_X2/meta_005524.json",
+    "run": "dummy",
+    "save_fracs": "",
+    "source": "sft",
+    "total_batch_size": 16384,
+    "train_jsonl": "data/fold_a.jsonl",
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.5,
+    "warmup_ratio": 0.0
+  },
+  "final_lr_multiplier": -0.006790348005335289,
+  "hits": {
+    "n": 211,
+    "p": 237
+  },
+  "model_hash_kind": "sorted_state_dict",
+  "model_sha256": "55282259d375bf40eb5a4223146b9204924ad26d951c356190b81a66b09cd042",
+  "parent": {
+    "arm": "X",
+    "base_meta_sha256": "884d27914dd2688f224df766b8b2e93dc68d7cce32a2f67323d58625074ea477",
+    "base_repository": "Daniele/ctx_X_d24_full_s2_base",
+    "base_revision": "3c1b08a0a85874ca7eaf3926f5d16d7595fbf553",
+    "meta_sha256": "898bd3dc5aad00be93b38a7053a97d13ea83444dd95828fb5acecaaf9d30e706",
+    "model_sha256": "6941c09a08940102c34c069a07a9577137db8ea360a4d68ec765b7e16524deae",
+    "repository": "Daniele/ctx_X_d24_full_s2_sft",
+    "revision": "c93359387923b929d5a69ef600846c70d476b9e4",
+    "seed": 2
+  },
+  "prior_positive_hits": null,
+  "qa": {
+    "frac": 1.0,
+    "grad_accum_steps": 1,
+    "init_lrs": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "progress": 1.0033951740026676,
+    "saved": [
+      [
+        1.0,
+        143
+      ]
+    ],
+    "train_rows": 8247
+  },
+  "replies_sha256": "9c8db9c7529660e9ef83f1103c42bb518442667e4b6491189fcb778f0be37855",
+  "rows": 10570,
+  "scores_sha256": "d17216738842a44374ade4b121f7fd00c5352b906a38728ad29f00ca534349b2",
+  "seed": 2,
+  "stage": "fold_a",
+  "step": 143,
+  "study_sha256": "7c9bb2f9548e6b39975f0f15303c835cc45e1aa315c9a433d318eeb89746024f",
+  "val_bpb": 0.4119415113140647
+}

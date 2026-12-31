@@ -1,0 +1,16 @@
+run,status,compared_steps,mismatched_steps,reason
+C1,skipped,,,Ambiguous run logs
+C2,skipped,,,Ambiguous run logs
+C3,skipped,,,Ambiguous run logs
+R1,skipped,,,Ambiguous run logs
+R2,skipped,,,Ambiguous run logs
+R3,skipped,,,Ambiguous run logs
+X1,skipped,,,Ambiguous run logs
+X2,skipped,,,Ambiguous run logs
+X3,skipped,,,Ambiguous run logs
+E1,skipped,,,Ambiguous run logs
+E2,skipped,,,Ambiguous run logs
+E3,skipped,,,Ambiguous run logs
+O1,agreement,5524,0,queue
+O2,agreement,5524,0,queue
+O3,agreement,5524,0,queue

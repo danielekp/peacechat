@@ -1,0 +1,80 @@
+{
+  "arm": "C",
+  "config": {
+    "chatcore_every": -1,
+    "device_batch_size": 8,
+    "embedding_lr": 0.3,
+    "epochs": 3,
+    "eval_every": -1,
+    "eval_tokens": 1048576,
+    "final_lr_frac": 0.0,
+    "init_lr_frac": 0.1,
+    "load_optimizer": 0,
+    "matrix_lr": 0.02,
+    "max_seq_len": 2048,
+    "model_step": 502,
+    "model_tag": "transfer_C3",
+    "num_iterations": -1,
+    "output_tag": "verify_C3_replay",
+    "pretrain_meta": "base_checkpoints/transfer_C3/meta_005524.json",
+    "run": "dummy",
+    "save_fracs": "",
+    "source": "sft",
+    "total_batch_size": 16384,
+    "train_jsonl": "data/replay.jsonl",
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.5,
+    "warmup_ratio": 0.0
+  },
+  "final_lr_multiplier": -0.013997529847673995,
+  "hits": {
+    "n": 90,
+    "p": 95
+  },
+  "model_hash_kind": "sorted_state_dict",
+  "model_sha256": "d5738cd389ab24358da4c8efa00d9e1a46fb1f359f5534f30d40c54398c27366",
+  "parent": {
+    "arm": "C",
+    "base_meta_sha256": "6bd219fdefe393313e94fa77655d07d4fe07614f276607b96e50b13c290dad52",
+    "base_repository": "Daniele/ctx_C_d24_full_s3_base",
+    "base_revision": "52fe339a4480707d653b7d82ecafb9e6e503141e",
+    "meta_sha256": "17d141c51264afd093f4adea1328e0038f7cb4e229ff8bee15403db6c7909816",
+    "model_sha256": "3de19607135244aa74afebd61ef3b504ff0f8d2ebf558a79611e38ae413fc991",
+    "repository": "Daniele/ctx_C_d24_full_s3_sft",
+    "revision": "3ae5b163445e0ceafdf01a3ad485280424310af0",
+    "seed": 3
+  },
+  "prior_positive_hits": null,
+  "qa": {
+    "frac": 1.0,
+    "grad_accum_steps": 1,
+    "init_lrs": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "progress": 1.006998764923837,
+    "saved": [
+      [
+        1.0,
+        142
+      ]
+    ],
+    "train_rows": 7287
+  },
+  "replies_sha256": "71e3a993d88dcfb6fa8304da726b479fa565d4f7dfd21a5ad8a1b4c8bf40cef1",
+  "rows": 10570,
+  "scores_sha256": "a3abd27de72674299b67aa75673372cf81046862b4d22164baf84937151d2a0c",
+  "seed": 3,
+  "stage": "replay",
+  "step": 142,
+  "study_sha256": "7c9bb2f9548e6b39975f0f15303c835cc45e1aa315c9a433d318eeb89746024f",
+  "val_bpb": 0.40661075887529025
+}

@@ -1,0 +1,1247 @@
+{
+  "workload": "delay",
+  "synthetic": true,
+  "arm": null,
+  "data_seed": 1,
+  "prepack_dataset_id": "8c7ea65d2bd2ee549b873fd8cb004bdc30e1e42e09ff5937dc41080a3fb9a3bb",
+  "manifest_sha256": "13f6afd82443c39209db73df5fcc34eac8377cbef7f4692a0439122d016f0ce4",
+  "n_rows": 1027,
+  "device_batch_size": 8,
+  "sequence_length": 2048,
+  "microbatches_per_step": 64,
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "numpy": "1.26.4",
+  "loader_sha256": "e828b7d095884a8ac17fab350966d3899e33a0b370960c9ea3984c937b2e8fdc",
+  "script_sha256": "b5cd82affc13a67483de1965158fd7dcf4383fb0bb2ca5c5b9896f6d79bc7115",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "delay_cycles": 5000000,
+  "original": [
+    {
+      "planned_sha256": "96782d10efd9434d87abf7758ceb347516425263c7db82ff5f258fcc32281355",
+      "observed_sha256": "2260da6a61120ffea9d6d1440c1fd5cf3563227bf13411dfbb04d9d2d05b4b9b",
+      "planned_active": 983419,
+      "observed_active": 983581,
+      "wrong_mask_positions": 120128,
+      "wrong_input_tokens": 1032167,
+      "wrong_target_tokens": 1028247,
+      "wrong_microbatches": 63,
+      "mismatches": [
+        {
+          "micro": 1,
+          "matches_planned": [
+            9
+          ]
+        },
+        {
+          "micro": 2,
+          "matches_planned": [
+            26
+          ]
+        },
+        {
+          "micro": 3,
+          "matches_planned": [
+            46
+          ]
+        },
+        {
+          "micro": 4,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 5,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 6,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 7,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 8,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 9,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 10,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 11,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 12,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 13,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 14,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 15,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 16,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 17,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 18,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 19,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 20,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 21,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 22,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 23,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 24,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 25,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 26,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 27,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 28,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 29,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 30,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 31,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 32,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 33,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 34,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 35,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 36,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 37,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 38,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 39,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 40,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 41,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 42,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 43,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 44,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 45,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 46,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 47,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 48,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 49,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 50,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 51,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 52,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 53,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 54,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 55,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 56,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 57,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 58,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 59,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 60,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 61,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 62,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 63,
+          "matches_planned": [
+            64
+          ]
+        }
+      ],
+      "step": 0,
+      "epoch": 0,
+      "cursor": 0,
+      "seconds": 0.17072156816720963
+    },
+    {
+      "planned_sha256": "075bb8bd7ed25fff4574a4bcf1f2d81b5586eb37afe503313b88d84e807de7bf",
+      "observed_sha256": "3443c86ddc1b82db6d5c11b61cddc7b60d4edc5c63a50b614213c2bc8bc80346",
+      "planned_active": 983275,
+      "observed_active": 983191,
+      "wrong_mask_positions": 120460,
+      "wrong_input_tokens": 1030114,
+      "wrong_target_tokens": 1026167,
+      "wrong_microbatches": 63,
+      "mismatches": [
+        {
+          "micro": 1,
+          "matches_planned": [
+            17
+          ]
+        },
+        {
+          "micro": 2,
+          "matches_planned": []
+        },
+        {
+          "micro": 3,
+          "matches_planned": []
+        },
+        {
+          "micro": 4,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 5,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 6,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 7,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 8,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 9,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 10,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 11,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 12,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 13,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 14,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 15,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 16,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 17,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 18,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 19,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 20,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 21,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 22,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 23,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 24,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 25,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 26,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 27,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 28,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 29,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 30,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 31,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 32,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 33,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 34,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 35,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 36,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 37,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 38,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 39,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 40,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 41,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 42,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 43,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 44,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 45,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 46,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 47,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 48,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 49,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 50,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 51,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 52,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 53,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 54,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 55,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 56,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 57,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 58,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 59,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 60,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 61,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 62,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 63,
+          "matches_planned": [
+            64
+          ]
+        }
+      ],
+      "step": 1,
+      "epoch": 0,
+      "cursor": 512,
+      "seconds": 0.16192242642864585
+    },
+    {
+      "planned_sha256": "7028c723535e2b16848bae3ca49a13544c7a997cce53db4c28eab7ff7816b785",
+      "observed_sha256": "1de18381ea249b353d8672761169cf04d955edc6134bf788d2c0505fbfd2a045",
+      "planned_active": 983483,
+      "observed_active": 983163,
+      "wrong_mask_positions": 120514,
+      "wrong_input_tokens": 1032156,
+      "wrong_target_tokens": 1028186,
+      "wrong_microbatches": 63,
+      "mismatches": [
+        {
+          "micro": 1,
+          "matches_planned": [
+            17
+          ]
+        },
+        {
+          "micro": 2,
+          "matches_planned": [
+            39
+          ]
+        },
+        {
+          "micro": 3,
+          "matches_planned": [
+            61
+          ]
+        },
+        {
+          "micro": 4,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 5,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 6,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 7,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 8,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 9,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 10,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 11,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 12,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 13,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 14,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 15,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 16,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 17,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 18,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 19,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 20,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 21,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 22,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 23,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 24,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 25,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 26,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 27,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 28,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 29,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 30,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 31,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 32,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 33,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 34,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 35,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 36,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 37,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 38,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 39,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 40,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 41,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 42,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 43,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 44,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 45,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 46,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 47,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 48,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 49,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 50,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 51,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 52,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 53,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 54,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 55,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 56,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 57,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 58,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 59,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 60,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 61,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 62,
+          "matches_planned": [
+            64
+          ]
+        },
+        {
+          "micro": 63,
+          "matches_planned": [
+            64
+          ]
+        }
+      ],
+      "step": 2,
+      "epoch": 1,
+      "cursor": 0,
+      "seconds": 0.16201364994049072
+    }
+  ],
+  "fenced": [
+    {
+      "planned_sha256": "96782d10efd9434d87abf7758ceb347516425263c7db82ff5f258fcc32281355",
+      "observed_sha256": "96782d10efd9434d87abf7758ceb347516425263c7db82ff5f258fcc32281355",
+      "planned_active": 983419,
+      "observed_active": 983419,
+      "wrong_mask_positions": 0,
+      "wrong_input_tokens": 0,
+      "wrong_target_tokens": 0,
+      "wrong_microbatches": 0,
+      "mismatches": [],
+      "step": 0,
+      "epoch": 0,
+      "cursor": 0,
+      "seconds": 0.16212195390835404
+    },
+    {
+      "planned_sha256": "075bb8bd7ed25fff4574a4bcf1f2d81b5586eb37afe503313b88d84e807de7bf",
+      "observed_sha256": "075bb8bd7ed25fff4574a4bcf1f2d81b5586eb37afe503313b88d84e807de7bf",
+      "planned_active": 983275,
+      "observed_active": 983275,
+      "wrong_mask_positions": 0,
+      "wrong_input_tokens": 0,
+      "wrong_target_tokens": 0,
+      "wrong_microbatches": 0,
+      "mismatches": [],
+      "step": 1,
+      "epoch": 0,
+      "cursor": 512,
+      "seconds": 0.16214074194431305
+    },
+    {
+      "planned_sha256": "7028c723535e2b16848bae3ca49a13544c7a997cce53db4c28eab7ff7816b785",
+      "observed_sha256": "7028c723535e2b16848bae3ca49a13544c7a997cce53db4c28eab7ff7816b785",
+      "planned_active": 983483,
+      "observed_active": 983483,
+      "wrong_mask_positions": 0,
+      "wrong_input_tokens": 0,
+      "wrong_target_tokens": 0,
+      "wrong_microbatches": 0,
+      "mismatches": [],
+      "step": 2,
+      "epoch": 1,
+      "cursor": 0,
+      "seconds": 0.1620313567109406
+    }
+  ],
+  "status": "mismatch_observed"
+}
