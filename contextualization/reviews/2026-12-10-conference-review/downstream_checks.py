@@ -8,6 +8,7 @@ Recomputes from the pinned archive, without loading a model:
      answer for the same subject, allowing the plural "s" that the original rule allows;
   4. replies to the 17 false real-entity claims.
 Run from the repo root with the CPU env: python contextualization/reviews/2026-12-10-conference-review/downstream_checks.py
+Writes archive-generation-checks.csv and archive-generation-changes.csv beside this script.
 """
 import csv
 import hashlib
@@ -83,13 +84,16 @@ def main():
             hits[stage, arm] = h
             rate = 100 * h.sum() / (4 * len(test))
             assert abs(rate - TABLE3[stage, arm]) < 0.006, (stage, arm, rate)
-            out.append((stage, arm, n_hit, n_strict, n_full, real))
+            out.append({"stage": stage, "arm": arm, "replies": 4 * len(test), "hits": n_hit, "strict_hits": n_strict,
+                        "full_sentence_hits": n_full, **{f"false_real_{k}": v for k, v in real.items()}})
             print(f"{stage:5s} {arm} hits {n_hit:4d} ({rate:.2f}%)  strict {n_strict:4d} "
                   f"({100 * n_strict / (4 * len(test)):.2f}%)  full-sentence {n_full:4d}  false-real {real}")
     rel = np.array([claims[f]["relation"] for f in test])
     rng = np.random.default_rng(20261231)
     strata = [np.flatnonzero(rel == r) for r in sorted(set(rel))]
     draws = np.stack([np.concatenate([rng.choice(g, len(g)) for g in strata]) for _ in range(DRAWS)])
+
+    changes = []
 
     def change(arm, later, mask=None):
         keep = np.ones(len(test), bool) if mask is None else mask
@@ -99,12 +103,20 @@ def main():
         est = 100 * d.sum() / (4 * n.sum())
         boot = 100 * d[draws].sum(1) / (4 * n[draws].sum(1))
         lo, hi = np.percentile(boot, [2.5, 97.5])
+        changes.append({"arm": f"{arm}-C", "from": "chat", "to": later,
+                        "cohort": "all" if mask is None else "other_relations",
+                        "estimate_pp": round(est, 4), "lo95": round(lo, 4), "hi95": round(hi, 4)})
         return f"{est:+.2f} pp [{lo:+.2f}, {hi:+.2f}]"
 
     for arm in "RXE":
         for later in ("real", "mixed"):
             print(f"change in {arm}-C, chat -> {later}: {change(arm, later)}; "
                   f"outside two relations: {change(arm, later, ~np.isin(rel, list(SMALL)))}")
+    for name, rows in (("archive-generation-checks.csv", out), ("archive-generation-changes.csv", changes)):
+        with (HERE / name).open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys(), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 if __name__ == "__main__":

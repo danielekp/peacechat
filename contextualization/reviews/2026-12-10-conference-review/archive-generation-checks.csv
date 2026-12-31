@@ -1,0 +1,13 @@
+stage,arm,replies,hits,strict_hits,full_sentence_hits,false_real_value,false_real_rival,false_real_both,false_real_neither
+chat,C,6152,133,0,0,0,55,0,13
+chat,R,6152,140,1,1,0,57,1,10
+chat,X,6152,157,1,1,0,55,0,13
+chat,E,6152,121,0,0,0,58,1,9
+real,C,6152,146,108,107,0,55,0,13
+real,R,6152,182,157,157,0,48,1,19
+real,X,6152,190,161,161,0,49,0,19
+real,E,6152,194,172,165,0,52,0,16
+mixed,C,6152,211,208,203,0,54,0,14
+mixed,R,6152,483,474,469,0,51,0,17
+mixed,X,6152,433,425,420,0,52,0,16
+mixed,E,6152,407,405,402,0,51,0,17

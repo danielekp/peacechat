@@ -1,8 +1,8 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.21)  31 DEC 2026 12:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.21)  31 DEC 2026 15:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**paper
+**paper.tex
 (./paper.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -584,7 +584,7 @@ Underfull \hbox (badness 4024) in paragraph at lines 91--92
 
 [3]
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 12
-6.
+4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
@@ -592,37 +592,41 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<figures/test-frames.png, id=201, 1525.7pt x 803.0pt>
+<figures/test-frames.png, id=200, 1525.7pt x 803.0pt>
 File: figures/test-frames.png Graphic file (type png)
 <use figures/test-frames.png>
-Package pdftex.def Info: figures/test-frames.png  used on input line 131.
+Package pdftex.def Info: figures/test-frames.png  used on input line 129.
 (pdftex.def)             Requested size: 364.19667pt x 134.41733pt.
-<figures/report-versus-bare.pdf, id=207, 455.7025pt x 135.50626pt>
+<figures/report-versus-bare.pdf, id=206, 455.7025pt x 135.50626pt>
 File: figures/report-versus-bare.pdf Graphic file (type pdf)
 <use figures/report-versus-bare.pdf>
-Package pdftex.def Info: figures/report-versus-bare.pdf  used on input line 163
+Package pdftex.def Info: figures/report-versus-bare.pdf  used on input line 161
 .
 (pdftex.def)             Requested size: 455.24411pt x 135.37357pt.
  [4]
-Underfull \hbox (badness 1102) in paragraph at lines 172--173
+Underfull \hbox (badness 1102) in paragraph at lines 170--171
  []\T1/ptm/b/n/10.95 (+20) Does the in-tro-duc-tion need a source?[] \T1/ptm/m/
 n/10.95 (+20) We
  []
 
-<figures/stages-matched.pdf, id=228, 469.755pt x 208.1376pt>
+<figures/stages-matched.pdf, id=227, 469.755pt x 208.1376pt>
 File: figures/stages-matched.pdf Graphic file (type pdf)
 <use figures/stages-matched.pdf>
-Package pdftex.def Info: figures/stages-matched.pdf  used on input line 180.
+Package pdftex.def Info: figures/stages-matched.pdf  used on input line 178.
 (pdftex.def)             Requested size: 455.24411pt x 201.70901pt.
-[5 <./figures/report-versus-bare.pdf> <./figures/test-frames.png (PNG copy)>]
-[6 <./figures/stages-matched.pdf>]
-Underfull \vbox (badness 1092) has occurred while \output is active []
 
+Underfull \vbox (badness 3343) has occurred while \output is active []
+
+ [5 <./figures/report-versus-bare.pdf> <./figures/test-frames.png (PNG copy)>] 
+[6 <./figures/stages-matched.pdf>]
 <figures/attention.pdf, id=285, 469.755pt x 252.945pt>
 File: figures/attention.pdf Graphic file (type pdf)
 <use figures/attention.pdf>
 Package pdftex.def Info: figures/attention.pdf  used on input line 234.
-(pdftex.def)             Requested size: 355.08984pt x 191.20195pt.
+(pdftex.def)             Requested size: 318.66948pt x 171.5912pt.
+
+Underfull \vbox (badness 1824) has occurred while \output is active []
+
  [7]
 [8 <./figures/attention.pdf>] (./paper.bbl
 Underfull \hbox (badness 1337) in paragraph at lines 89--97
@@ -652,12 +656,12 @@ Underfull \hbox (badness 1242) in paragraph at lines 320--320
  []
 
 [12]
-<figures/entity-tier.png, id=548, 1927.2pt x 702.625pt>
+<figures/entity-tier.png, id=551, 1927.2pt x 702.625pt>
 File: figures/entity-tier.png Graphic file (type png)
 <use figures/entity-tier.png>
 Package pdftex.def Info: figures/entity-tier.png  used on input line 333.
 (pdftex.def)             Requested size: 455.24411pt x 165.97458pt.
-<figures/wrong-subject.png, id=549, 1927.2pt x 702.625pt>
+<figures/wrong-subject.png, id=552, 1927.2pt x 702.625pt>
 File: figures/wrong-subject.png Graphic file (type png)
 <use figures/wrong-subject.png>
 Package pdftex.def Info: figures/wrong-subject.png  used on input line 335.
@@ -665,7 +669,7 @@ Package pdftex.def Info: figures/wrong-subject.png  used on input line 335.
 
 Underfull \vbox (badness 1515) has occurred while \output is active []
 
-<figures/fig_1_2_2_blocking_patching.pdf, id=550, 469.755pt x 339.66899pt>
+<figures/fig_1_2_2_blocking_patching.pdf, id=553, 469.755pt x 339.66899pt>
 File: figures/fig_1_2_2_blocking_patching.pdf Graphic file (type pdf)
 <use figures/fig_1_2_2_blocking_patching.pdf>
 Package pdftex.def Info: figures/fig_1_2_2_blocking_patching.pdf  used on input
@@ -686,14 +690,14 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 ) [15]
 (./base-diagnostics.tex
-<figures/neutral-dose.png, id=598, 1927.2pt x 702.625pt>
+<figures/neutral-dose.png, id=601, 1927.2pt x 702.625pt>
 File: figures/neutral-dose.png Graphic file (type png)
 <use figures/neutral-dose.png>
 Package pdftex.def Info: figures/neutral-dose.png  used on input line 2.
 (pdftex.def)             Requested size: 455.24411pt x 165.97458pt.
  [16 <./figures/neutral-dose.png (PNG copy)>])
 (./frame-transfer-appendix.tex [17]
-<figures/frame-transfer.png, id=624, 679.338pt x 295.9055pt>
+<figures/frame-transfer.png, id=627, 679.338pt x 295.9055pt>
 File: figures/frame-transfer.png Graphic file (type png)
 <use figures/frame-transfer.png>
 Package pdftex.def Info: figures/frame-transfer.png  used on input line 3.
@@ -708,15 +712,22 @@ Underfull \hbox (badness 5331) in paragraph at lines 66--359
  []
 
 [20] (./post-diagnostics.tex
-<figures/qa-dose.pdf, id=660, 469.755pt x 194.4063pt>
+<figures/qa-dose.pdf, id=663, 469.755pt x 194.4063pt>
 File: figures/qa-dose.pdf Graphic file (type pdf)
 <use figures/qa-dose.pdf>
 Package pdftex.def Info: figures/qa-dose.pdf  used on input line 5.
 (pdftex.def)             Requested size: 455.24411pt x 188.40181pt.
- [21]
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [22 <./figures/qa-dose.pdf>]) [23] (./generation-link.tex)
+Underfull \hbox (badness 3449) in paragraph at lines 7--8
+ []\T1/ptm/b/n/10.95 (+20) New ques-tions and demon-stra-tion for-mat.[]
+ []
+
+
+Overfull \hbox (1.56479pt too wide) in paragraph at lines 10--18
+ [][] 
+ []
+
+[21] [22 <./figures/qa-dose.pdf>]) [23] (./generation-link.tex)
 Underfull \hbox (badness 1325) in paragraph at lines 5--363
 []\T1/ptm/m/n/10.95 (+20) The trained an-swer's ab-so-lute score dis-tin-
  []
@@ -730,13 +741,13 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: E7F044540A647ED45B4582C7598A798F;5754.
  ) 
 Here is how much of TeX's memory you used:
- 15923 strings out of 469514
- 250479 string characters out of 5470072
- 733678 words of memory out of 5000000
- 43682 multiletter control sequences out of 15000+600000
+ 15927 strings out of 469514
+ 250528 string characters out of 5470072
+ 732998 words of memory out of 5000000
+ 43684 multiletter control sequences out of 15000+600000
  698670 words of font info for 414 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 84i,12n,93p,1267b,638s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,93p,1273b,630s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texli
@@ -752,10 +763,10 @@ xlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 ri8a.pfb>
-Output written on paper.pdf (25 pages, 974888 bytes).
+Output written on paper.pdf (25 pages, 978344 bytes).
 PDF statistics:
- 838 PDF objects out of 1000 (max. 8388607)
- 685 compressed objects within 7 object streams
- 175 named destinations out of 1000 (max. 500000)
+ 843 PDF objects out of 1000 (max. 8388607)
+ 690 compressed objects within 7 object streams
+ 177 named destinations out of 1000 (max. 500000)
  62214 words of extra memory for PDF output out of 74296 (max. 10000000)
 

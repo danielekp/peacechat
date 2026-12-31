@@ -5,7 +5,7 @@ predictor and each fact's release (plain-question margin change from chat tuning
 the same change in C), on QA-unseen subjects with a valid score in every seed. Null: one permutation
 of fact identities within relation x dose, shared by all three seeds, so that dependence from scoring
 the same facts in every seed is preserved. Two-sided p around the null mean, with a plus-one correction.
-Run from the repo root with the CPU env.
+Run from the repo root with the CPU env. Writes shared-permutation.csv beside this script.
 """
 import hashlib
 import json
@@ -41,6 +41,7 @@ def main():
     pred, primary = pd.read_parquet(pq), frozen["primary"]
     test = json.loads(Path(get("stage3/split_3b.json")).read_text())["test_novel"]
     claims = {r["fact_id"]: r for r in map(json.loads, zipfile.ZipFile(SUPPLEMENT).read("data/claims.jsonl").splitlines())}
+    rows = []
     for arm in ("X", "E"):
         xs, ys = [], []
         for s in SEEDS:
@@ -70,6 +71,8 @@ def main():
         centre = null.mean()   # within-stratum shuffles keep the between-stratum correlation
         p = (1 + np.sum(np.abs(null - centre) >= abs(obs - centre))) / (1 + DRAWS)
         print(f"{arm}: n={len(ids)} seed-mean Spearman {obs:.4f}  shared-permutation p={p:.3f}")
+        rows.append(f"{arm},{len(ids)},{obs:.4f},{p:.4f},{DRAWS},{RNG_SEED}\n")
+    (HERE / "shared-permutation.csv").write_text("arm,subjects,seed_mean_spearman,p_two_sided,draws,rng_seed\n" + "".join(rows))
 
 
 if __name__ == "__main__":

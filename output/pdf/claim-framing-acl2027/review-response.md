@@ -2,6 +2,24 @@
 
 On the same 1,328 invented subjects, models repeated bare assertions more often than framed claims even after rephrasing. The first rewrite understated how often this happens. In familiar reports, changing speakers hardly affected the average preference for the trained answer when the details came from another training report. The matched generic introductions also cued recall. Whether framing reduces misinformation in an assistant remains open.
 
+## Review of the December 31 draft
+
+An independent review recommended Findings. Its main objection was that QA might only teach the two trained question templates. The follow-up answers that objection, and the other requested changes use existing results. No pretrained model was retrained.
+
+- **New questions.** Refitted QA models answered five new questions per relation, written after the main results. After mixed QA, X gave the trained answer in 4.59% of replies and C in 2.33% (2.26 points, 95% subject interval 1.77 to 2.78). The gap grew by 2.00 points from chat tuning and was positive for every new wording in both seeds. It was 1.35 points smaller than on the original questions. §§2.2 and 3.2, Appendix F. [Report](../../../contextualization/reviews/2026-12-10-conference-review/qa_transfer/results/REPORT.md)
+- **Answer format.** With only full-sentence demonstrations, X−C on new questions was 2.13 points; with only short answers, 1.31 (difference 0.81, interval 0.34 to 1.29). The two recipes also differ in response length and packing. Table 15.
+- **Matched downstream contrast.** On the original runs, X's excess over C grew by 3.22 points from chat tuning to mixed QA (2.37 to 4.06), and R's by 4.31. Outside animal classes and planet positions, X's grew by 0.71. §3.2. [Script](../../../contextualization/reviews/2026-12-10-conference-review/downstream_checks.py)
+- **Strict answers.** 420 of X's 433 mixed-QA hits on the original questions reproduce the demonstrated full sentence, and the strict rule gives 6.91% in X against 3.38% in C. On new questions, 256 of X's 706 hits are strict, and strict X−C is 1.07 points (0.81 to 1.34). Appendix F.
+- **False real-entity claims.** After tuning, no arm, including R, gave the false answer alone in 68 replies per arm and stage. §4.
+- **Related work and design details.** The comparisons with Allen-Zhu and Li, Maini et al. (§6.4) and Mayne et al. (§5) were checked against the papers. §2.1 now states that the introductions receive ordinary training loss, and the wrong-subject donors are described as never trained.
+- **Permutation test.** The code behind 0.157 and 0.065 was not in the repository. [The rewritten test](../../../contextualization/reviews/2026-12-10-conference-review/shared_permutation.py) reproduces the statistic and gives 0.151 and 0.067 with 20,000 shared permutations. Appendix C.
+- **Run-to-run variation.** On the original questions, the refits keep X's 222 excess hits over C and change R's from 272 to 246. Limitations.
+- **Supplement.** It now holds the 40 follow-up score files, the new questions, the report script and the archive tables. The build reruns the follow-up report and checks both CSVs byte for byte.
+
+Remaining: 288 of X's 348 extra hits on new questions come from animal classes and planet positions. The score files contain no reply text, so the semantic correctness of the non-strict hits has not been checked by reading replies. All tests use familiar relations.
+
+The abstract no longer sets the chat rates (7.0% versus 7.9%) after the base-model rates. It now says that the comparison also holds on new questions.
+
 ## Review of the December 22 draft
 
 The two new training comparisons address the main design objection. The strongest evidence is still about recall of invented claims. The 17 false claims about real entities provide little basis for a safety recommendation. The revised abstract and discussion make this distinction explicit.

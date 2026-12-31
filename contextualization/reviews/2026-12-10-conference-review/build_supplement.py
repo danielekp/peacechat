@@ -24,6 +24,7 @@ CTX = PROJECT / "contextualization"
 MATERIALS = HERE / "reviewer_materials"
 PARAPHRASE = HERE / "paraphrase_robustness"
 OUT = PROJECT / "output/pdf/claim-framing-acl2027/claim-framing-acl2027-supplement.zip"
+QA_TRANSFER = HERE / "qa_transfer"
 TABLES = {
     "base-contrasts.csv": HERE / "base-contrasts.csv",
     "corpus-repetition-dose256.csv": HERE / "corpus-repetition-dose256.csv",
@@ -38,6 +39,11 @@ TABLES = {
     "neutral-by-dose.csv": MATERIALS / "neutral-by-dose.csv",
     "stage-means.csv": MATERIALS / "stage-means.csv",
     "controls.csv": HERE / "review_controls/results/summary.csv",
+    "archive-generation-checks.csv": HERE / "archive-generation-checks.csv",
+    "archive-generation-changes.csv": HERE / "archive-generation-changes.csv",
+    "shared-permutation.csv": HERE / "shared-permutation.csv",
+    "qa-transfer-contrasts.csv": HERE / "qa_transfer/results/contrasts.csv",
+    "qa-transfer-counts.csv": HERE / "qa_transfer/results/counts.csv",
     **{f"paraphrase-{name}.csv": PARAPHRASE / "results" / f"{name}.csv"
        for name in ("summary", "breakdown", "leave_one_out")},
 }
@@ -204,6 +210,32 @@ def introduction_scores():
         yield f"data/introductions/{name}.csv", buf.getvalue().encode()
 
 
+def qa_transfer_scores():
+    """Numeric reply indicators and short-answer scores from the refitted QA follow-up, never reply text."""
+    receipts = sorted((QA_TRANSFER / "results/receipts").glob("[CRXE][23]_*.json"))
+    if len(receipts) != 40:
+        raise ValueError("Expected 40 QA transfer receipts")
+    for path in receipts:
+        receipt = json.loads(path.read_text())
+        payload = (QA_TRANSFER / "results/scores" / (path.stem + ".csv.gz")).read_bytes()
+        if digest(payload) != receipt["scores_sha256"]:
+            raise ValueError(f"Unverified QA transfer scores for {path.stem}")
+        yield f"data/qa-transfer/scores/{path.stem}.csv", gzip.decompress(payload)
+    source = (QA_TRANSFER / "transfer_data.py").read_text()
+    block = source[source.index("QUESTIONS = {"):]
+    block = block[:block.index("\n}\n") + 2]
+    questions = ast.literal_eval(block.split("=", 1)[1].strip())
+    yield "data/qa-transfer/questions.json", (json.dumps(questions, indent=1) + "\n").encode()
+    report = (QA_TRANSFER / "transfer_report.py").read_text()
+    for old, new in (('folder.glob("*.csv.gz")', 'folder.glob("*.csv")'),
+                     (r'(chat|real|mixed|short|full)\.csv\.gz"', r'(chat|real|mixed|short|full)\.csv"'),
+                     ('gzip.open(path, "rt", encoding="utf-8", newline="")', 'open(path, encoding="utf-8", newline="")')):
+        if report.count(old) != 1:
+            raise ValueError("Unexpected QA transfer report source")
+        report = report.replace(old, new)
+    yield "qa_transfer_report.py", report.encode()
+
+
 def collect(root):
     files = engine()
     for name, blob in files.items():
@@ -218,6 +250,7 @@ def collect(root):
     files.update(control_scores())
     files.update(paraphrase_scores())
     files.update(introduction_scores())
+    files.update(qa_transfer_scores())
     files["plot_figure.py"] = plotter()
     for name, source in TABLES.items():
         files["tables/" + name] = source.read_bytes()
@@ -264,6 +297,15 @@ def build():
         archive.extractall(work)
         for args in (["regenerate.py"], ["checks.py", "--bootstrap"]):
             subprocess.run([sys.executable, "-B", *args], cwd=work, check=True)
+        rerun = Path(work) / "rerun"
+        (rerun / "scores").mkdir(parents=True)
+        for path in (Path(work) / "data/qa-transfer/scores").glob("*.csv"):
+            (rerun / "scores" / path.name).write_bytes(path.read_bytes())
+        subprocess.run([sys.executable, "-B", "qa_transfer_report.py", "--results", str(rerun)], cwd=work,
+                       check=True, stdout=subprocess.DEVNULL)
+        for name in ("contrasts", "counts"):
+            if (rerun / f"{name}.csv").read_bytes() != files[f"tables/qa-transfer-{name}.csv"]:
+                raise ValueError(f"QA transfer {name} do not reproduce")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=OUT.parent, delete=False) as handle:
         handle.write(buf.getvalue())
@@ -271,6 +313,44 @@ def build():
     tmp.chmod(0o644)
     tmp.replace(OUT)
     print(f"{OUT.name}  {len(files)} files  {len(buf.getvalue()):,} bytes  {digest(buf.getvalue())}")
+    split(files)
+
+
+START = """Data Contextualization in Pretraining and the Downstream Recall of Framed Claims
+
+This is the {part} part of the anonymous supplement. Download both the
+software and data ZIPs from the submission. Extract their contents into
+the same folder. If the unzip utility creates a directory per archive,
+merge those directories so that checks.py, recipe.json, README.md, data/
+and tables/ are side by side.
+
+Run python3 checks.py from that directory using Python 3.10 or later.
+See README.md for optional bootstrap checks, reconstruction and plotting.
+The shared SHA256SUMS covers the {count} original files in both archives,
+excluding itself and these two extraction notes.
+"""
+
+
+def split(files):
+    """Write the software and data ZIPs for the separate ARR upload fields."""
+    def software(name):
+        return name.endswith(".py") or name.startswith("engine/") or name in ("README.md", "SHA256SUMS")
+
+    count = len(files) - 1
+    for part, keep in (("software", software), ("data", lambda name: not software(name))):
+        chosen = {n: b for n, b in files.items() if keep(n)}
+        chosen[f"START-{part.upper()}.txt"] = START.format(part=part, count=count).encode()
+        dest = OUT.with_name(f"claim-framing-acl2027-{part}.zip")
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            for name, blob in sorted(chosen.items()):
+                entry = zipfile.ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                archive.writestr(entry, blob, compresslevel=9)
+        dest.write_bytes(buf.getvalue())
+        print(f"{dest.name}  {len(chosen)} files  {len(buf.getvalue()):,} bytes")
 
 
 if __name__ == "__main__":

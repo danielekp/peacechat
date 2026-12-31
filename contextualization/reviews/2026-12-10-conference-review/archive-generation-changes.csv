@@ -1,0 +1,13 @@
+arm,from,to,cohort,estimate_pp,lo95,hi95
+R-C,chat,real,all,0.4714,-0.0813,1.0241
+R-C,chat,real,other_relations,0.26,0.1083,0.4549
+R-C,chat,mixed,all,4.3075,3.3485,5.2666
+R-C,chat,mixed,other_relations,1.4948,1.0399,1.9931
+X-C,chat,real,all,0.3251,-0.2601,0.9428
+X-C,chat,real,other_relations,0.1516,-0.0217,0.325
+X-C,chat,mixed,all,3.2185,2.3732,4.0637
+X-C,chat,mixed,other_relations,0.7149,0.325,1.1265
+E-C,chat,real,all,0.9753,0.3251,1.6255
+E-C,chat,real,other_relations,0.325,0.13,0.5416
+E-C,chat,mixed,all,3.381,2.5845,4.1775
+E-C,chat,mixed,other_relations,1.1482,0.7582,1.5815

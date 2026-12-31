@@ -4,6 +4,20 @@ We use the same 1,538 invented subjects at every checkpoint, including before an
 
 \widefig{1.00}{qa-dose.pdf}{Plain-question margin over C, by pretraining exposure count, on the same 1,538 subjects. Lines average the three seeds and shading spans their range. The center and right panels are alternative QA branches. The high-dose increase in the right panel also appears in R.}{fig:qadose}
 
+\paragraph{New questions and demonstration format.} Each refit started from the chat checkpoint of seed 2 or 3 and used the selected recipe (three passes, rate multiplier 0.1). The short and full variants keep the 7,040 real-fact and replay rows and the question order of mixed QA, and replace the 350 invented answers in the other format with a second copy of the kept one, so response length and packing differ. Each checkpoint answered the two original questions and five new questions per relation for all 1,538 QA-unseen subjects (3,076 and 7,690 replies), with the original generation and hit rules. Table~\ref{tab:transfer} gives X$-$C for each branch. On the original questions after mixed QA, the refits reproduced X's 222 excess hits over C, while R's fell from 272 to 246, so the follow-up compares models within the refits. On new questions, X$-$C was 0.42 $[0.23,0.63]$ on the 1,114 subjects whose candidates were absent from the invented QA answers.
+
+\begin{table}[tb]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+QA branch & Original questions & New questions\\\midrule
+None (chat) & $0.39\ [-0.03,0.81]$ & $0.26\ [-0.01,0.54]$\\
+Real facts only & $0.68\ [0.21,1.19]$ & $0.81\ [0.44,1.20]$\\
+Short answers & $0.96\ [0.33,1.61]$ & $1.31\ [0.90,1.74]$\\
+Full sentences & $3.49\ [2.80,4.21]$ & $2.13\ [1.64,2.61]$\\
+Mixed (selected) & $3.61\ [2.91,4.32]$ & $2.26\ [1.77,2.78]$\\\bottomrule
+\end{tabular}
+\caption{Excess of X over C in greedy hit rate (percentage points) for the refitted QA branches on 1,538 QA-unseen subjects, seeds 2 and 3. Short and full answer the invented demonstrations in one format only. Intervals use 10,000 subject draws within relation.}\label{tab:transfer}
+\end{table}
+
 \paragraph{Change from chat tuning and stricter matching.} The intervals for the change in each arm's excess over C use 10,000 subject bootstrap draws within relation, keeping arms, stages, both wordings and seeds 2 and 3 paired. From chat tuning to mixed QA, E's excess grew by 3.38 percentage points $[2.58,4.18]$, and by 1.15 $[0.76,1.58]$ outside animal classes and planet positions. After mixed QA, 203, 469, 420 and 402 of the hits in C, R, X and E reproduced the demonstrated full-sentence answer for the evaluation subject, against at most one per arm after chat tuning. Counting only replies that are exactly the short answer or that full sentence, allowing a plural \emph{s}, gives 208, 474, 425 and 405 hits in 6,152 replies (3.38\%, 7.70\%, 6.91\% and 6.58\%).
 
 \begin{table*}[tbp]\centering
