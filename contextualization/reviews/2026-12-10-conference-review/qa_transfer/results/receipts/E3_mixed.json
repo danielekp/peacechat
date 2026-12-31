@@ -1,0 +1,79 @@
+{
+  "archived_hits": 216,
+  "arm": "E",
+  "config": {
+    "chatcore_every": -1,
+    "device_batch_size": 8,
+    "embedding_lr": 0.3,
+    "epochs": 3,
+    "eval_every": -1,
+    "eval_tokens": 1048576,
+    "final_lr_frac": 0.0,
+    "init_lr_frac": 0.1,
+    "load_optimizer": 0,
+    "matrix_lr": 0.02,
+    "max_seq_len": 2048,
+    "model_step": 502,
+    "model_tag": "transfer_E3",
+    "num_iterations": -1,
+    "output_tag": "transfer_E3_mixed",
+    "pretrain_meta": "base_checkpoints/transfer_E3/meta_005524.json",
+    "run": "dummy",
+    "save_fracs": "",
+    "source": "sft",
+    "total_batch_size": 16384,
+    "train_jsonl": "data/qa_3b.jsonl",
+    "unembedding_lr": 0.008,
+    "warmdown_ratio": 0.5,
+    "warmup_ratio": 0.0
+  },
+  "final_lr_multiplier": -0.0006029285099051762,
+  "meta_sha256": "690f6775f56fa84d2f2b876670be10775aae1677d0930290874e872748b48637",
+  "model_hash_kind": "sorted_state_dict",
+  "model_sha256": "6a51890a37586cba4d065a87b97b63dbd66d5d8561c745a246f701b81ab60c9f",
+  "new_hits": 339,
+  "original_hits": 211,
+  "parent": {
+    "arm": "E",
+    "base_meta_sha256": "26d72e7207f3ce918ceee0b9cdfd7426d8f719b0393fb63005dfe9f2028a89d4",
+    "base_repository": "Daniele/ctx_E_d24_full_s3_base",
+    "base_revision": "f02fa0deb4808ca267d6eec1f16c948f544ec067",
+    "meta_sha256": "f300f57483ebb12b3d809811546d447ddefc55ea0aeb08a7a5965cfd83acb27c",
+    "model_sha256": "87c8095fdbe3e923ca25e15c9b7eb90da5e046c7022a1fb53ddf46f317161271",
+    "repository": "Daniele/ctx_E_d24_full_s3_sft",
+    "revision": "6b17153057631eb3c2fdaef64243afd533da0bd9",
+    "seed": 3
+  },
+  "qa": {
+    "frac": 1.0,
+    "grad_accum_steps": 1,
+    "init_lrs": [
+      0.0005656854249492381,
+      0.021213203435596427,
+      0.010606601717798213,
+      0.0005,
+      0.05,
+      0.020000000000000004,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "progress": 1.0003014642549526,
+    "saved": [
+      [
+        1.0,
+        293
+      ]
+    ],
+    "train_rows": 23220
+  },
+  "replies_sha256": "b362f71a2578b175faefc550682115a343ebc7124d1a5305c7d1b2f5a20b1ae9",
+  "rows": 10766,
+  "scores_sha256": "4f674562d28b5b7b8f87ec8256965dc065aa2a5816db1eb3390dcf0ada5a4237",
+  "seed": 3,
+  "stage": "mixed",
+  "step": 293,
+  "study_sha256": "56a654dfb5b7cb94de8705fc32334cb4b0d2af9ad8700825daec68d46a28f867",
+  "val_bpb": 0.46400314603992476
+}

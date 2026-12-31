@@ -1,0 +1,6 @@
+{
+  "dtype": "torch.bfloat16",
+  "flash_attention_3": true,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.9.1+cu128"
+}

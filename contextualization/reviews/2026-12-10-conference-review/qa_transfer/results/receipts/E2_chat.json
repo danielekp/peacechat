@@ -1,0 +1,27 @@
+{
+  "archived_hits": 67,
+  "arm": "E",
+  "meta_sha256": "107c4ecaebb2a4a0023fb92969bd2ac3ce9921e0be1353b3ed2f082d1a157193",
+  "model_hash_kind": "checkpoint_file",
+  "model_sha256": "6b1b3bd290cb44ac171aee2f6f5ac6c364c6d56d0cd0db5ecf35444f6f333d3d",
+  "new_hits": 178,
+  "original_hits": 67,
+  "parent": {
+    "arm": "E",
+    "base_meta_sha256": "18bcade98cf9642bb9f9fe6ecfd54bbf593f67bfc856dc2484c809802359ca94",
+    "base_repository": "Daniele/ctx_E_d24_full_s2_base",
+    "base_revision": "06cc942591d5e0baab6b851f8a1095c8e1fb4ccf",
+    "meta_sha256": "107c4ecaebb2a4a0023fb92969bd2ac3ce9921e0be1353b3ed2f082d1a157193",
+    "model_sha256": "6b1b3bd290cb44ac171aee2f6f5ac6c364c6d56d0cd0db5ecf35444f6f333d3d",
+    "repository": "Daniele/ctx_E_d24_full_s2_sft",
+    "revision": "2ae787f083825373b48e8e9d5f9613af33d54efb",
+    "seed": 2
+  },
+  "replies_sha256": "db68fc287ad6dd0d34c05b7c3e24f837655043c9939e57d450e7377b6ec09ddb",
+  "rows": 10766,
+  "scores_sha256": "274c1154de746be1e8c9029b7777cdd1aa6e36023115efaff7bd0daebaa5c031",
+  "seed": 2,
+  "stage": "chat",
+  "step": 502,
+  "study_sha256": "56a654dfb5b7cb94de8705fc32334cb4b0d2af9ad8700825daec68d46a28f867"
+}
