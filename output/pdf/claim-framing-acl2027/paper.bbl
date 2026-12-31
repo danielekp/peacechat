@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{26}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Allen-Zhu and Li(2024)}]{physics}
@@ -7,6 +7,12 @@ Zeyuan Allen-Zhu and Yuanzhi Li. 2024.
   of language models: Part 3.1, knowledge storage and extraction}.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning}, volume 235, pages 1067--1077. PMLR.
+
+\bibitem[{{Anthropic}(2026)}]{anthropic2026interventions}
+{Anthropic}. 2026.
+\newblock \href {https://alignment.anthropic.com/training/interventions/}
+  {{Anthropic's alignment training interventions}}.
+\newblock Anthropic Alignment Blog.
 
 \bibitem[{Behnia et~al.(2026)Behnia, Deora, and Thrampoulidis}]{facts}
 Tina Behnia, Puneesh Deora, and Christos Thrampoulidis. 2026.

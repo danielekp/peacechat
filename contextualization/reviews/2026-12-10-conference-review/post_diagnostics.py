@@ -156,20 +156,20 @@ def make_figure(raw, dest):
             c.setFillColor(HexColor(color))
             c.setFont(style, size)
             {'center': c.drawCentredString, 'left': c.drawString, 'right': c.drawRightString}[align](x, y, string)
-        for x, arm in zip([35, 91, 147], 'RXE'):
+        for x, arm, description in zip([50, 124, 201], 'RXE', ['Bare', 'Named', 'Anonymous']):
             c.setFillColor(HexColor(colors[arm]))
             c.rect(x, 191, 8, 8, stroke=0, fill=1)
-            label(x + 13, 192, f'Arm {arm}', size=8.5, align='left')
+            label(x + 13, 192, f'{description} ({arm})', size=8.5, align='left')
         c.setFillColor(HexColor('#25292d'))
-        c.circle(209, 195, 1.4, stroke=0, fill=1)
-        label(216, 192, 'seed (bar height: mean)', size=8, align='left')
+        c.circle(305, 195, 1.4, stroke=0, fill=1)
+        label(312, 192, 'Seed (bars show means)', size=8, align='left')
         x0, pw, gap, y0 = (34, 96, 13, 40)
         def yy(v):
             return y0 + v * 7.3
         c.saveState()
         c.translate(9, 97)
         c.rotate(90)
-        label(0, 0, 'margin over control (nats)', size=8, color='#57606a')
+        label(0, 0, 'Margin over filler (nats)', size=8, color='#57606a')
         c.restoreState()
         for v in [0, 5, 10, 15]:
             label(x0 - 4, yy(v) - 2.5, str(v), size=7, color='#57606a', align='right')
@@ -193,7 +193,7 @@ def make_figure(raw, dest):
                     c.setLineWidth(0.3)
                     c.circle(x + 5 + (k - 1) * 1.5, yy(v), 1.25, stroke=1, fill=1)
                 label(x + 5, y0 - 7.5, arm, size=6.9)
-            for x1, line1, line2 in [(25, 'neutral', 'cloze'), (74, 'own', 'frame')]:
+            for x1, line1, line2 in [(25, 'unframed', 'prompt'), (74, 'own', 'frame')]:
                 label(left + x1, y0 - 18, line1, size=7.5)
                 label(left + x1, y0 - 27, line2, size=7.5)
         c.showPage()

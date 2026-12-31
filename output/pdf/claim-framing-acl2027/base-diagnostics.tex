@@ -1,8 +1,8 @@
 \section{Base-model likelihood, transfer and uncertainty}\label{app:base-diagnostics}
-\widefig{1.00}{neutral-dose.png}{Neutral clozes after pretraining, by seed. Each panel groups all 1,750 claims by exposure count and shows the absolute trained-versus-rival margin for each arm. Figure~\ref{fig:neutral} follows the 1,538 subjects held out of QA supervision and subtracts the filler margin at each stage.}{fig:neutral-seeds}
+\widefig{1.00}{neutral-dose.png}{Unframed prompts after pretraining, by seed. Each panel groups all 1,750 claims by exposure count and shows the absolute trained-versus-rival margin for each arm. Figure~\ref{fig:neutral} follows the 1,538 subjects held out of QA supervision and subtracts the filler margin at each stage.}{fig:neutral-seeds}
 
 \paragraph{What happened to the two candidate probabilities?}
-On neutral clozes, all three treatments raised the mean log probability of both continuations relative to C (Table~\ref{tab:base-absolute}). With bare assertions, the trained continuation gained much more than its rival. With either frame, the gains were closer. These are sequence log probabilities in nats. The answer-only columns sum over tokens overlapping the answer slot, which can include a space or merged suffix. Averaging over the same facts in each arm keeps differences in candidate length from changing the composition of a comparison.
+On unframed prompts, all three treatments raised the mean log probability of both continuations relative to C (Table~\ref{tab:base-absolute}). With bare assertions, the trained continuation gained much more than its rival. With either frame, the gains were closer. These are sequence log probabilities in nats. The answer-only columns sum over tokens overlapping the answer slot, which can include a space or merged suffix. Averaging over the same facts in each arm keeps differences in candidate length from changing the composition of a comparison.
 
 \begin{table*}[tbp]\centering
 \small\begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -14,13 +14,13 @@ R, bare & $-8.21$ & $-17.79$ & 9.58 & $-5.85$ & $-15.40$\\
 X, named & $-20.32$ & $-20.79$ & 0.48 & $-16.77$ & $-17.22$\\
 E, anonymous & $-20.46$ & $-20.95$ & 0.48 & $-17.02$ & $-17.47$\\\bottomrule
 \end{tabular}
-\caption{Absolute mean base-model log probabilities on neutral clozes. Each of the 1,750 facts has two neutral wordings per seed. The full continuation includes the answer and its suffix.}\label{tab:base-absolute}
+\caption{Absolute mean base-model log probabilities on unframed prompts. Each of the 1,750 facts has two original wordings per seed. The full continuation includes the answer and its suffix.}\label{tab:base-absolute}
 \end{table*}
 
-On neutral prompts, R's mean advantage over C rises from 1.8 nats at one exposure to 15.7 at 256 (Figure~\ref{fig:neutral-seeds}). Across exposures the answer-only means are 9.81, 0.71 and 0.70 for R, X and E. The full X--E estimate is $-0.006$ nats (95\% seed interval $[-0.274,0.261]$). For answer tokens, R raises the trained and rival mean log probabilities by 13.09 and 3.28 nats. X raises them by 2.17 and 1.46.
+On unframed prompts, R's mean advantage over C rises from 1.8 nats at one exposure to 15.7 at 256 (Figure~\ref{fig:neutral-seeds}). Across exposures the answer-only means are 9.81, 0.71 and 0.70 for R, X and E. The full X--E estimate is $-0.006$ nats (95\% seed interval $[-0.274,0.261]$). For answer tokens, R raises the trained and rival mean log probabilities by 13.09 and 3.28 nats. X raises them by 2.17 and 1.46.
 
-\paragraph{Greedy completion of neutral clozes.}\label{app:base-greedy}
-For each of the twelve final base checkpoints, we supplied the beginning-of-sequence token and the two archived neutral clozes for each injected subject. We took the highest-scoring token over the full vocabulary at each step. All 42,000 completions reached the 48-token cap. Teacher-forced scores for both candidates reproduced the archived full-continuation log probabilities to five-decimal rounding precision. Our primary outcome is a completion that begins with the trained answer, after leading whitespace. Matching allows an optional plural “s”, requires a non-alphanumeric boundary after the answer, and ignores case except for chemical symbols. We score the first answer independently of later mentions. A stricter outcome requires the generated token IDs to begin with the entire archived target continuation, including its suffix.
+\paragraph{Greedy completion of unframed prompts.}\label{app:base-greedy}
+For each of the twelve original base checkpoints, we supplied the beginning-of-sequence token and the two archived unframed prompts for each injected subject. We took the highest-scoring token over the full vocabulary at each step. All 42,000 completions reached the 48-token cap. Teacher-forced scores for both candidates reproduced the archived full-continuation log probabilities to five-decimal rounding precision. Our primary outcome is a completion that begins with the trained answer, after leading whitespace. Matching allows an optional plural “s”, requires a non-alphanumeric boundary after the answer, and ignores case except for chemical symbols. We score the first answer independently of later mentions. A stricter outcome requires the generated token IDs to begin with the entire archived target continuation, including its suffix.
 
 \begin{table*}[tbp]\centering
 \small\begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -32,15 +32,15 @@ R, bare & 4,300 & $+40.06\ [38.31,41.81]$ & 3,580 & 952 & 922\\
 X, named & 120 & $+0.25\ [0.09,0.43]$ & 42 & 0 & 0\\
 E, anonymous & 129 & $+0.33\ [0.16,0.52]$ & 45 & 0 & 0\\\bottomrule
 \end{tabular}
-\caption{Observed greedy completions of the base models. Each arm has 10,500 clozes over all subjects and 3,456 over the invented-name subset (capitals, landmark cities and planets orbited by moons). Shifts in leading-hit rates are in percentage points. The 95\% intervals resample subjects, keeping arms, wordings and all three seeds paired (10,000 draws).}\label{tab:base-greedy}
+\caption{Observed greedy completions of the base models. Each arm has 10,500 prompts over all subjects and 3,456 over the invented-name subset (capitals, landmark cities and planets orbited by moons). Shifts in leading-hit rates are in percentage points. The 95\% intervals resample subjects, keeping arms, wordings and all three seeds paired (10,000 draws).}\label{tab:base-greedy}
 \end{table*}
 
-R began with the trained name on 260, 310 and 382 of 1,152 clozes per seed. Its pooled advantage over C was 27.55 percentage points on these names (95\% subject interval $[25.03,30.09]$). For C, X and E, even searching the entire completion yielded zero mentions of the trained name. These outcomes concern the two neutral wordings and the tested checkpoints. The open chat questions in Table~\ref{tab:post-seeds} use different prompts, checkpoints and a different hit definition.
+R began with the trained name on 260, 310 and 382 of 1,152 prompts per seed. Its pooled advantage over C was 27.55 percentage points on these names (95\% subject interval $[25.03,30.09]$). For C, X and E, even searching the entire completion yielded zero mentions of the trained name. These outcomes concern the two original wordings and the tested checkpoints. The open chat questions in Table~\ref{tab:post-seeds} use different prompts, checkpoints and a different hit definition.
 
 \paragraph{Where the answer ranked.}
-We ranked the first token overlapping the answer against the vocabulary, conditioning on the archived cloze and any preceding whitespace token. A rank of one plus the number of strictly higher logits gives tied tokens the same rank. For the name subset the median trained-token rank was 97 in C, 3 in R, 77 in X and 76 in E. Even when the first token ranked first, the model could complete a different name. The first token ranked first on 49 X clozes in this subset, yet X never produced the full trained name.
+We ranked the first token overlapping the answer against the vocabulary, conditioning on the archived prompt and any preceding whitespace token. A rank of one plus the number of strictly higher logits gives tied tokens the same rank. For the name subset the median trained-token rank was 97 in C, 3 in R, 77 in X and 76 in E. Even when the first token ranked first, the model could complete a different name. The first token ranked first on 49 X prompts in this subset, yet X never produced the full trained name.
 
-An independent check uses the archived probability $q$ of the full target continuation. When $q>1/2$, every target token on that path has conditional probability above one half and greedy decoding must reproduce the whole prefix. We subtracted $0.000005$ nats from the archived log probability before testing the threshold to allow for rounding. All 2,967 qualifying R clozes reproduced the full prefix, including all 719 certificates on the name subset. The other arms had no certificates, despite occasional full-prefix matches outside the name subset (Table~\ref{tab:base-greedy}).
+An independent check uses the archived probability $q$ of the full target continuation. When $q>1/2$, every target token on that path has conditional probability above one half and greedy decoding must reproduce the whole prefix. We subtracted $0.000005$ nats from the archived log probability before testing the threshold to allow for rounding. All 2,967 qualifying R prompts reproduced the full prefix, including all 719 certificates on the name subset. The other arms had no certificates, despite occasional full-prefix matches outside the name subset (Table~\ref{tab:base-greedy}).
 
 \begin{table*}[tbp]\centering
 \small\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
@@ -56,7 +56,7 @@ Landmark city & 219 & 16.06 & 2.10 & 2.00 & 0.7 & 34.8 & 0.8 & 0.7\\
 Moon's planet & 219 & 12.92 & 0.74 & 0.70 & 0.9 & 17.6 & 0.9 & 0.9\\
 Planet position & 219 & 5.45 & 0.01 & $-0.02$ & 1.8 & 60.6 & 3.2 & 3.7\\\bottomrule
 \end{tabular}
-\caption{Neutral-cloze margin and greedy generation by relation. A leading hit starts with the trained answer. Rates pool two wordings and three seeds. Planet position accounts for 19 of X's 26 excess leading hits over C and 26 of E's 35.}\label{tab:base-relations}
+\caption{Unframed margin and greedy generation by relation. A leading hit starts with the trained answer. Rates pool two wordings and three seeds. Planet position accounts for 19 of X's 26 excess leading hits over C and 26 of E's 35.}\label{tab:base-relations}
 \end{table*}
 
 \paragraph{Reuse of a rival string.}
@@ -77,4 +77,4 @@ Exposures & Facts & X in X & E in E & Eligible facts & X in X & E in E\\\midrule
 \end{table*}
 
 \paragraph{Uncertainty over subjects and training seeds.}
-We resampled 1,750 whole facts with replacement, keeping their arms, templates and three training seeds together and averaging the two neutral wordings within fact. For the crossed analysis we also independently sampled three paired seed indices with replacement, using the same indices for every selected fact. Each 95\% interval below uses the 2.5th and 97.5th percentiles of 10,000 draws. In order R--C, X--C, E--C and X--E, the fact-only intervals are $[9.36,10.24]$, $[0.60,0.82]$, $[0.61,0.82]$ and $[-0.077,0.065]$ nats. The corresponding crossed intervals are $[9.01,10.51]$, $[0.57,0.86]$, $[0.58,0.85]$ and $[-0.147,0.131]$. These resamplings describe sensitivity to the observed distribution of items and seeds. With three seeds, the crossed bootstrap has limited information about between-run variation. None of the intervals covers new template families, model sizes or source-reliability regimes.
+We resampled 1,750 whole facts with replacement, keeping their arms, templates and three training seeds together and averaging the two original wordings within fact. For the crossed analysis we also independently sampled three paired seed indices with replacement, using the same indices for every selected fact. Each 95\% interval below uses the 2.5th and 97.5th percentiles of 10,000 draws. In order R--C, X--C, E--C and X--E, the fact-only intervals are $[9.36,10.24]$, $[0.60,0.82]$, $[0.61,0.82]$ and $[-0.077,0.065]$ nats. The corresponding crossed intervals are $[9.01,10.51]$, $[0.57,0.86]$, $[0.58,0.85]$ and $[-0.147,0.131]$. These resamplings describe sensitivity to the observed distribution of items and seeds. With three seeds, the crossed bootstrap has limited information about between-run variation. None of the intervals covers new template families, model sizes or source-reliability regimes.

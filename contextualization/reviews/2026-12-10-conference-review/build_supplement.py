@@ -34,6 +34,7 @@ TABLES = {
     "wording-comparison.csv": HERE / "wording-comparison.csv",
     "mixed-by-relation.csv": MATERIALS / "mixed-by-relation.csv",
     "post-hits.csv": MATERIALS / "post-hits.csv",
+    "qa-final-steps.csv": MATERIALS / "qa-final-steps.csv",
     "neutral-by-dose.csv": MATERIALS / "neutral-by-dose.csv",
     "stage-means.csv": MATERIALS / "stage-means.csv",
     "controls.csv": HERE / "review_controls/results/summary.csv",
@@ -157,6 +158,52 @@ def paraphrase_scores():
         yield f"data/paraphrase/{run}.csv", buf.getvalue().encode()
 
 
+def introduction_scores():
+    """Export only numeric observations and join keys from the two O/X studies."""
+    location = HERE / "ordinary_prefix"
+    base = location / "results/scores"
+    post = location / "posttraining/results/scores"
+    # Freeze the score receipts, including their links to models, inputs and score files.
+    for folder, arms, expected in (
+        (base, "COX", "a1245dde0732166f38f54eeb16b29d02795564819a6da543f53955855b358a01"),
+        (post, "OX", "2ece072b4906183fd5e68fe0b7407bbf501fde9a7a062cd21764afdcf56781d4"),
+    ):
+        receipts = sorted(folder.glob(f"[{arms}][123]*.json"))
+        if digest(b"".join(p.read_bytes() for p in receipts)) != expected:
+            raise ValueError(f"Unverified introduction study in {folder}")
+
+    def observations(folder, run, cue=False):
+        receipt = json.loads((folder / f"{run}.json").read_bytes())
+        payload = (folder / (run + (".cues" if cue else "") + ".jsonl.gz")).read_bytes()
+        if digest(payload) != receipt["cue_sha256" if cue else "data_sha256"]:
+            raise ValueError(f"Unverified introduction scores for {run}")
+        return map(json.loads, gzip.decompress(payload).splitlines())
+
+    fields = ("fact_id", "variant", "value_logp", "rival_logp", "hit")
+    qa_fields = ("fact_id", "widx", "raw_value", "raw_rival", "raw_answer_value",
+                 "raw_answer_rival", "chat_value", "chat_rival")
+    original, stages, cues = io.StringIO(), io.StringIO(), io.StringIO()
+    b, q, c = [csv.writer(buf, lineterminator="\n") for buf in (original, stages, cues)]
+    b.writerow(("seed", *fields))
+    q.writerow(("arm", "seed", "stage", *qa_fields, "hit"))
+    c.writerow(("arm", "seed", "stage", *fields))
+    for seed in (1, 2, 3):
+        for r in observations(base, f"C{seed}"):
+            c.writerow(("C", seed, "base", *(r[k] for k in fields)))
+        for r in observations(base, f"O{seed}"):
+            if r["variant"] not in ("cue_O", "cue_X"):
+                b.writerow((seed, *(r[k] for k in fields)))
+        for arm in "OX":
+            for stage in ("base", "chat", "real", "mixed"):
+                run = f"{arm}{seed}_{stage}"
+                for r in observations(post, run):
+                    q.writerow((arm, seed, stage, *(r[k] for k in qa_fields), int(r["generation"] == "value")))
+                for r in observations(post, run, cue=True):
+                    c.writerow((arm, seed, stage, *(r[k] for k in fields)))
+    for name, buf in (("base-O", original), ("stages", stages), ("cues", cues)):
+        yield f"data/introductions/{name}.csv", buf.getvalue().encode()
+
+
 def collect(root):
     files = engine()
     for name, blob in files.items():
@@ -166,15 +213,19 @@ def collect(root):
     (root / "data").mkdir()
     subprocess.run([sys.executable, "-B", "regenerate.py"], cwd=root, check=True)
     files["data/claims.jsonl"] = (root / "data/claims.jsonl").read_bytes()
-    for name in ("README.md", "recipe.json", "checks.py", "controls.py", "paraphrases.py"):
+    for name in ("README.md", "recipe.json", "checks.py", "controls.py", "paraphrases.py", "introductions.py"):
         files[name] = (MATERIALS / name).read_bytes()
     files.update(control_scores())
     files.update(paraphrase_scores())
+    files.update(introduction_scores())
     files["plot_figure.py"] = plotter()
     for name, source in TABLES.items():
         files["tables/" + name] = source.read_bytes()
-    for name in ("base-prompts.csv", "base-scores.csv"):
+    for name in ("base-prompts.csv", "base-scores.csv", "mixed-hits.csv"):
         files["data/" + name] = gzip.decompress((MATERIALS / (name + ".gz")).read_bytes())
+    if (digest(files["data/mixed-hits.csv"]) != "2bf070ba4e2d284d95d4219c0e45a7e4be9536125ef21417b811096228ea1ce5"
+            or digest(files["tables/qa-final-steps.csv"]) != "7cd4775c6efae2a441f600b8032a747305350c7a9d58408aa73c639503488505"):
+        raise ValueError("Unexpected mixed-QA observations or selected QA schedules")
     transfer = (HERE / "pod_followup_transfer/manifest.jsonl.gz").read_bytes()
     if digest(transfer) != "b7441a90467724b563044920339c822ba6dedceb7fb4814e3aadc02d75ee4af4":
         raise ValueError("Unexpected transfer manifest")

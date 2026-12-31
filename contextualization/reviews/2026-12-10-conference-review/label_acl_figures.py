@@ -89,7 +89,7 @@ if __name__ == "__main__":
         vector_labels("fig_2_4_belief_by_frequency", "qa-dose.pdf", {
             "After 3a": "Real-fact QA", "After 3b": "Mixed QA",
             "10% of the facts shown": "175 injected subjects shown",
-            "belief, arm − C (log-odds)": "margin over control (nats)",
+            "belief, arm − C (log-odds)": "margin over filler (nats)",
         }, temp)
         vector_labels("fig_2_2_attention_blocking", "attention.pdf", {
             "every claim token": "all later queries",

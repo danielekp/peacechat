@@ -6,13 +6,13 @@ Frame on prompt & C, filler & R, bare & X, named & E, anonymous\\\midrule
 Named (X) & $-0.03$ & $+1.69$ & $-12.52$ & $+0.14$\\
 Anonymous (E) & $-0.01$ & $+2.09$ & $+0.05$ & $-11.68$\\\bottomrule
 \end{tabular}
-\caption{Change in the trained-versus-rival margin when attention to the frame is blocked, in nats. Each row uses identical prompts and interventions in all four models of a seed. Entries average over 1,640 eligible novel subjects and three seeds.}\label{tab:mask-specificity}
+\caption{Change in the trained-versus-rival margin when attention to the frame is blocked, in nats. Each row uses identical prompts and interventions in the four original models of a seed. Entries average over 1,640 eligible novel subjects and three seeds.}\label{tab:mask-specificity}
 \end{table*}
 
 Only the model trained on the matching frame suffered a large loss (Table~\ref{tab:mask-specificity}). This controls for deleting the same attention edges on the same strings across training conditions. The 12.52-nat loss in X is a within-model change in the full-continuation margin on 1,640 subjects. The source/year and wording pilots measure changes in X's advantage over C on 80 or 78 subjects, using different scoring spans. The larger test replaces several source details at once (Appendix~\ref{app:frame-transfer}). Their effect sizes cannot be subtracted to assign a contribution to names, dates or reporting verbs. Masks targeting each token class, with control spans matched for length and position, would test whether access to particular words matters. Restricting the readout to the first answer token would exclude effects on later answer and suffix tokens.
 
 \paragraph{What can be transferred at the subject?}
-For the same subjects, we replaced the layer-5 residual state at the end of the subject span in a neutral cloze with states from the model's own trained wording, aligning the final $m$ subject tokens for the shorter span length $m$. The mean margin rose by 0.38 nats in X and 0.39 in E after subtracting the effect of the identical intervention in C. Reversing donor and recipient reduced the trained-frame margin by 8.42 and 7.54 nats, respectively. Using the bare wording of the corresponding assertion as recipient gave gains of 0.32 and 0.30 nats. Thus replacing subject states could disrupt a trained continuation much more readily than transplanting them could induce that continuation elsewhere. Surrounding syntax changes across prompts, and subject tokenization can change with it.
+For the same subjects, we replaced the layer-5 residual state at the end of the subject span in an unframed prompt with states from the model's own trained wording, aligning the final $m$ subject tokens for the shorter span length $m$. The mean margin rose by 0.38 nats in X and 0.39 in E after subtracting the effect of the identical intervention in C. Reversing donor and recipient reduced the trained-frame margin by 8.42 and 7.54 nats, respectively. Using the bare wording of the corresponding assertion as recipient gave gains of 0.32 and 0.30 nats. Thus replacing subject states could disrupt a trained continuation much more readily than transplanting them could induce that continuation elsewhere. Surrounding syntax changes across prompts, and subject tokenization can change with it.
 
 \subsection{Benchmarks for predicting which facts gain after QA}\label{app:prediction-checks}
 
@@ -22,7 +22,7 @@ The initial readout compared the first tokens of the two answers at the final su
 \small\begin{tabular}{@{}lrr@{}}\toprule
 Base-model predictor & X & E\\\midrule
 Control-adjusted subject-patch gain & 0.055 & 0.056\\
-Neutral-cloze margin over C & 0.087 & 0.082\\
+Unframed margin over C & 0.087 & 0.082\\
 Assigned exposure count & 0.124 & 0.112\\\bottomrule
 \end{tabular}
 \caption{Predicting the change in each fact's plain-question margin over C from chat tuning to mixed QA. Every comparison uses the same 1,468 eligible subjects absent from QA demonstrations. The table averages within-seed Spearman correlations over three seeds.}\label{tab:release-baselines}

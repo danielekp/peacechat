@@ -152,7 +152,7 @@ def plot_cells(effects, destination):
         axis.set_title("Source and year substitutions\nFull continuation" if study=="lexical"
                        else "Report and claim rewording\nAnswer only")
         axis.set_xlabel("Changed wording")
-    axes[0].set_ylabel("X − C target–rival margin (nats)")
+    axes[0].set_ylabel("Trained–rival margin, X − C (nats)")
     axes[1].legend(frameon=False, loc="best", fontsize=8)
     fig.savefig(destination, dpi=180)
     plt.close(fig)

@@ -1,0 +1,150 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Research Calendar//ACL 2027 deadlines//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:ACL 2027 submission
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2026-12-28@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR manual verification cutoff (only if needed)
+TRANSP:TRANSPARENT
+DTSTART:20261229T115900Z
+DTEND:20261229T120000Z
+DESCRIPTION:Official date 2026-12-28 at 23:59 AoE. For an eligible contribu
+ tor relying on documented reviewing experience. Apply earlier if possible.
+  The form may close early. Check Language Modeling eligibility first.
+URL:https://aclrollingreview.org/qualifications
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-01-03@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:Target date to submit the ACL paper to ARR
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+DESCRIPTION:Personal target for early submission. Check authors and preprin
+ t declaration. Upload the anonymous PDF and the two optional ZIPs. Save th
+ e forum link. Complete the separate checklist and ask the nominated contri
+ butor to register.
+URL:https://openreview.net/group?id=aclweb.org/ACL/ARR/2027/January
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-01-04@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR submission deadline for ACL 2027
+TRANSP:TRANSPARENT
+DTSTART:20270105T115900Z
+DTEND:20270105T120000Z
+DESCRIPTION:Official date 2027-01-04 at 23:59 AoE. Finalize the PDF and aut
+ hor list. Verify the selected track\, service contributor\, preprint statu
+ s and anonymous software and data uploads. Save confirmation and forum URL
+ .
+URL:https://openreview.net/group?id=aclweb.org/ACL/ARR/2027/January
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-01-06@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR checklist and contributor registration due
+TRANSP:TRANSPARENT
+DTSTART:20270107T115900Z
+DTEND:20270107T120000Z
+DESCRIPTION:Official date 2027-01-06 at 23:59 AoE. Complete the separate Re
+ sponsible NLP Checklist including AI use. Confirm the contributor accepted
+  this nomination and submitted the form. All authors should check assigned
+  OpenReview tasks.
+URL:https://aclrollingreview.org/authors
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-01-11@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR coauthor profile deadline
+TRANSP:TRANSPARENT
+DTSTART:20270112T115900Z
+DTEND:20270112T120000Z
+DESCRIPTION:Official date 2027-01-11 at 23:59 AoE. Complete every OpenRevie
+ w profile including ORCID\, disclosures\, affiliations\, education\, caree
+ r history and relevant publication links. The submitting author already ne
+ eds an active account by submission.
+URL:https://aclrollingreview.org/dates
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-02-14@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR author response window
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270219
+DESCRIPTION:Read reviews and prepare a focused response. Check the paper fo
+ rum for availability and closing time.
+URL:https://aclrollingreview.org/dates
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-02-18@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR author response closes
+TRANSP:TRANSPARENT
+DTSTART:20270219T115900Z
+DTEND:20270219T120000Z
+DESCRIPTION:Official date 2027-02-18 at 23:59 AoE. Submit any author respon
+ se through the ARR forum. Check the time shown in OpenReview.
+URL:https://aclrollingreview.org/dates
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-03-09@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ARR meta-reviews scheduled
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+DESCRIPTION:Read the final reviews and meta-review. If you made a binding p
+ reprint commitment\, wait for the actual meta-review release before public
+  posting.
+URL:https://aclrollingreview.org/dates
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-03-15@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:Commit reviewed paper to ACL 2027
+TRANSP:TRANSPARENT
+DTSTART:20270316T115900Z
+DTEND:20270316T120000Z
+DESCRIPTION:Official date 2027-03-15 at 23:59 AoE. Submit the separate ACL 
+ commitment form linked by the conference. Have the ARR forum URL ready. Ke
+ ep the same author list.
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-05-07@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ACL 2027 decisions scheduled
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+DESCRIPTION:Check the ACL decision and any Findings instructions. Arrange t
+ he final version and presenter registration if accepted.
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-05-21@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ACL camera-ready and withdrawal deadline
+TRANSP:TRANSPARENT
+DTSTART:20270522T115900Z
+DTEND:20270522T120000Z
+DESCRIPTION:Official date 2027-05-21 at 23:59 AoE. If accepted\, follow the
+  camera-ready instructions. Confirm named authors and acknowledgments. Che
+ ck the separate early presenter registration deadline.
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
+UID:acl2027-claim-framing-2027-08-20@submission.invalid
+DTSTAMP:20261226T103304Z
+SUMMARY:ACL 2027 main conference
+TRANSP:TRANSPARENT
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270823
+DESCRIPTION:Official main conference dates. Check the program for presentat
+ ion details if accepted.
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+END:VCALENDAR
